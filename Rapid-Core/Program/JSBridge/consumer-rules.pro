@@ -1,0 +1,2 @@
+-keep class com.rapid.program.impl.js.x5.** { *; }
+-keep class org.mozilla.** { *; }

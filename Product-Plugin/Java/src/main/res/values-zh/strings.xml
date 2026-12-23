@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--运行配置-->
+    <string name="run_clean">清理缓存</string>
+    <string name="run_clean_finished">清理完毕</string>
+    <string name="run_cleaning_target">清理: %s</string>
+    <string name="java_run_debug">调试构建运行</string>
+    <string name="java_run_build_artifact">构建发行产品</string>
+    <string name="java_run_select_module">选择模块</string>
+    <string name="java_run_select_main_class">选择启动类</string>
+    <!--任务名称-->
+    <string name="java_task_build_artifact_dalvik">构建Dalvik发行产品</string>
+    <string name="java_task_build_artifact_jvm">构建JVM发行产品</string>
+    <string name="java_task_bundle_lib">打包运行时依赖库</string>
+    <string name="java_task_compile">编译Java源文件</string>
+    <string name="java_task_dex_class">编译JVM字节码到Dex</string>
+    <string name="java_task_dex_jar">编译Jar到Dex</string>
+    <string name="java_task_dex_merge">合并Dex文件</string>
+    <string name="java_task_resources_merge">合并Java资源文件</string>
+    <!--设置界面-->
+    <string name="setting_category_compilation">编译</string>
+    <string name="setting_compilation_sign_v2">使用V2/V3签名</string>
+    <string name="setting_compilation_sign_v2_desc">签名APK时使用V2/V3签名</string>
+    <string name="setting_category_signing">签名</string>
+    <string name="setting_signing_key_create">创建签名证书</string>
+    <string name="setting_signing_key_create_desc">创建个人应用签名证书</string>
+    <string name="setting_signing_key_current">签名证书</string>
+    <string name="setting_category_others">其他</string>
+    <string name="setting_others_operator">自定义符号栏</string>
+    <string name="dialog_operators_input_title">输入符号</string>
+    <string name="dialog_operators_input_confirm">确定</string>
+    <string name="dialog_key_input_title">证书信息</string>
+    <!--菜单-->
+    <string name="android_layout_designer">设计</string>
+</resources>

@@ -1,0 +1,20 @@
+{
+  "id": "studio.java.compiler8",
+  "name": "Java8环境支持",
+  "engine": "plugin",
+  "description": "提供Java8编译支持",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "移动IPE项目联合成员",
+    "email": "http://qiplat.com"
+  },
+  "extension": [
+    {
+      "point": "project.toolchain",
+      "tool": "javac",
+      "class": "studio.java.compiler8.SunJdk8Compiler"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/selectable_item_layout"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:background="@drawable/bac_card_no_radius"
+    android:orientation="horizontal">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center|left"
+        android:orientation="horizontal"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        tools:ignore="RtlHardcoded,RtlSymmetry">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/selectable_item_title"
+            style="@style/QiUI.TextDefault"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.spinner.QiSpinner
+            android:id="@+id/selectable_item_spinner"
+            style="@style/QiUI.SpinnerDefault"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

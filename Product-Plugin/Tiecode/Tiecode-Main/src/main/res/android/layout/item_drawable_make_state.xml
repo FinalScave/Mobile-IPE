@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:orientation="horizontal">
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:id="@+id/xml_drawable_state_title"
+        android:textSize="14sp"
+        android:layout_marginStart="20dp"
+        android:layout_weight="1.0"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent" />
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:layout_marginStart="10dp"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:id="@+id/xml_drawbale_state_edit"
+        android:text="编辑"
+        android:background="?attr/selectableItemBackground"
+        android:textColor="@color/light_blue"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent" />
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="20dp"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:id="@+id/xml_drawbale_state_delete"
+        android:text="删除"
+        android:textColor="@color/light_blue"
+        android:background="?attr/selectableItemBackground"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

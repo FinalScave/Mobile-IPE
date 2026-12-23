@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!--算法名称-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="5dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        tools:ignore="RtlHardcoded">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0"
+            android:text="算法名称"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.spinner.QiSpinner
+            android:id="@+id/crypto_spinner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--tab layout-->
+    <com.qiplat.open.ui.module.layout.tab.QiTabLayout
+        android:id="@+id/crypto_tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="5dp">
+
+        <com.qiplat.open.ui.module.layout.tab.QiTabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="加密" />
+
+        <com.qiplat.open.ui.module.layout.tab.QiTabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="解密" />
+
+    </com.qiplat.open.ui.module.layout.tab.QiTabLayout>
+
+    <!--viewpager-->
+    <com.qiplat.open.ui.module.viewpager.QiViewPager
+        android:id="@+id/crypto_viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

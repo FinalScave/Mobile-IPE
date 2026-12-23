@@ -1,0 +1,47 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.fluid.afm'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    api project(':ThirdParty:FluidMarkdown:markwon-core')
+    api project(':ThirdParty:FluidMarkdown:markwon-ext-latex')
+    api project(':ThirdParty:FluidMarkdown:markwon-ext-strikethrough')
+    api project(':ThirdParty:FluidMarkdown:markwon-ext-tables')
+    api project(':ThirdParty:FluidMarkdown:markwon-ext-tasklist')
+    api project(':ThirdParty:FluidMarkdown:markwon-image')
+    api project(':ThirdParty:FluidMarkdown:markwon-html')
+    api project(':ThirdParty:FluidMarkdown:markwon-inline-parser')
+    api project(':ThirdParty:FluidMarkdown:markwon-syntax-highlight')
+    implementation libs.recyclerview
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    implementation libs.emoji.java
+}

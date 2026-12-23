@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.scroll.QiScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/editor_signature_content"
+            android:textSize="13sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:gravity="center|left"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.scroll.QiScrollView>

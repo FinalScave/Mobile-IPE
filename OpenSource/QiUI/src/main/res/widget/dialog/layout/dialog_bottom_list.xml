@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:elevation="10dp"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/dialog_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"/>
+    <!--主体-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bac_card"
+        android:gravity="bottom"
+        android:orientation="vertical">
+        <!-- 内容-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="150dp"
+            android:layout_weight="1.0"
+            android:orientation="vertical"
+            android:paddingBottom="50dp">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/dialog_title"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:paddingLeft="12dp"
+                android:paddingTop="12dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="5dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="20sp" />
+
+
+            <com.qiplat.open.ui.module.list.QiListView
+                android:id="@+id/dialog_list_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0" />
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--确认和中间-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:gravity="bottom|center"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.button.QiButton
+                android:id="@+id/dialog_button_positive"
+                style="@style/QiUI.ButtonPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginStart="@dimen/margin_start_end"
+                android:layout_marginEnd="@dimen/margin_start_end"
+                android:layout_marginBottom="@dimen/margin_top_bottom"
+                android:layout_weight="1.0"
+                android:text="@string/dialog_button_ok"
+                android:visibility="gone" />
+
+            <com.qiplat.open.ui.module.button.QiButton
+                android:id="@+id/dialog_button_extra"
+                style="@style/QiUI.ButtonExtra"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginStart="@dimen/margin_start_end"
+                android:layout_marginEnd="@dimen/margin_start_end"
+                android:layout_marginBottom="@dimen/margin_top_bottom"
+                android:visibility="gone" />
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--取消按钮-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bac_card_no_radius">
+
+            <com.qiplat.open.ui.module.button.QiButton
+                android:id="@+id/dialog_button_negative"
+                style="@style/QiUI.ButtonNegative"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginStart="@dimen/margin_start_end"
+                android:layout_marginEnd="@dimen/margin_start_end"
+                android:layout_marginBottom="@dimen/margin_top_bottom"
+                android:text="@string/dialog_button_cancel" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>
+

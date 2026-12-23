@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!--item tab layout-->
+    <com.qiplat.open.ui.module.layout.tab.QiTabLayout
+        android:id="@+id/crypto_item_tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="42dp">
+
+        <com.qiplat.open.ui.module.layout.tab.QiTabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="内容" />
+
+        <com.qiplat.open.ui.module.layout.tab.QiTabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="密钥" />
+
+    </com.qiplat.open.ui.module.layout.tab.QiTabLayout>
+
+    <com.qiplat.open.ui.module.layout.QiRelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--item viewpager-->
+        <com.qiplat.open.ui.module.viewpager.QiViewPager
+            android:id="@+id/crypto_item_viewpager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.qiplat.open.ui.module.button.QiButton
+            android:id="@+id/crypto_item_button"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:text="确定"
+            android:textSize="15sp" />
+
+    </com.qiplat.open.ui.module.layout.QiRelativeLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

@@ -1,0 +1,30 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_marginLeft="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginRight="8dp"
+    android:background="@drawable/bac_card_small_radius"
+    android:paddingBottom="5dp"
+    android:id="@+id/setting_item_root_layout">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center|left"
+        android:minHeight="80dp"
+        android:paddingLeft="15dp">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/setting_item_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="标题"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

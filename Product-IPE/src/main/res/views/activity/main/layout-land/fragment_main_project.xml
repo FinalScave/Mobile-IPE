@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:gravity="right"
+        android:paddingBottom="5dp"
+        android:paddingTop="5dp">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/project_search_bar"
+            android:layout_width="80dp"
+            android:layout_height="25dp"
+            android:background="@drawable/bac_main_search_bar"
+            android:gravity="center">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/search_icon"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:src="@drawable/ic_search" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/search_text"
+                    android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:text="@string/title_search"
+                android:textSize="13sp"
+                android:textColor="?android:attr/textColorSecondary" />
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--空布局-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/project_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top|center"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/ic_main_project_empty" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-50dp"
+            android:text="@string/tip_no_project"
+            android:textColor="@color/mainDividerColor"
+            android:textSize="14sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!-- 列表-->
+    <com.qiplat.develop.page.main.project.ProjectListView
+        android:id="@+id/project_list"
+        android:name="com.hayma.chat.page.main.ChatFragment2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingLeft="3dp"
+        android:paddingRight="3dp"
+        tools:context="com.qiplat.develop.com.qiplat.ide.page.main.project.ProjectFragment"
+        tools:listitem="@layout/item_main_project" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

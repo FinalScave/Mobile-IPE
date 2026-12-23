@@ -1,0 +1,56 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/text_item_layout"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:background="@drawable/bac_card_no_radius"
+    android:orientation="horizontal">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center|left"
+        android:orientation="vertical"
+        android:paddingLeft="15dp">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/text_item_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="标题"
+            android:textColor="?android:attr/textColor"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/text_item_title_n"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="start"
+            android:singleLine="true"
+            android:text="描述"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="160dp"
+        android:layout_height="match_parent"
+        android:gravity="center|right"
+        android:paddingRight="10dp">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/text_item_default"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="2dp"
+            android:textColor="?android:attr/textColorSecondary"/>
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:id="@+id/arrow_item_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_arrow_to_right" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

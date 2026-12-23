@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/menu_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    tools:context=".page.main.IPEMain">
+
+    <!--主体布局-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/menu_main_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <!-- 选项列表 -->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="450dp"
+            android:layout_height="260dp"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp">
+
+            <!-- 第一行 -->
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuCenterItemView
+                    android:id="@+id/menu_web"
+                    android:layout_width="120dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="15dp"
+                    android:visibility="invisible"
+                    app:menu_item_src="@drawable/ic_main_bottom_menu_web"
+                    app:menu_item_title="@string/menu_website" />
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+            <!-- 第二行 -->
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuCenterItemView
+                    android:id="@+id/menu_plugin_import"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="15dp"
+                    android:layout_weight="5"
+                    android:visibility="invisible"
+                    app:menu_item_src="@drawable/ic_main_bottom_menu_plugin_install"
+                    app:menu_item_title="@string/menu_install_plugin" />
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuCenterItemView
+                    android:id="@+id/menu_project_import"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_weight="5"
+                    android:visibility="invisible"
+                    app:menu_item_src="@drawable/ic_main_bottom_menu_ticket"
+                    app:menu_item_title="@string/menu_import_project" />
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuEndItemView
+                    android:id="@+id/menu_donate"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_weight="5"
+                    android:visibility="invisible"
+                    app:menu_item_src="@drawable/ic_main_bottom_menu_donate"
+                    app:menu_item_title="@string/menu_donate" />
+
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--底部对应的图标-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom"
+            android:gravity="left|center">
+
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:id="@+id/menu_close_touch"
+                android:layout_width="50dp"
+                android:layout_height="55dp"
+                android:gravity="center">
+
+                <com.qiplat.open.ui.module.image.QiImageView
+                    android:id="@+id/menu_close"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_main_bottom_menu_compass" />
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

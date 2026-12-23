@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width,minimum-scale=1,maximum-scale=1,initial-scale=1,user-scalable=no">
+    <title>大师兄</title>
+    <link type="image/png" rel="shortcut icon"
+          href="https://q1.qlogo.cn/headimg_dl?dst_uin=837397775&spec=100">
+    <link rel="stylesheet" href="../../../css/qiplat_widget.css">
+    <link rel="stylesheet" href="../../../css/qiplat_plugin.css">
+</head>
+
+<body class="" ontouchstart>
+
+<!--<header class="tie-appbar">
+  <a class="tie-appbar-back" href="//tiecode.cn"></a>
+</header>-->
+
+<div id="user_container_layout">
+
+    <div class="container-avatar">
+        <!--你的头像-->
+        <img src="https://q1.qlogo.cn/headimg_dl?dst_uin=837397775&spec=100">
+    </div>
+
+    <div class="layout-form layout-form-fix user-desc-layout">
+
+        <div class="user-desc-name">
+            <strong>大师兄</strong>
+        </div>
+
+        <div class="user-desc-info">
+            <p>
+                <!--你的职位-->
+                <span>客户端/前端/后端开发</span>
+            </p>
+            <!--联系方式-->
+            <div class="user-desc-more">
+                <!--a标签默认跳转链接，如复制将href替换为data-clipboard-text属性-->
+                <!--邮箱-->
+                <a id="btn_email" class="clipboard-target" target="_blank"
+                   href="mailto:haydardsx@gmail.com">
+                    <img src="../../../img/mail.png">
+                </a>
+                <!--QQ-->
+                <a id="btn_qq" class="clipboard-target" target="_blank"
+                   data-clipboard-text="839397775">
+                    <img src="../../../img/qq.png">
+                </a>
+                <!--哔哩哔哩-->
+                <a id="btn_bilibili" class="clipboard-target" target="_blank"
+                   href="https://b23.tv/zC4eUmo">
+                    <img src="../../../img/bilibili.png">
+                </a>
+                <!--酷安-->
+                <a id="btn_coolapk" class="clipboard-target" target="_blank"
+                   href="http://www.coolapk.com/u/678297">
+                    <img src="../../../img/coolapk.png">
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!--段落1-->
+    <div class="plugin-desc-content">
+        <div class="plugin-desc-title">个人介绍</div>
+        <!--建议100~500字内-->
+        <div class="plugin-desc-message">
+            主业是Java开发工程师，移动IPE联合成员<span style="color: lightseagreen;">颜值担当</span>
+            <br>
+            • 13年开始接触编程，先后了解安卓、后端、前端、小程序等开发
+            <br>
+            • 14年前后经营小站师兄网、以及开发师兄宝等小APP
+            <br>
+            • 18年左右开始创业和在大小厂搬砖
+            <br>
+            • 19年加入移动IPE联合成员，主打花瓶的角色
+            <br>
+            <br>兴趣范围较广（非二刺螈）、有新奇的想法欢迎发邮件
+            <br>
+        </div>
+    </div>
+
+</div>
+
+<!--<footer>
+  <p>信息有误？<a href="//tiecode.cn" target="_blank">反馈</a></p>
+  <p>给我<a href="//tiecode.cn" target="_blank">留言</a> 或 <a href="//tiecode.cn" target="_blank">赞助</a></p>
+</footer>-->
+
+</body>
+
+<!--复制插件-->
+<script type="text/javascript" src="../../../js/clipboard.min.js"></script>
+<!--组件库-->
+<script type="text/javascript" src="../../../js/qiplat_widget.js"></script>
+
+<script type="text/javascript">
+
+	//初始化复制插件
+	var CLIPBOARD = new ClipboardJS(".clipboard-target");
+    CLIPBOARD.on("success", function(element) {
+      new TieMessage().setMessage("复制成功").setType(1).show();
+      element.clearSelection();
+    });
+    CLIPBOARD.on("error", function(element) {
+      if (element.trigger.getAttribute("data-clipboard-text")) {
+        new TieMessage().setMessage("复制失败").setType(3).show();
+      }
+    });
+
+	///复制文本内容
+    function setCopyText(id, value) {
+      let mCLIPBOARD = new ClipboardJS(id, {
+        text: function(trigger) {
+          return value;
+        }
+      });
+      mCLIPBOARD.on('success', function(element) {
+        new TieMessage().setMessage('复制成功').setType(1).show();
+        mCLIPBOARD.destroy();
+      });
+      mCLIPBOARD.on('error', function(element) {
+        new TieMessage().setMessage('复制失败').setType(2).show();
+        mCLIPBOARD.destroy();
+      });
+    };
+
+	//复制微信号
+    document.querySelector('#btn_wechat').onclick = function(element) {
+      var mTieBottomDialog = new TieBottomDialog(this);
+      mTieBottomDialog.setTitle('提示');
+      mTieBottomDialog.setContent('需注名你的来意且备注你的名字。</br>如非有紧急事务请勿添加！');
+      mTieBottomDialog.setNegativeButton("复制", null);
+      mTieBottomDialog.setPositiveButton("取消", null);
+      //弹窗打开事件
+	  mTieBottomDialog.onOpened = function(event) {
+        //设置按钮ID
+		mTieBottomDialog.getNegativeButton().setAttribute("id", "copyWeixin");
+		//设置复制内容
+		setCopyText("#copyWeixin", "i0047ol");
+      };
+      mTieBottomDialog.show();
+    };
+
+
+</script>
+
+</html>

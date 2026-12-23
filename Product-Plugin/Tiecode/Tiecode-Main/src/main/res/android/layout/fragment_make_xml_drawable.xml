@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!--预览区-->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bac_card"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center|start"
+            android:text="预览效果: "
+            android:textSize="14sp" />
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_margin="10dp"
+            android:gravity="center">
+
+            <View
+                android:id="@+id/xml_drawable_preview"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_margin="6dp" />
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <!--状态集区-->
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="80dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bac_card"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center|start"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:text="状态集: "
+            android:textSize="14sp" />
+
+        <ListView
+            android:id="@+id/xml_drawable_state_list"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <com.qiplat.open.ui.module.button.QiButton
+        android:id="@+id/make_xml_add_state"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="50dp"
+        android:text="添加状态" />
+
+    <!--生成-->
+    <com.rapid.android.ui.widget.input.TextInputField
+        android:id="@+id/make_xml_file_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:text_inputHint="如: XML背景1"
+        app:text_inputTitle="欲生成到文件名" />
+
+    <com.qiplat.open.ui.module.button.QiButton
+        android:id="@+id/make_xml_generate"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="50dp"
+        android:gravity="center"
+        android:text="生成XML背景图"
+        android:textSize="14sp" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

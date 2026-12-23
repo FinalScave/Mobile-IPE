@@ -1,0 +1,63 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.1.20'
+}
+
+android {
+    namespace 'studio.ai.base'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdkVersion TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    buildFeatures {
+        //aidl = true
+        buildConfig true
+        viewBinding true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation project(':Rapid-Core:Framework:Api-Platform')
+    implementation project(':Rapid-Core:Component:UI')
+    api project(':ThirdParty:FluidMarkdown:fluid-markdown')
+
+    implementation libs.kotlin.stdlib
+    implementation libs.kotlin.reflect
+    implementation libs.kotlinx.serialization.json
+    implementation libs.okhttp
+
+    implementation libs.appcompat
+    implementation libs.material
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

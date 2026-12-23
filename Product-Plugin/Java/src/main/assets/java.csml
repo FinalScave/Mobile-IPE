@@ -1,0 +1,17 @@
+@java
+#KEYWORD#public #KEYWORD#class #CLASS#MyClass #OPERATOR#{
+    #COMMENT#// Comment
+    #CLASS#String #VARIABLE#text #OPERATOR#= #STRING#"hello"#OPERATOR#;
+    #CLASS#int #VARIABLE#a #OPERATOR#= #LITERAL#0 #OPERATOR#+ #LITERAL#1#OPERATOR#;
+    #KEYWORD#public #CLASS#void #FUNCTION#test#OPERATOR#(#CLASS#String #VARIABLE#arg#OPERATOR#) #OPERATOR#{
+        #INTERFACE#AnInterface #VARIABLE#obj#OPERATOR#;
+    #OPERATOR#}
+
+    #OPERATOR#@#ANNOTATION#SuppressWarnings#OPERATOR#(#STRING#"all"#OPERATOR#)
+    #KEYWORD#interface #INTERFACE#AnInterface #OPERATOR#{
+    #OPERATOR#}
+
+    #KEYWORD#enum #CLASS#MyEnum #OPERATOR#{
+        #ENUM#A#OPERATOR#, #ENUM#B
+    #OPERATOR#}
+#OPERATOR#}

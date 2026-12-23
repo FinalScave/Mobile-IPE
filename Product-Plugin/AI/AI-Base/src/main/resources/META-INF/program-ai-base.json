@@ -1,0 +1,19 @@
+{
+  "id": "studio.ai.base",
+  "name": "AI基础环境插件",
+  "description": "AI基础环境插件，用于为IDE提供AI相关基础SDK",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "移动IPE项目联合成员",
+    "url": "http://qiplat.com",
+    "email": "qiplat@foxmail.com"
+  },
+  "extension": [
+    {
+      "point": "application",
+      "class": "studio.ai.base.AIPluginApplication"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <!-- 账号-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="85dp"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            style="@style/QiUI.TextDefault"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:text="@string/text_login_account"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.text.QiEditText
+            android:id="@+id/login_account"
+            style="@style/QiUI.EditorDefault"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:hint="@string/text_login_account_desc" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    <!--密码-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="85dp"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            style="@style/QiUI.TextDefault"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:text="@string/text_login_password"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.text.QiEditText
+            android:id="@+id/login_password"
+            style="@style/QiUI.EditorDefault"
+            android:inputType="textPassword"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:hint="@string/text_login_password_desc" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.button.QiButton
+        android:id="@+id/login_submit"
+        style="@style/QiUI.ButtonPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="25dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/title_login"
+        android:textStyle="bold" />
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <com.qiplat.open.ui.module.QiView
+            android:layout_width="100dp"
+            android:layout_height="1dp"
+            android:background="?android:attr/colorForeground" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            style="@style/QiUI.TextDefault"
+            android:layout_width="80dp"
+            android:layout_height="45dp"
+            android:gravity="center"
+            android:text="@string/text_login_convenient"
+            android:textSize="15sp" />
+
+        <com.qiplat.open.ui.module.QiView
+            android:layout_width="100dp"
+            android:layout_height="1dp"
+            android:background="?android:attr/colorForeground" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginBottom="30dp"
+        android:orientation="horizontal"
+        android:paddingLeft="30dp"
+        android:paddingRight="30dp">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/login_qq"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="5dp"
+                android:src="@drawable/ic_qq" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                style="@style/QiUI.TextDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:text="@string/text_login_convenient_qq"
+                android:textSize="12sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/login_wechat"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_wechat" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                style="@style/QiUI.TextDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:text="@string/text_login_convenient_wechat"
+                android:textSize="12sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/login_sina"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_weibo" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                style="@style/QiUI.TextDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:text="@string/text_login_convenient_weibo"
+                android:textSize="12sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

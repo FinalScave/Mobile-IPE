@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--Run Configs-->
+    <string name="run_clean">Clean</string>
+    <string name="run_clean_finished">Clean finished</string>
+    <string name="run_cleaning_target">Clean: %s</string>
+    <string name="java_run_debug">Debug</string>
+    <string name="java_run_build_artifact">Build Artifact</string>
+    <string name="java_run_select_module">Select Module</string>
+    <string name="java_run_select_main_class">Select Main Class</string>
+    <!--任务名称-->
+    <string name="java_task_build_artifact_dalvik">Build Dalvik Artifact</string>
+    <string name="java_task_build_artifact_jvm">Build JVM Artifact</string>
+    <string name="java_task_bundle_lib">Bundle Runtime Library</string>
+    <string name="java_task_compile">Compile Java Sources</string>
+    <string name="java_task_dex_class">Class To Dex</string>
+    <string name="java_task_dex_jar">Jar To Dex</string>
+    <string name="java_task_dex_merge">Merge Dex Files</string>
+    <string name="java_task_resources_merge">Merge Java Resources</string>
+    <!--Settings-->
+    <string name="setting_category_compilation">Compilation</string>
+    <string name="setting_compilation_sign_v2">Use V2/V3 Signing</string>
+    <string name="setting_compilation_sign_v2_desc">Use V2/V3 signing while building apk</string>
+    <string name="setting_category_signing">Signing</string>
+    <string name="setting_signing_key_create">Create Signing Key</string>
+    <string name="setting_signing_key_create_desc">Create signing key for yourself</string>
+    <string name="setting_signing_key_current">Current Signing Key</string>
+    <string name="setting_category_others">Others</string>
+    <string name="setting_others_operator">Custom Operators</string>
+    <string name="dialog_operators_input_title">Input operators</string>
+    <string name="dialog_operators_input_confirm">Confirm</string>
+    <string name="dialog_key_input_title">Key Info</string>
+    <!--Menu-->
+    <string name="android_layout_designer">Design</string>
+</resources>

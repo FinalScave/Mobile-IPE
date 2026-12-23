@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
+
+    <FrameLayout
+        android:id="@+id/chat_item_avatar_frame"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/bac_ai_icon_circle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="用户"
+            android:src="@drawable/ic_ai_user" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/chat_item_bubble"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bac_ai_user_bubble"
+        app:layout_constraintEnd_toStartOf="@id/chat_item_avatar_frame"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.8">
+
+        <com.fluid.afm.markdown.widget.PrinterMarkDownTextView
+            android:id="@+id/chat_item_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:textColor="@color/user_bubble_text"
+            android:textSize="16sp"
+            tools:text="Hello, AI" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

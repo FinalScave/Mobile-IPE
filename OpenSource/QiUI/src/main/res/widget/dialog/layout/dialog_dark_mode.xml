@@ -1,0 +1,17 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.animation.QiLottieAnimationView
+        android:id="@+id/animation_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        app:lottie_fileName="anim/day2night.json" />
+    <!--    app:lottie_speed="2"-->
+    <!--    app:lottie_autoPlay="false"-->
+    <!--    app:lottie_loop="false"-->
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

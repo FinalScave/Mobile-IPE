@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/bar_compass"
+        android:enabled="true"
+        android:title="@string/menu_functions"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/bar_help"
+        android:enabled="true"
+        android:title="@string/menu_help"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/bar_plugin"
+        android:enabled="true"
+        android:title="@string/title_plugin_manage"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/bar_setting"
+        android:enabled="true"
+        android:title="@string/title_setting"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/bar_user"
+        android:enabled="true"
+        android:title="@string/title_login"
+        app:showAsAction="always" />
+</menu>

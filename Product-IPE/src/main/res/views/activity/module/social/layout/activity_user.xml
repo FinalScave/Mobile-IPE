@@ -1,0 +1,151 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@drawable/bac_card_no_bottom"
+        android:gravity="left|center">
+        <!--头像-->
+        <com.qiplat.open.ui.module.image.QiRoundImageView
+            android:id="@+id/user_avatar"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="15dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            app:radius="8dp"
+            app:type="round" />
+
+        <!-- 昵称-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="left|center"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/user_nickname"
+                style="@style/QiUI.TextDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:layout_marginBottom="10dp"
+                android:maxLines="1"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/user_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="15dp"
+                android:maxLines="1"
+                android:text="欢迎您，尊敬的用户！"
+                android:textSize="12sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--二维码-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="100dp"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/user_qr_code"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginRight="5dp"
+                android:src="@drawable/ic_qr_code" />
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/user_qr_scan"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="5dp"
+                android:src="@drawable/ic_qr_scan" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    <!--横向三个-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@drawable/bac_card_small_radius"
+        android:orientation="horizontal">
+        <!--我的发布-->
+        <com.qiplat.open.ui.widget.item.list.QiIconItemHorizontalView
+            android:id="@+id/user_plugin_heart"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon_item_horizontal_src="@drawable/ic_user_publish"
+            app:icon_item_horizontal_title="@string/user_item_title_publish" />
+        <!--浏览历史-->
+        <com.qiplat.open.ui.widget.item.list.QiIconItemHorizontalView
+            android:id="@+id/user_simple_heart"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon_item_horizontal_src="@drawable/ic_user_history"
+            app:icon_item_horizontal_title="@string/user_item_title_history" />
+        <!--我的收藏-->
+        <com.qiplat.open.ui.widget.item.list.QiIconItemHorizontalView
+            android:id="@+id/user_issue_heart"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:icon_item_horizontal_src="@drawable/ic_user_marks"
+            app:icon_item_horizontal_title="@string/user_item_title_marks" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.scroll.QiScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <!--意见反馈-->
+            <com.qiplat.open.ui.widget.item.list.QiIconItemView
+                android:id="@+id/user_advice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:icon_item_src="@drawable/ic_user_advice"
+                app:icon_item_title="@string/user_item_title_advice" />
+
+            <!--捐赠通道-->
+            <com.qiplat.open.ui.widget.item.list.QiIconItemView
+                android:id="@+id/user_sponsor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:icon_item_src="@drawable/ic_main_bottom_menu_donate"
+                app:icon_item_title="@string/user_item_title_donate" />
+
+            <!--退出登录-->
+            <com.qiplat.open.ui.widget.item.list.QiIconItemView
+                android:id="@+id/user_logout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                app:icon_item_src="@drawable/ic_user_exit"
+                app:icon_item_title="@string/user_item_title_exit" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.scroll.QiScrollView>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

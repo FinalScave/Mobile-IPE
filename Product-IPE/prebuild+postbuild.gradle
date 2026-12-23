@@ -1,0 +1,127 @@
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.text.SimpleDateFormat
+
+ext {
+    giteeRepoUrl = "https://gitee.com/mobile-ipe/Tiecode-AndroidLib.git"
+    targetBranch = "master"
+    tempSourceDir = project.rootProject.project(":Product-Plugin:Tiecode:Tiecode-Main").buildDir.path + "/temp_lib_source"          // 临时目录改为 buildDir 便于自动清理
+    targetAssetsDir = project.rootProject.project(":Product-Plugin:Tiecode:Tiecode-Main").projectDir.path + "/src/main/assets/tiecode-toolchain/android/"
+}
+
+static def formatTime(timestamp) {
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm")
+    return simpleDateFormat.format(timestamp)
+}
+
+static def genUpdateCheckJson(variant) {
+    long currTime = System.currentTimeMillis()
+    // alpha版本有效期 6 个月,beta/release版本有效期 12 个月
+    long expirationTime
+    String versionName = variant.versionName
+    if (versionName.contains "alpha") {
+        expirationTime = currTime + 6L * 30 * 24 * 60 * 60 * 1000
+    } else {
+        expirationTime = currTime + 12L * 30 * 24 * 60 * 60 * 1000
+    }
+    StringBuilder builder = new StringBuilder()
+    builder.append "{\n"
+    builder.append("  \"versionName\": \"").append(variant.versionName).append("\",\n")
+    builder.append("  \"versionCode\": ").append(variant.versionCode).append(",\n")
+    builder.append("  \"today\": \"").append(formatTime(currTime)).append("\",\n")
+    builder.append("  \"expiration\": \"").append(formatTime(expirationTime)).append("\"\n")
+    builder.append "}"
+    return builder.toString()
+}
+
+static def getProductName(variant) {
+    def flavorName = variant.flavorName
+    if (flavorName.contains "tiecode") {
+        return "Tiecode"
+    } else if (flavorName.contains "studio") {
+        return "QiStudio"
+    } else {
+        throw new RuntimeException("Unknown flavor: " + flavorName)
+    }
+}
+
+// 拉取代码（克隆或更新）
+def fetchTieAndroidFoundationLib() {
+    println "临时存放路径：$tempSourceDir"
+    if(new File(tempSourceDir).exists()){
+        println ">>> 已存在临时文件，拉取最新基本库"
+        exec {
+            workingDir tempSourceDir
+            commandLine "git", "fetch", "--all"
+        }
+        exec {
+            workingDir tempSourceDir
+            commandLine "git", "reset", "--hard", "origin/${targetBranch}"
+        }
+        exec {
+            workingDir tempSourceDir
+            commandLine "git", "clean", "-fd"
+        }
+    }else {
+        println ">>> 临时文件不存在，克隆最新基本库"
+        exec {
+            commandLine "git", "clone", "-b", targetBranch, "--depth", "1", giteeRepoUrl, tempSourceDir
+        }
+    }
+    println ">>> 临时文件夹已更新为仓库最新文件！"
+    packageToTlb()
+}
+
+def packageToTlb(){
+    println ">>> 将临时文件打包为 ‘安卓基本库.tlb’"
+    project.tasks.register("packageTlb",Zip){ zipTask ->
+        zipTask.from file(tempSourceDir)
+        zipTask.exclude "**/.git/**",
+                "**/README.md",
+                "**/.gitignore",
+                "**/LICENSE"
+        zipTask.archiveFileName = "安卓基本库.tlb"
+        zipTask.destinationDirectory = file(targetAssetsDir)
+    }
+    def zipTask = project.tasks.named("packageTlb").get()
+    zipTask.actions.each {it.execute(zipTask)}
+    println ">>> 已输出到：" + targetAssetsDir + "/安卓基本库.tlb"
+    println ">>> 更新 安卓基本库 完成！"
+}
+
+tasks.register('updateAndroidLib') {
+    doLast {
+        println "\n>>> 更新安卓基本库为Gitee仓库最新版本"
+        println "基本库链接：$giteeRepoUrl"
+        println ">>> 开始拉取基本库"
+        fetchTieAndroidFoundationLib()
+    }
+}
+
+// 构建前动态生成 update_check.json 文件
+afterEvaluate {
+    android.applicationVariants.configureEach { variant ->
+        // debug 版本不生成(默认 debug 为自测,不进行发布),只在 release 打包的时候才生成
+        if (variant.baseName.contains "debug") {
+            return
+        }
+        variant.preBuildProvider.configure {
+            it.doFirst {
+                File jsonFile = file "src/${variant.flavorName}/assets/data/update/update_check.json"
+                String json = genUpdateCheckJson variant
+                Files.write jsonFile.toPath(), json.getBytes(StandardCharsets.UTF_8)
+                println "检测到当前为 release 打包, 已自动生成 update_check.json 文件:" +
+                        "\n${json}" +
+                        "\n并写出到文件: ${jsonFile.path}"
+            }
+        }
+    }
+}
+
+// 对构建产物重命名
+android.applicationVariants.configureEach { variant ->
+    variant.outputs.configureEach { output ->
+        def appName = getProductName variant
+        output.outputFileName = "${appName}-${variant.versionName}.APK"
+    }
+}

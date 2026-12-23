@@ -1,0 +1,89 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace 'com.rapid.android.ui'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdkVersion MIN_SDK_VERSION
+        targetSdkVersion TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    sourceSets {
+        main {
+            res.srcDirs = [
+                    // component widget 封装的组件
+                    'src/main/res/views/widget/bar',
+                    'src/main/res/views/widget/designer',
+                    'src/main/res/views/widget/dialog',
+                    'src/main/res/views/widget/editor',
+                    'src/main/res/views/widget/input',
+                    'src/main/res/views/widget/interaction',
+                    'src/main/res/views/widget/item',
+                    'src/main/res/views/widget/tree',
+                    'src/main/res/views/widget/window',
+                    'src/main/res/views/widget/webkit',
+                    //  end
+                    'src/main/res/views/common',
+                    'src/main/res'
+            ]
+        }
+    }
+}
+
+dependencies {
+    api project(":OpenSource:QiUI")
+    api project(":Rapid-Core:Component:Editor:Editor-Main")
+    api project(":Rapid-Core:Framework:Api-Designer")
+    api project(":Rapid-Core:Program:ProgramManager")
+
+    String sweetLinePath = ""
+    if (rootProject.hasProperty("sweetline.path")) {
+        sweetLinePath = rootProject.getProperty("sweetline.path").toString()
+    }
+    if (!sweetLinePath.empty) {
+        api project(':sweetline')
+    } else {
+        api 'com.qiplat:sweetline:1.2.6'
+    }
+
+    api libs.circleimageview
+    api libs.floatingactionbutton
+    api libs.wheelview
+    api libs.tencent.x5
+    implementation libs.hutool
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation project(':ThirdParty:FluidMarkdown:markwon-core')
+    implementation libs.viewbinding
+    implementation libs.kotlin.stdlib
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

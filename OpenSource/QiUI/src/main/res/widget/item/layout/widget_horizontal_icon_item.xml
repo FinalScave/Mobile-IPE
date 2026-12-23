@@ -1,0 +1,22 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/icon_item_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:background="@drawable/bac_card_small_radius"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.image.QiImageView
+        android:id="@+id/icon_item_img"
+        android:layout_width="26dp"
+        android:layout_height="26dp" />
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:id="@+id/icon_item_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="文字"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="10sp" />
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

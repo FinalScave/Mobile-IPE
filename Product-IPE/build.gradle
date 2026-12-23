@@ -1,0 +1,247 @@
+import java.text.SimpleDateFormat
+
+buildscript {
+    ext {
+        flavor_dimension_source = "source"
+    }
+}
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    id 'kotlin-kapt'
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def customSignStorePath = localProps.getProperty("sign.storeFile") ?: rootProject.findProperty("sign.storeFile") ?: System.getenv("SIGN_STORE_FILE")
+def customSignStorePass = localProps.getProperty("sign.storePassword") ?: rootProject.findProperty("sign.storePassword") ?: System.getenv("SIGN_STORE_PASSWORD")
+def customSignKeyAlias = localProps.getProperty("sign.keyAlias") ?: rootProject.findProperty("sign.keyAlias") ?: System.getenv("SIGN_KEY_ALIAS")
+def customSignKeyPass = localProps.getProperty("sign.keyPassword") ?: rootProject.findProperty("sign.keyPassword") ?: System.getenv("SIGN_KEY_PASSWORD")
+def hasCustomSigning = customSignStorePath && file(customSignStorePath).exists() && customSignStorePass && customSignKeyAlias && customSignKeyPass
+
+apply from: 'prebuild+postbuild.gradle'
+apply from: 'javadoc.gradle'
+
+android {
+    namespace 'com.qiplat.develop'
+
+    compileSdk SDK_VERSION
+    ndkVersion NDK_VERSION
+    flavorDimensions flavor_dimension_source
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+        buildConfigField "int", "APP_VARIANT_ALPHA", "0"
+        buildConfigField "int", "APP_VARIANT_RELEASE", "1"
+        buildConfigField "int", "APP_VARIANT", "BuildConfig.APP_VARIANT_ALPHA"
+
+        externalNativeBuild {
+            cmake {
+                abiFilters "arm64-v8a", "x86_64"
+            }
+        }
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        //aidl = true
+        buildConfig true
+        viewBinding true
+    }
+
+    productFlavors {
+        studio {
+            dimension flavor_dimension_source
+            applicationId "com.qiplat.studio"
+            versionCode Integer.parseInt(new SimpleDateFormat("yyyyMMdd").format(System.currentTimeMillis()) + "1")
+            versionName = studioReleaseName
+            manifestPlaceholders.put "FILE_ASSOCIATE_PATTERN", ".*\\\\.rsz"
+            manifestPlaceholders.put "PLUGIN_SCHEMA", "qistudio"
+            buildConfigField "String", "PLUGIN_SCHEMA", "\"qistudio\""
+        }
+        tiecode {
+            dimension flavor_dimension_source
+            applicationId "com.tiecode.develop"
+            versionCode Integer.parseInt(new SimpleDateFormat("yyyyMMdd").format(System.currentTimeMillis()) + "1")
+            versionName tiecodeAlphaName
+            manifestPlaceholders.put "FILE_ASSOCIATE_PATTERN", ".*\\\\.tsp|.*\\\\.tlb"
+            manifestPlaceholders.put "PLUGIN_SCHEMA", "tiecode"
+            buildConfigField "String", "PLUGIN_SCHEMA", "\"tiecode\""
+        }
+    }
+
+    sourceSets {
+        main {
+            res.srcDirs = [
+                    'src/main/res',
+                    'src/main/res/views/app',
+                    'src/main/res/views/activity/module/browser',
+                    'src/main/res/views/activity/module/file',
+                    'src/main/res/views/activity/module/plugin',
+                    'src/main/res/views/activity/module/setting',
+                    'src/main/res/views/activity/module/splash',
+                    'src/main/res/views/activity/module/viewer',
+                    'src/main/res/views/activity/module/welcome',
+                    'src/main/res/views/activity/module/console',
+                    'src/main/res/views/activity/module/feedback',
+                    'src/main/res/views/activity/module/search',
+                    'src/main/res/views/activity/module/social',
+                    'src/main/res/views/activity/project/domain',
+                    'src/main/res/views/activity/project/create',
+                    'src/main/res/views/activity/main',
+                    'src/main/res/views/activity/module',
+                    'src/main/res/views/activity/project',
+                    'src/main/res/views/ext/file',
+                    'src/main/res/views/ext/editor',
+                    // widget 桌面小组件之类
+                    'src/main/res/views/appwidget'
+            ]
+        }
+        studio {
+            java.srcDirs += 'src/studio/java'
+            res.srcDirs += 'src/studio/res'
+            assets.srcDirs += 'src/studio/assets'
+        }
+        tiecode {
+            java.srcDirs += 'src/tiecode/java'
+            res.srcDirs += 'src/tiecode/res'
+            assets.srcDirs += 'src/tiecode/assets'
+        }
+    }
+
+    signingConfigs {
+        if (hasCustomSigning) {
+            release {
+                storeFile file(customSignStorePath)
+                storePassword customSignStorePass.toString()
+                keyAlias customSignKeyAlias.toString()
+                keyPassword customSignKeyPass.toString()
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (hasCustomSigning) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        release {
+            if (hasCustomSigning) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    configurations {
+        cleanedAnnotations
+        implementation.exclude group: 'org.jetbrains', module: 'annotations'
+        implementation.exclude group: 'com.intellij', module: 'annotations'
+        implementation.exclude group: 'org.slf4j', module: 'jcl-over-slf4j'
+        implementation.exclude group: 'com.jcraft', module: 'jsch.agentproxy.core'
+        implementation.exclude group: 'org.eclipse.aether', module: 'aether-transport-http'
+    }
+
+    packagingOptions {
+        pickFirst 'license/README.dom.txt'
+        pickFirst 'license/LICENSE.dom-documentation.txt'
+        pickFirst 'license/NOTICE'
+        pickFirst 'license/LICENSE.dom-software.txt'
+        pickFirst 'license/LICENSE'
+        exclude 'LICENSES.txt'
+        exclude 'META-INF/plexus/components.xml'
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/sisu/javax.inject.Named'
+        exclude 'META-INF/services/javax.annotation.processing.Processor'
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation project(':Rapid-Core:Annotation:Boot-Annotation')
+    kapt project(':Rapid-Core:Annotation:Boot-Processor')
+    api project(':Rapid-SDK:Utilities-Android')
+    api project(':Rapid-SDK:FileCopyProtocol')
+    api project(':Rapid-SDK:JNotify-Android')
+    api project(':Rapid-Core:Framework:Extension-Main')
+    api project(':Rapid-Core:Framework:KotlinExt-Api')
+    api project(':Rapid-Core:Component:Terminal')
+    api project(':Rapid-Core:Component:UI')
+    api project(':Rapid-Core:Component:IPE-Cloud')
+    api project(':Rapid-Core:Component:General')
+    api project(':Rapid-Core:Program:ProgramManager')
+    api project(':Rapid-Toolchain:Android-General')
+    api project(':Product-Plugin:Git')
+    api project(':Product-Plugin:BasicLanguages')
+    api project(':Product-Plugin:Markdown')
+    api project(':Product-Plugin:MediaView')
+    api project(':Product-Plugin:ApkSupport')
+    api project(':Product-Plugin:AI:AI-Base')
+    api project(':Product-Plugin:AI:Android-Assistant')
+    studioApi project(':Product-Plugin:Java')
+    tiecodeApi project(':Product-Plugin:Tiecode:Tiecode-Main')
+    tiecodeApi project(':Product-Plugin:AndroJs')
+
+    implementation libs.shizuku.api
+    implementation libs.shizuku.provider
+
+    implementation libs.bmob
+    implementation libs.rx.java
+    implementation libs.rx.android
+    implementation libs.okhttp
+    implementation libs.okio
+    implementation libs.gson
+
+    implementation libs.tencent.bugly
+    implementation libs.tencent.x5
+    implementation libs.agentweb
+    implementation libs.agentweb.filechooser
+    implementation libs.permissionx
+    implementation libs.recyclerview.adapter.helper
+
+    implementation libs.kotlin.stdlib
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.androidx.core.ktx
+    implementation libs.legacy.support.v4
+    implementation libs.navigation.ui.ktx
+    implementation libs.navigation.fragment.ktx
+    implementation libs.work.runtime
+    implementation libs.constraintlayout
+    implementation libs.recyclerview
+    implementation libs.room.runtime
+    kapt libs.room.compiler
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

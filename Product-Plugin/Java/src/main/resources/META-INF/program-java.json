@@ -1,0 +1,60 @@
+{
+  "id": "studio.java",
+  "name": "Java系列项目管理器",
+  "engine": "plugin",
+  "description": "Java系列项目管理器，用于支持创建Java控制台项目、标准安卓项目、SpringBoot项目以及运行打包构建等功能",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "移动IPE联合成员",
+    "url": "*",
+    "email": "*"
+  },
+  "extension": [
+    {
+      "point": "application",
+      "class": "studio.java.JavaPluginApplication"
+    },
+    {
+      "point": "platform.settingsBuilder",
+      "class": "studio.java.setting.JavaSeriesSettingsBuilder"
+    },
+    {
+      "point": "platform.event.logReceiver",
+      "class": "studio.java.android.event.DefaultLogReceiverEvent"
+    },
+    {
+      "point": "project.manager",
+      "class": "studio.java.android.project.AndroidProjectManager"
+    },
+    {
+      "point": "project.manager",
+      "class": "studio.java.console.project.JavaConsoleProjectManager"
+    },
+    {
+      "point": "domain.event.window",
+      "class": "studio.java.android.event.CheckResModifyEvent",
+      "scope": {
+        "unit": "project",
+        "identifier": "std.android"
+      }
+    },
+    {
+      "point": "domain.event.window",
+      "class": "studio.java.base.event.GradleWindowEvent",
+      "scope": {
+        "unit": "project",
+        "identifiers": ["std.android", "std.java.console"]
+      }
+    },
+    {
+      "point": "domain.menu.editor.code",
+      "class": "studio.java.android.menu.DesignerEditorMenuAction"
+    },
+    {
+      "point": "platform.editor.colorConfig",
+      "class": "studio.java.base.lang.java.color.JavaColorConfigGroup"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<com.qiplat.open.ui.module.layout.QiAppbarLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_app_bar"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:backgroundTint="?android:attr/windowBackground"
+    android:fitsSystemWindows="true"
+    android:visibility="visible"
+    app:elevation="0dp"
+    app:expanded="false">
+
+    <com.qiplat.open.ui.module.bar.QiToolBar
+        android:id="@+id/main_toolbar"
+        android:layout_width="wrap_content"
+        android:layout_height="35dp"
+        app:contentInsetStart="0dp"
+        app:titleMarginBottom="0dp"
+        app:titleMarginStart="0dp">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/top_bar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.qiplat.open.ui.module.layout.QiFrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="15dp"
+                    android:gravity="bottom|start">
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/top_bar_title"
+                                    android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="2dp"
+                        android:gravity="center"
+                        android:text="书契"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:transitionName="title_btn" />
+
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+                <com.qiplat.open.ui.module.progress.QiProgressBar
+                    android:id="@+id/top_bar_progress"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="right|bottom"
+                    android:layout_marginRight="8dp"
+                    android:layout_marginBottom="2dp"
+                    android:indeterminate="true"
+                    android:indeterminateDrawable="@drawable/ic_progress_top_bar"
+                    android:visibility="gone" />
+
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center|start"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp">
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/top_bar_back_text"
+                                    android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+            </com.qiplat.open.ui.module.layout.QiFrameLayout>
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.bar.QiToolBar>
+
+</com.qiplat.open.ui.module.layout.QiAppbarLayout>
+

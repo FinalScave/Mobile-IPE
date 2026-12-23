@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <string name="text_layout_designer_elements">组件</string>
+    <string name="text_layout_designer_element_tree">布局结构</string>
+    <string name="text_layout_designer_element_property">属性配置</string>
+    <string name="text_layout_designer_edit">编辑</string>
+    <string name="text_layout_designer_property">属性</string>
+    <string name="text_layout_designer_missing_element">当前未选中任何组件</string>
+</resources>

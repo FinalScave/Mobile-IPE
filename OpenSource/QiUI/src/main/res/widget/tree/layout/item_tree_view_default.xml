@@ -1,0 +1,33 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center|left"
+        tools:ignore="RtlHardcoded">
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:id="@+id/tree_icon"
+            android:src="@drawable/ic_arrow_right"
+            app:tintMode="src_atop"
+            app:tint="@color/textColorPrimary"
+            android:padding="12dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            style="@style/QiUI.TextDefault"
+            android:id="@+id/tree_text"
+            android:layout_weight="1.0"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="16sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

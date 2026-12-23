@@ -1,0 +1,1 @@
+-keep class studio.androjs.** { public *; }

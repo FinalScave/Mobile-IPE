@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="text_margin">16dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+    <!--边距相关-->
+    <dimen name="margin_start_end">15dp</dimen>
+    <dimen name="margin_top_bottom">10dp</dimen>
+
+
+    <!--圆角相关-->
+    <dimen name="radius_normal">15dp</dimen>
+    <dimen name="radius_small">3dp</dimen>
+
+</resources>

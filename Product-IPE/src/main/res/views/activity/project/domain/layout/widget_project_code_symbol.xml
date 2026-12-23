@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:maxHeight="300dp">
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/symbol_file_type_tab"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        app:tabGravity="start" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/symbol_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <com.rapid.android.ui.widget.editor.QiCodeEditor
+        android:id="@+id/symbol_preview"
+        android:layout_width="match_parent"
+        android:layout_height="140dp" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/symbol_go"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:padding="8dp"
+        android:layout_gravity="end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="10dp"
+        app:srcCompat="@drawable/ic_definition_arrow_right"
+        android:background="?attr/selectableItemBackgroundBorderless" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

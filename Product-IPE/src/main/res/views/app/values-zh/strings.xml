@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--通用-->
+    <string name="intent_filter_import_project">导入工程</string>
+    <string name="intent_filter_install_plugin">安装插件</string>
+    <string name="intent_filter_import_theme">导入编辑器主题</string>
+    <string name="intent_filter_open_plugin">启动插件</string>
+    <string name="text_tip">提示</string>
+    <string name="text_ok">确定</string>
+    <string name="text_cancel">取消</string>
+    <string name="text_app_crash">App发生崩溃</string>
+    <string name="text_app_crash_desc">App发生崩溃，可自行查看处理</string>
+    <string name="text_app_crash_detail">查看详情</string>
+
+    <!--欢迎界面-->
+    <string name="text_skip">跳过</string>
+    <string name="text_start">开始</string>
+    <string name="tip_go_right">右划以继续</string>
+    <string name="start_title_ui">优美UI设计</string>
+    <string name="start_intro_ui">大圆角、卡片式、强动效设计</string>
+    <string name="start_title_core">优秀核心架构</string>
+    <string name="start_intro_core">插件式、模块式、可扩展开发</string>
+    <string name="start_title_perfomance">性能极致优化</string>
+    <string name="start_intro_perfomance">精简项目，筛除大量项目冗余</string>
+    <string name="start_title_community">云端结合社区</string>
+    <string name="start_intro_community">动态更新，各路神仙开源盛典</string>
+    <string name="start_title_platform">书契工程平台</string>
+    <string name="start_intro_platform">致力于手机端集成工程开发环境</string>
+
+    <!--Splash界面-->
+    <string name="tip_plugin_install_start">插件安装成功，已立即生效！</string>
+    <string name="tip_plugin_install_require_reboot">该插件需要重启软件才会生效！</string>
+    <string name="tip_plugin_install_load_fail">插件安装成功,但加载失败,已进行卸载</string>
+    <string name="tip_invalid_file">非法文件</string>
+    <string name="text_permission_request_explain">安卓11以上需要申请访问外部目录权限，否则无法将从外部目录导入工程</string>
+    <string name="text_accept">同意</string>
+    <string name="text_refuse">拒绝</string>
+    <string name="tip_plugin_install_tiecode">无法安装结绳系列插件</string>
+    <string name="text_getiing_started">开启此软件</string>
+
+    <!--首次启动阅读协议界面-->
+    <string name="tip_user_schema_require">使用须知</string>
+    <string name="tip_read_user_schema">在使用软件之前，请您仔细阅读本软件的用户协议和隐私政策</string>
+    <string name="text_enter_app_cloud">进入完整版</string>
+    <string name="text_enter_app_standalone">进入单机版</string>
+    <string name="text_me_read_start">我已阅读</string>
+    <string name="text_me_read_schema">用户协议</string>
+    <string name="text_me_read_agree">并同意</string>
+    <string name="text_me_read_privacy">隐私政策</string>
+    <string name="text_me_read_known">并知悉</string>
+    <string name="tip_read_schema_first">请先阅读用户协议并同意</string>
+    <string name="tip_read_privacy_first">请先阅读隐私政策并知悉</string>
+
+    <!--主界面-->
+    <string name="plugin_activate_error">插件加载错误</string>
+    <!--菜单-->
+    <string name="menu_create_project">创建工程</string>
+    <string name="menu_setting">设置</string>
+    <string name="menu_manage_plugin">插件</string>
+    <string name="menu_install_plugin">安装插件</string>
+    <string name="menu_import_project">导入工程</string>
+    <string name="menu_help">文档</string>
+    <string name="menu_cloud">云端书契</string>
+    <string name="menu_website">官方网站</string>
+    <string name="menu_donate">捐赠通道</string>
+    <string name="menu_functions">功能</string>
+    <!--对话框-->
+    <string name="dialog_title_cloud_app">云书契</string>
+    <string name="dialog_title_create_option">选择方式</string>
+    <!--底栏-->
+    <string name="title_project">项目</string>
+    <string name="title_sample">平台</string>
+    <string name="title_center_menu">菜单</string>
+    <string name="title_compass">发现</string>
+    <string name="title_me">我</string>
+    <!--QQ访问权限-->
+    <string name="dialog_content_permit_qq">安卓11以上需要为书契授予QQ下载目录访问权限，否则无法从QQ下载目录导入文件，是否立即授权？</string>
+    <!--云版本提示-->
+    <string name="text_start_cloud">开启云书契</string>
+    <string name="text_agree_cloud_schema">同意《书契用户协议》和《隐私协议》</string>
+    <string name="tip_clout_unsupoort">当前暂不支持开启云版本</string>
+    <string name="tip_agree_schema">请先勾选协议</string>
+    <string name="tip_cloud1">经过简单的注册和登录后，可享受\n书契联网版本更多功能哦!</string>
+    <string name="tip_cloud2">云版本功能更多,体验更好!</string>
+    <string name="tip_cloud3">书契可以完全单机运行，云版本\n是锦上添花的作用!</string>
+    <!--搜索-->
+    <string name="title_search">搜索</string>
+    <string name="tip_search_input">输入命令、工程等名称进行搜索</string>
+    <!--没有项目提示-->
+    <string name="tip_no_project">当前无项目</string>
+    <string name="tip_main_menu_action">点击创建项目</string>
+    <!--导入工程提示-->
+    <string name="tip_import_project_success">导入工程成功</string>
+    <string name="tip_import_project_fail">导入工程失败</string>
+    <string name="tip_manager_not_found">未找到"%s"支持插件</string>
+    <string name="tip_install_apk1">检测到.apk.1文件，使用系统安装器安装</string>
+    <!--检测更新-->
+    <string name="dialog_title_update">有新版本</string>
+    <string name="dialog_button_update_ok">立即下载</string>
+    <string name="dialog_button_update_extra">备用链接</string>
+    <string name="dialog_button_update_neg">浏览器下载</string>
+    <string name="dialog_button_update_exit">退出</string>
+    <string name="tip_newest_version">当前已是最新版</string>
+    <!--用户资格检测-->
+    <string name="dialog_title_user_license">使用提示</string>
+    <string name="dialog_content_user_license">您暂时没有内测版使用权限，是否立即申请？</string>
+    <string name="dialog_content_user_license_confirming">您的内测申请正在审核中，请耐心等待</string>
+    <string name="dialog_button_user_license_apply">立即申请</string>
+    <string name="tip_user_license_apply_success">申请成功，请等待审核</string>
+    <string name="tip_user_license_apply_failed">申请失败</string>
+    <string name="dialog_title_apply_user_license">申请内测</string>
+    <string name="dialog_hint_name_apply_user_license">昵称</string>
+    <string name="dialog_hint_contact_apply_user_license">联系方式</string>
+    <string name="dialog_hint_reason_apply_user_license">申请理由</string>
+    <!--工程列表-->
+    <string name="desc_project_modify">修改:%s前</string>
+    <string name="desc_project_modify_year">年</string>
+    <string name="desc_project_modify_month">月</string>
+    <string name="desc_project_modify_week">周</string>
+    <string name="desc_project_modify_day">天</string>
+    <string name="desc_project_modify_hour">小时</string>
+    <string name="desc_project_modify_minute">分钟</string>
+    <string name="desc_project_modify_second">秒</string>
+    <string name="desc_project_modify_millis">毫秒</string>
+
+    <!--创建项目界面-->
+    <string name="title_create_project">创建工程</string>
+    <string name="text_project_type">工程类型</string>
+    <string name="text_project_template">工程模板</string>
+    <string name="text_project_name">工程名称</string>
+    <string name="text_commit_project">创建</string>
+    <string name="tip_project_template_empty">%s管理器未提供任何模板，无法创建工程</string>
+    <string name="tip_project_name_empty">工程名称不能为空</string>
+    <string name="tip_project_name_space_invalid">工程名称不能包含空格</string>
+    <string name="tip_project_name_conflict">已存在同名工程</string>
+    <string name="tip_project_template_null">未选择工程模板</string>
+    <string name="tip_create_project_fail1">创建工程配置文件失败</string>
+    <string name="tip_create_project_fail2">写出工程属性失败</string>
+    <!--选择模板界面-->
+    <string name="title_select_template">选择模板</string>
+
+    <!--领域工程编辑界面-->
+    <string name="title_domain">编辑</string>
+    <string name="text_project_run_config">运行配置</string>
+    <string name="text_project_run_config_null">无</string>
+    <string name="dialog_title_run_config">运行配置</string>
+    <string name="tip_replace_finish">替换完毕</string>
+    <string name="title_domain_left">左侧工具页</string>
+    <string name="title_domain_right">右侧工具页</string>
+    <string name="title_domain_left_structure">结构</string>
+    <string name="title_domain_bottom_debug_log">日志</string>
+    <string name="title_domain_bottom_debug_log_clear">清除日志</string>
+    <string name="title_domain_bottom_build_log">构建</string>
+    <string name="text_system_gc_tip">触发系统GC,距离上次%d毫秒,可用内存%dMB</string>
+    <!--内容-->
+    <string name="tip_project_loading">正在载入工程...</string>
+    <string name="tip_project_loading_failed_refresh">刷新</string>
+    <string name="tip_project_loading_language_engine">初始化语言服务引擎...</string>
+    <!--文件-->
+    <string name="dialog_title_file_open">打开方式</string>
+    <!--语言服务客户端相关-->
+    <string name="tip_definition_find_empty">未找到任何定义</string>
+    <string name="dialog_title_found_difinitions">定义</string>
+    <string name="tip_implementation_find_empty">未找到任何实现</string>
+    <string name="dialog_title_found_implementation">实现</string>
+    <string name="tip_reference_find_empty">未找到任何引用</string>
+    <string name="dialog_title_found_references">引用</string>
+    <string name="tip_symbol_find_empty">在项目中未找到该符号</string>
+    <string name="dialog_title_found_symbols">结果</string>
+
+    <!--浏览器界面-->
+    <string name="title_browser">浏览器</string>
+    <string name="tip_browser">书契官网 www.qiplat.com</string>
+    <string name="tip_webview_err">页面错误</string>
+    <string name="menu_forward">前进</string>
+    <string name="menu_backward">后退</string>
+
+    <!--选择文件界面-->
+    <string name="title_select_file">选择文件</string>
+    <string name="text_select_pattern">选择文件：%s</string>
+    <string name="text_user_current_dir">使用该文件夹</string>
+    <string name="text_mark_dir">收藏</string>
+    <string name="tip_mark">已收藏</string>
+    <string name="dialog_content_mark">是否收藏：%s</string>
+    <string name="dialog_content_unmark">是否取消收藏：%s</string>
+
+    <!--设置界面-->
+    <string name="title_setting">设置</string>
+    <string name="text_current_app_version">当前版本</string>
+    <string name="user_logout">退出登录</string>
+    <string name="setting_group_platform">平台</string>
+    <string name="setting_group_project_manager">项目管理器</string>
+    <string name="setting_group_tools">工具</string>
+    <string name="item_appearance_title">外观</string>
+    <string name="item_appearance_desc">外观</string>
+    <string name="item_appearance_theme">软件主题</string>
+    <string name="item_appearance_theme_dark">夜间模式</string>
+    <string name="item_appearance_theme_desc">设置软件的主题</string>
+    <string name="item_appearance_theme_default">默认暗色主题</string>
+    <string name="item_appearance_standalone">单机模式</string>
+    <string name="item_appearance_standalone_desc">是否开启单机模式</string>
+    <string name="tip_standalone_enabled">开启成功，下次启动生效</string>
+    <string name="tip_standalone_disabled">云版本需从首页功能界面签订协议后开启</string>
+    <string name="item_editor">编辑器</string>
+    <string name="item_editor_desc">更改编辑器属性或管理主题</string>
+    <string name="setting_group_theme">主题相关</string>
+    <string name="item_editor_theme">编辑器主题</string>
+    <string name="item_editor_theme_desc">设置代码编辑器的主题</string>
+    <string name="item_editor_theme_default">默认黑色主题</string>
+    <string name="item_editor_theme_export">导出编辑器主题</string>
+    <string name="item_editor_theme_export_desc">导出当前编辑器主题为.reh文件</string>
+    <string name="tip_editor_theme_export_success">导出成功</string>
+    <string name="tip_editor_theme_export_fail">导出失败</string>
+    <string name="item_editor_theme_import">导入编辑器主题</string>
+    <string name="item_editor_theme_import_desc">导入.reh文件为编辑器主题</string>
+    <string name="item_about">软件相关</string>
+    <string name="item_about_desc">查看APP的相关信息或权限</string>
+    <string name="setting_group_permission">权限</string>
+    <string name="item_about_open_source">开源相关</string>
+    <string name="item_about_open_source_desc">查看本软件使用的开源项目</string>
+    <string name="item_about_user_schema">用户协议</string>
+    <string name="item_about_user_schema_desc">查看本软件的用户使用协议</string>
+    <string name="item_about_user_privacy">隐私政策</string>
+    <string name="item_about_user_privacy_desc">查看本软件的用户隐私政策</string>
+    <string name="item_about_us">关于我们</string>
+    <string name="item_about_us_desc">关于移动IPE联合成员</string>
+    <string name="item_about_thanks">特别鸣谢</string>
+    <string name="item_about_thanks_desc">特别感谢对本软件作出杰出贡献的人</string>
+    <string name="tip_import_theme_success">导入编辑器主题成功</string>
+    <string name="tip_import_theme_fail">导入编辑器主题失败</string>
+    <string name="dialog_title_choose_theme">选择主题</string>
+    <string name="dialog_button_editor_theme_ok">创建新的编辑器主题</string>
+    <string name="dialog_button_editor_theme_extra">修改当前主题</string>
+    <string name="name_app_theme_default_light">默认亮色主题</string>
+    <string name="name_app_theme_default_dark">默认暗色主题</string>
+    <!--编辑器主题设置-->
+    <string name="title_editor_theme">编辑器主题</string>
+    <string name="name_editor_theme_default_light">默认亮色主题</string>
+    <string name="name_editor_theme_default_dark">默认暗色主题</string>
+    <string name="text_editor_config_font">字体</string>
+    <string name="text_default_font">默认字体</string>
+    <string name="text_font_show">我是字体\nI am Font</string>
+    <string name="text_null">无</string>
+    <string name="text_editor_config_linespacing">行距</string>
+    <string name="text_editor_config_linespacing_desc">编辑器文本行间距</string>
+    <string name="dialog_title_input_linespacing">输入行距</string>
+    <string name="dialog_content_input_linespacing">输入编辑器文本行间距</string>
+    <string name="dialog_title_input_color">输入颜色值</string>
+    <string name="dialog_content_input_color">输入#AARRGGBB格式颜色值</string>
+    <string name="dialog_hint_input_color">如#FFFFFFFF</string>
+    <string name="dialog_button_input_color_extra">选择颜色</string>
+    <string name="tip_color_format_error">颜色格式不正确</string>
+    <string name="dialog_content_color_save">是否保存当前主题？</string>
+    <string name="dialog_button_color_save_ok">保存</string>
+    <string name="dialog_button_color_save_exit">直接退出</string>
+    <string name="dialog_title_input_theme">输入主题名称</string>
+    <string name="dialog_content_input_theme">输入新的编辑器主题名称</string>
+    <string name="dialog_hint_input_theme">如XX主题</string>
+    <string name="tip_input_theme_empty">请输入主题名称</string>
+    <string name="text_theme_color_extends">继承 [%s -> %s]</string>
+
+    <!--插件管理-->
+    <string name="title_plugin_manage">插件</string>
+    <string name="text_plugin_version">版本：%s</string>
+    <string name="text_plugin_author">作者：%s</string>
+
+    <!--异常反馈界面-->
+    <string name="title_feedback">程序异常反馈</string>
+    <string name="text_commit_crash">反馈</string>
+    <string name="tip_app_crash">程序出现异常，请向开发者反馈！</string>
+</resources>

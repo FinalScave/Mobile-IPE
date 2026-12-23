@@ -1,0 +1,94 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace 'com.qiplat.cloud.service'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdkVersion MIN_SDK_VERSION
+        targetSdkVersion TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+}
+
+dependencies {
+    api project(":Rapid-Core:Framework:Api-Platform")
+    api libs.kotlinx.coroutines.core
+    api libs.protobuf.java
+    api libs.protobuf.java.util
+    api libs.protobuf.kotlin
+    api libs.okhttp
+    api libs.retrofit
+    api libs.sharp.retrofit
+    api libs.fastjson2
+    api libs.hutool
+
+    testImplementation 'junit:junit:4.+'
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
+
+def javaGenDir = new File(projectDir, "src/main/java")
+if (!javaGenDir.exists()) {
+    javaGenDir.mkdirs()
+}
+def kotlinGenDir = new File(projectDir, "src/main/kotlin")
+if (!kotlinGenDir.exists()) {
+    kotlinGenDir.mkdirs()
+}
+afterEvaluate {
+    tasks.register("protoC") {
+        group "ipe"
+        doLast {
+            var protocPath = project.property("ipe.protoc.path") as String
+            if (protocPath == null || protocPath.isEmpty()) {
+                protocPath = "protoc"
+            }
+            exec {
+                def deleteCommand
+                if (System.getProperty("os.name").startsWith("Windows")) {
+                    deleteCommand = ["cmd", "/c", "rmdir", "/s", "/q", javaGenDir.absolutePath]
+                } else {
+                    deleteCommand = ["rm", "-rf", javaGenDir.absolutePath]
+                }
+                workingDir project.file("src/main/proto/com/qiplat/protocol")
+                commandLine(protocPath, deleteCommand)
+                commandLine(protocPath, "--java_out=$javaGenDir", "./IPE.proto")
+            }
+            exec {
+                def deleteCommand;
+                if (System.getProperty("os.name").startsWith("Windows")) {
+                    deleteCommand = ["cmd", "/c", "rmdir", "/s", "/q", kotlinGenDir.absolutePath]
+                } else {
+                    deleteCommand = ["rm", "-rf", kotlinGenDir.absolutePath]
+                }
+                workingDir project.file("src/main/proto/com/qiplat/protocol")
+                commandLine(protocPath, deleteCommand)
+                commandLine(protocPath, "--kotlin_out=$kotlinGenDir", "./IPE.proto")
+            }
+        }
+    }
+}

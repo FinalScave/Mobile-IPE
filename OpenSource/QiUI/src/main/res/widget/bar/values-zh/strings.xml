@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_search">搜索</string>
+    <string name="text_replace">替换</string>
+    <string name="text_replace_all">全部</string>
+</resources>

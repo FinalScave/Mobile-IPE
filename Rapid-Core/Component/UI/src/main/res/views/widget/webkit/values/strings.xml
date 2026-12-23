@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <string name="dialog_title_open_url">Tips</string>
+    <string name="dialog_content_open_url">Open %s?</string>
+    <string name="dialog_title_download">Confirm download</string>
+    <string name="dialog_content_download">Name: %s\nType: %s\nSize: %s</string>
+    <string name="dialog_button_positive_download">Download</string>
+    <string name="tip_download">Downloading...</string>
+</resources>

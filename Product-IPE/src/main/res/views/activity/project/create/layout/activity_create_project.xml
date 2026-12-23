@@ -1,0 +1,148 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!--头像-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:translationZ="100dp">
+        <!--头像框-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="80dp"
+            android:layout_height="85dp"
+            android:background="@drawable/bac_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="5dp">
+
+            <com.qiplat.open.ui.module.image.QiRoundImageView
+                android:id="@+id/project_icon"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:scaleType="fitXY"
+                app:srcCompat="@drawable/ic_project_type_default"
+                app:type="round" />
+
+            <!--<com.qiplat.open.ui.module.text.impl.TieTextView
+                    android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center"
+                android:text="图标"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />-->
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--内容-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="-60dp"
+        android:background="@drawable/bac_card_no_bottom"
+        android:orientation="vertical"
+        android:gravity="top"
+        android:paddingTop="65dp"
+        android:paddingBottom="5dp">
+
+        <!--工程类型-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:gravity="center|left"
+            android:orientation="horizontal"
+            tools:ignore="RtlHardcoded">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                    android:text="@string/text_project_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.qiplat.open.ui.module.spinner.QiSpinner
+                android:id="@+id/project_types_spinner"
+                android:layout_weight="1.0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"/>
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--模板选择-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/template_field_root"
+            android:layout_marginBottom="5dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.rapid.android.ui.widget.input.SelectionInputField
+                android:id="@+id/template_field"
+                app:select_input_editable="false"
+                app:select_input_title="@string/text_project_template"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--工程信息-->
+        <com.qiplat.open.ui.module.scroll.QiScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!--工程名称-->
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_marginBottom="5dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.rapid.android.ui.widget.input.TextInputField
+                        android:id="@+id/project_name_field"
+                        app:text_inputTitle="@string/text_project_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+                <!--其他信息-->
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:id="@+id/project_info_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:gravity="center">
+
+                    <com.qiplat.open.ui.module.button.QiButton
+                        android:id="@+id/btn_create_project"
+                                android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginRight="20dp"
+                        android:text="@string/text_commit_project" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        </com.qiplat.open.ui.module.scroll.QiScrollView>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

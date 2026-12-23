@@ -1,0 +1,42 @@
+<com.qiplat.open.ui.module.layout.QiCoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/windowBackground">
+
+    <com.rapid.android.ui.widget.selector.color.ColorPickerLayout
+        android:id="@+id/color_picker"
+        android:layout_weight="1.0"
+        android:layout_marginBottom="60dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:layout_marginBottom="@dimen/margin_top_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="50dp">
+
+        <com.qiplat.open.ui.module.button.QiButton
+            android:id="@+id/color_cancel"
+            style="@style/QiUI.ButtonNegative"
+            android:layout_weight="1.0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="@dimen/margin_start_end"
+            android:layout_marginRight="@dimen/margin_start_end"
+            android:text="取消" />
+
+        <com.qiplat.open.ui.module.button.QiButton
+            android:id="@+id/color_ok"
+            android:layout_weight="1.0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="@dimen/margin_start_end"
+            android:layout_marginRight="@dimen/margin_start_end"
+            android:text="复制" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiCoordinatorLayout>

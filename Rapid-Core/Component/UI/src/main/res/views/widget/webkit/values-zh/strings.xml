@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <string name="dialog_title_open_url">提示</string>
+    <string name="dialog_content_open_url">是否打开%s</string>
+    <string name="dialog_title_download">下载提示</string>
+    <string name="dialog_content_download">名称：%s\n类型：%s\n大小：%s</string>
+    <string name="dialog_button_positive_download">下载</string>
+    <string name="tip_download">正在下载...</string>
+</resources>

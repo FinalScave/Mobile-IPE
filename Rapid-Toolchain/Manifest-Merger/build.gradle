@@ -1,0 +1,43 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.rapid.toolchain.android.manifest'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    api project(':Rapid-Toolchain:OpenJdk9-Compiler')
+    implementation project(':Rapid-Core:Framework:Api-Platform')
+    implementation libs.annotation
+    implementation libs.guava
+    implementation libs.sdklib
+    api libs.commons.compress
+    api libs.commons.io
+    api libs.batik.css
+    api libs.batik.util
+    api libs.xerces.impl
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

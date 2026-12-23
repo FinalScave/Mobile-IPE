@@ -1,0 +1,30 @@
+<resources>
+    <declare-styleable name="IconItemView">
+        <attr name="icon_item_title" format="string" />
+        <attr name="icon_item_src" format="reference" />
+    </declare-styleable>
+    <declare-styleable name="IconItemHorizontal">
+        <attr name="icon_item_horizontal_title" format="string" />
+        <attr name="icon_item_horizontal_src" format="reference" />
+    </declare-styleable>
+    <declare-styleable name="SettingItemView">
+        <attr name="setting_item_title" format="string" />
+    </declare-styleable>
+    <declare-styleable name="TextArrowItemView">
+        <attr name="text_arrow_item_title" format="string" />
+        <attr name="text_arrow_item_title_secondary" format="string" />
+        <attr name="text_arrow_item_default_text" format="string" />
+    </declare-styleable>
+    <declare-styleable name="TextSwitchItemView">
+        <attr name="text_switch_item_title" format="string" />
+        <attr name="text_switch_item_title_secondary" format="string" />
+        <attr name="text_switch_button_checked" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="LargeMenuItemView">
+        <attr name="menu_item_title" format="string" />
+        <attr name="menu_item_src" format="reference" />
+    </declare-styleable>
+    <declare-styleable name="SideMenuItemView">
+        <attr name="menu_item_text" format="string" />
+    </declare-styleable>
+</resources>

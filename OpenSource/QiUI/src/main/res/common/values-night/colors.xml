@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--4.0主题颜色-->
+    <color name="colorPrimary">#ff000b</color>
+    <color name="colorPrimaryDark">#D32F2F</color>
+    <color name="colorAccent">#F44336</color>
+    <color name="splashColor">#212121</color>
+    <color name="windowBackground">#000000</color>
+    <color name="colorButtonNormal">#111111</color>
+    <color name="textColorPrimary">#FFFFFF</color>
+    <color name="textColorSecondary">#E0E0E0</color>
+    <color name="colorForeground">#1C1C1C</color>
+    <color name="colorControlNormal">#000000</color>
+    <color name="navigationBarColor">@color/windowBackground</color>
+    <color name="statusBarColor">@color/colorButtonNormal</color>
+
+    <!-- 额外颜色类-->
+    <color name="mainColor">#222222</color>
+    <color name="mainTouchColor">#212121</color>
+    <color name="mainDividerColor">#3E3E3E</color>
+    <color name="mainNegativeColor">#222222</color>
+    <color name="mainNegativeTextColor">#e0e0e0</color>
+    <color name="TransMainColor">#70222222</color>
+    <color name="TransMainTouchColor">#70212121</color>
+    <color name="TransMainTextColor">#E0E0E0</color>
+    <color name="TransMainDividerColor">#703E3E3E</color>
+    <color name="TransMainBorderColor">#E0E0E0</color>
+    <color name="UnClickableColor">#a0a0a0</color>
+    <color name="BalloonColor">#3E3E3E</color>
+</resources>

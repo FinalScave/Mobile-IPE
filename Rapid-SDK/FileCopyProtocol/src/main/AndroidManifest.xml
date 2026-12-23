@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".FileCopyBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.rapid.intent.action.FILE_WILL_COPY" />
+                <action android:name="com.rapid.intent.action.FILE_ALREADY_COPIED" />
+                <action android:name="com.rapid.intent.action.FILE_CANCEL_COPY" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name=".FileCopyContentProvider"
+            android:authorities="${applicationId}.FileCopyContentProvider"
+            android:exported="true"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/rapid_fcp_provider" />
+        </provider>
+    </application>
+</manifest>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="360dp"
+    android:minHeight="200dp"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <com.qiplat.open.ui.widget.input.QiActionIconInputField
+            app:text_titleHidden="true"
+            app:text_actionIcon="@drawable/ic_domain_menu_color"
+            android:id="@+id/editor_color_adjust_input"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_marginEnd="10dp"
+            android:id="@+id/editor_color_adjust_drawable"
+            android:layout_width="120dp"
+            android:layout_height="match_parent" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:layout_marginTop="10dp"
+        android:background="?android:attr/textColorSecondary" />
+
+    <com.rapid.android.ui.widget.editor.QiCodeEditor
+        android:id="@+id/editor_color_adjust_sample"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

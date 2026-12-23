@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="LayoutLightTheme" parent="Theme.MaterialComponents.Light">
+        <item name="colorPrimary">#F44336</item>
+        <item name="colorPrimaryDark">#D32F2F</item>
+        <item name="colorAccent">#F44336</item>
+
+        <item name="android:windowBackground">#F7F8F9</item>
+        <item name="android:textColor">#212121</item>
+        <item name="android:textColorPrimary">#212121</item>
+        <item name="android:textColorSecondary">#757575</item>
+        <item name="android:colorForeground">#E8E8E8</item>
+        <item name="android:colorBackground">#F7F8F9</item>
+        <!-- 状态栏相关颜色 -->
+        <item name="android:statusBarColor">#ffffff</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+    </style>
+
+    <style name="LayoutDarkTheme" parent="Theme.MaterialComponents">
+        <item name="colorPrimary">#F44336</item>
+        <item name="colorPrimaryDark">#D32F2F</item>
+        <item name="colorAccent">#F44336</item>
+
+        <item name="android:windowBackground">#222222</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#E0E0E0</item>
+        <item name="android:colorForeground">#1C1C1C</item>
+        <!-- 状态栏相关颜色 -->
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>

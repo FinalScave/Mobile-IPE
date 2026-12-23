@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--通用-->
+    <string name="intent_filter_import_project">Import Project</string>
+    <string name="intent_filter_install_plugin">Install Plugin</string>
+    <string name="intent_filter_import_theme">Import Editor Theme</string>
+    <string name="intent_filter_open_plugin">Start Plugin</string>
+    <string name="text_tip">Tip</string>
+    <string name="text_ok">OK</string>
+    <string name="text_cancel">Cancel</string>
+    <string name="text_app_crash">App Crashed</string>
+    <string name="text_app_crash_desc">App crashed, you can view and handle it yourself</string>
+    <string name="text_app_crash_detail">View</string>
+
+    <!--欢迎界面-->
+    <string name="text_skip">Skip</string>
+    <string name="text_start">Start</string>
+    <string name="tip_go_right">Swipe left to continue</string>
+    <string name="start_title_ui">Elegant UI Design</string>
+    <string name="start_intro_ui">Roundness, Cards, Animations-driven Design</string>
+    <string name="start_title_core">Outstanding Core Architect</string>
+    <string name="start_intro_core">Pluggable, Modularised, Extendable Development</string>
+    <string name="start_title_perfomance">Extremely Optimized Performance</string>
+    <string name="start_intro_perfomance">Simplified project, without redundancy</string>
+    <string name="start_title_community">Cloud Community</string>
+    <string name="start_intro_community">Dynamically updated content, Open-source fest of masters</string>
+    <string name="start_title_platform">Qi Platform for Projects</string>
+    <string name="start_intro_platform">Devoted to mobile integrated development environment</string>
+
+    <!--Splash界面-->
+    <string name="tip_plugin_install_start">Plugin successfully is installed and enabled now</string>
+    <string name="tip_plugin_install_require_reboot">A restart is required before the plugin takes effect</string>
+    <string name="tip_plugin_install_load_fail">Plugin is successfully installed but failed to load. It is uninstalled now.</string>
+    <string name="tip_invalid_file">Invalid file</string>
+    <string name="text_permission_request_explain">We need access to your external storage on Android 11 or above to import projects from external storage</string>
+    <string name="text_accept">Accept</string>
+    <string name="text_refuse">Refuse</string>
+    <string name="tip_plugin_install_tiecode">Failed to install Tiecode series plugin</string>
+    <string name="text_getiing_started">Getting Started in This App</string>
+
+    <!--首次启动阅读协议界面-->
+    <string name="tip_user_schema_require">Usage Notice</string>
+    <string name="tip_read_user_schema">Before using App, please read our User Agreements and Privacy Policy carefully</string>
+    <string name="text_enter_app_cloud">Explore Full</string>
+    <string name="text_enter_app_standalone">Explore Standalone</string>
+    <string name="text_me_read_start">I\'ve read App\'s&#160;</string>
+    <string name="text_me_read_schema">User Agreements</string>
+    <string name="text_me_read_agree">&#160;and accept</string>
+    <string name="text_me_read_privacy">Privacy Policy</string>
+    <string name="text_me_read_known">&#160;and understand</string>
+    <string name="tip_read_schema_first">Please read and accept user agreements first</string>
+    <string name="tip_read_privacy_first">Please read and understand our privacy policy first</string>
+
+    <!--主界面-->
+    <string name="plugin_activate_error">Plugin active error</string>
+    <!--菜单-->
+    <string name="menu_create_project">Create Project</string>
+    <string name="menu_setting">Settings</string>
+    <string name="menu_manage_plugin">Plugins</string>
+    <string name="menu_install_plugin">Install Plugin</string>
+    <string name="menu_import_project">Import Project</string>
+    <string name="menu_help">Documentation</string>
+    <string name="menu_cloud">Cloud Qiplat</string>
+    <string name="menu_website">Official Website</string>
+    <string name="menu_donate">Sponsor</string>
+    <string name="menu_functions">Features</string>
+    <!--对话框-->
+    <string name="dialog_title_cloud_app">Cloud Qipat</string>
+    <string name="dialog_title_create_option">Options</string>
+    <!--底栏-->
+    <string name="title_project">Projects</string>
+    <string name="title_sample">Platform</string>
+    <string name="title_center_menu">Menu</string>
+    <string name="title_compass">Discover</string>
+    <string name="title_me">Me</string>
+    <!--QQ访问权限-->
+    <string name="dialog_content_permit_qq">Android 11 and above need to grant access to the QQ download directory for the deed, otherwise the file cannot be imported from the QQ download directory.Do you want to permit now?</string>
+    <!--云版本提示-->
+    <string name="text_start_cloud">Start Cloud Qiplat</string>
+    <string name="text_agree_cloud_schema">Agree Qiplat User Agreements and Privacy Agreements</string>
+    <string name="tip_clout_unsupoort">Cloud Qiplat is not supported in current version</string>
+    <string name="tip_agree_schema">Please check agreement first</string>
+    <string name="tip_cloud1">Spend few seconds to register and login, and experience\nmore features in Cloud Qiplat!</string>
+    <string name="tip_cloud2">Cloud version with more functions, better experience!</string>
+    <string name="tip_cloud3">Qiplat works fine offline; Cloud Qiplat\nadds even more!</string>
+    <!--搜索-->
+    <string name="title_search">Search</string>
+    <string name="tip_search_input">Enter commands, project names, etc</string>
+    <!--没有项目提示-->
+    <string name="tip_no_project">No project yet</string>
+    <string name="tip_main_menu_action">Click to create one</string>
+    <!--导入工程提示-->
+    <string name="tip_import_project_success">Successfully imported project</string>
+    <string name="tip_import_project_fail">Failed to import project</string>
+    <string name="tip_manager_not_found">Plugins that supports "%s" is not found</string>
+    <string name="tip_install_apk1">Found file with suffix \'.apk.1\', use system installer to install now</string>
+    <!--检测更新-->
+    <string name="dialog_title_update">New version available</string>
+    <string name="dialog_button_update_ok">Download Now</string>
+    <string name="dialog_button_update_extra">Fallback Link</string>
+    <string name="dialog_button_update_neg">Download in browser</string>
+    <string name="dialog_button_update_exit">Exit</string>
+    <string name="tip_newest_version">You are using the latest version</string>
+    <!--用户资格检测-->
+    <string name="dialog_title_user_license">Tips</string>
+    <string name="dialog_content_user_license">You currently do not have permission to use the beta version. Would you like to apply now?</string>
+    <string name="dialog_content_user_license_confirming">Your testing application is currently under review, please be patient and wait</string>
+    <string name="dialog_button_user_license_apply">Apply Now</string>
+    <string name="tip_user_license_apply_success">Application successful, please wait for review</string>
+    <string name="tip_user_license_apply_failed">Application failed</string>
+    <string name="dialog_title_apply_user_license">Apply for testing</string>
+    <string name="dialog_hint_name_apply_user_license">Nickname</string>
+    <string name="dialog_hint_contact_apply_user_license">Contact</string>
+    <string name="dialog_hint_reason_apply_user_license">Reason</string>
+    <!--工程列表-->
+    <string name="desc_project_modify">Modify:%s&#160;ago</string>
+    <string name="desc_project_modify_year">&#160;year(s)</string>
+    <string name="desc_project_modify_month">&#160;month(s)</string>
+    <string name="desc_project_modify_week">&#160;week(s)</string>
+    <string name="desc_project_modify_day">&#160;day(s)</string>
+    <string name="desc_project_modify_hour">&#160;hour(s)</string>
+    <string name="desc_project_modify_minute">&#160;minute(s)</string>
+    <string name="desc_project_modify_second">&#160;second(s)</string>
+    <string name="desc_project_modify_millis">&#160;millis(es)</string>
+
+    <!--创建项目界面-->
+    <string name="title_create_project">Create Project</string>
+    <string name="text_project_type">Project Type</string>
+    <string name="text_project_template">Project Template</string>
+    <string name="text_project_name">Project Name</string>
+    <string name="text_commit_project">Create</string>
+    <string name="tip_project_template_empty">No template found in %s manager,can not create any project</string>
+    <string name="tip_project_name_empty">Project name can not be empty</string>
+    <string name="tip_project_name_space_invalid">Project name can not contain space</string>
+    <string name="tip_project_name_conflict">Project name conflicts with existing project</string>
+    <string name="tip_project_template_null">Please select a project template</string>
+    <string name="tip_create_project_fail1">Failed to create project configurations file</string>
+    <string name="tip_create_project_fail2">Failed to write project properties</string>
+    <!--选择模板界面-->
+    <string name="title_select_template">Select Template</string>
+
+    <!--领域工程编辑界面-->
+    <string name="title_domain">Edit</string>
+    <string name="text_project_run_config">Run Configurations</string>
+    <string name="text_project_run_config_null">null</string>
+    <string name="dialog_title_run_config">Configurations</string>
+    <string name="tip_replace_finish">Replaced texts</string>
+    <string name="title_domain_left">Left Tool Page</string>
+    <string name="title_domain_right">Right Tool Page</string>
+    <string name="title_domain_left_structure">Structure</string>
+    <string name="title_domain_bottom_debug_log">Debug-Logs</string>
+    <string name="title_domain_bottom_debug_log_clear">Clear logs</string>
+    <string name="title_domain_bottom_build_log">Build-Logs</string>
+    <string name="text_system_gc_tip">Triggered system GC, last %d milliseconds, available memory %d MB</string>
+    <!--内容-->
+    <string name="tip_project_loading">Loading project...</string>
+    <string name="tip_project_loading_failed_refresh">Refresh</string>
+    <string name="tip_project_loading_language_engine">Initializing Language Engines...</string>
+    <!--文件-->
+    <string name="dialog_title_file_open">Open with...</string>
+    <!--语言服务客户端相关-->
+    <string name="tip_definition_find_empty">No declarations found</string>
+    <string name="dialog_title_found_difinitions">Declarations</string>
+    <string name="tip_implementation_find_empty">No implementations found</string>
+    <string name="dialog_title_found_implementation">Implementations</string>
+    <string name="tip_reference_find_empty">No references found</string>
+    <string name="dialog_title_found_references">References</string>
+    <string name="tip_symbol_find_empty">The symbol was not found in the project</string>
+    <string name="dialog_title_found_symbols">Result</string>
+
+    <!--浏览器界面-->
+    <string name="title_browser">Browser</string>
+    <string name="tip_browser">Qiplat official website www.qiplat.com</string>
+    <string name="tip_webview_err">Page Error</string>
+    <string name="menu_forward">Forward</string>
+    <string name="menu_backward">Back</string>
+
+    <!--选择文件界面-->
+    <string name="title_select_file">Select a file</string>
+    <string name="text_select_pattern">Select file:%s</string>
+    <string name="text_user_current_dir">Select current directory</string>
+    <string name="text_mark_dir">Mark</string>
+    <string name="tip_mark">Marked</string>
+    <string name="dialog_content_mark">Do you want to mark: %s</string>
+    <string name="dialog_content_unmark">Do you want to unmark: %s</string>
+
+    <!--设置界面-->
+    <string name="title_setting">Settings</string>
+    <string name="text_current_app_version">Version</string>
+    <string name="user_logout">Log out</string>
+    <string name="setting_group_platform">Platform</string>
+    <string name="setting_group_project_manager">Project Managers</string>
+    <string name="setting_group_tools">Tools</string>
+    <string name="item_appearance_title">Appearance</string>
+    <string name="item_appearance_desc">Appearance</string>
+    <string name="item_appearance_theme">App Theme</string>
+    <string name="item_appearance_theme_dark">DarkMode</string>
+    <string name="item_appearance_theme_desc">Configure app theme</string>
+    <string name="item_appearance_theme_default">Default Dark</string>
+    <string name="item_appearance_standalone">Stand-alone Mode</string>
+    <string name="item_appearance_standalone_desc">Whether to enable stand-alone mode</string>
+    <string name="tip_standalone_enabled">Successfully started. The next start will take effect</string>
+    <string name="tip_standalone_disabled">The cloud version needs to be opened after signing the agreement face-to-face from the home page function interface</string>
+    <string name="item_editor">Editor</string>
+    <string name="item_editor_desc">Modify editor properties</string>
+    <string name="setting_group_theme">Theme Related</string>
+    <string name="item_editor_theme">Editor Theme</string>
+    <string name="item_editor_theme_desc">Set theme of code editor</string>
+    <string name="item_editor_theme_default">Default Dark</string>
+    <string name="item_editor_theme_export">Export editor theme</string>
+    <string name="item_editor_theme_export_desc">Export current editor theme as .reh file</string>
+    <string name="tip_editor_theme_export_success">Export succeed</string>
+    <string name="tip_editor_theme_export_fail">Export failed</string>
+    <string name="item_editor_theme_import">Import editor theme</string>
+    <string name="item_editor_theme_import_desc">Import .reh file as editor theme</string>
+    <string name="item_about">Software Related</string>
+    <string name="item_about_desc">View information or permissions of APP</string>
+    <string name="setting_group_permission">Permissions</string>
+    <string name="item_about_open_source">Open Source Related</string>
+    <string name="item_about_open_source_desc">View open-source projects used in this app</string>
+    <string name="item_about_user_schema">User Agreements</string>
+    <string name="item_about_user_schema_desc">View our user agreements</string>
+    <string name="item_about_user_privacy">Privacy Policy</string>
+    <string name="item_about_user_privacy_desc">View our privacy policy</string>
+    <string name="item_about_us">About us</string>
+    <string name="item_about_us_desc">About Mobile IPE Co-owners</string>
+    <string name="item_about_thanks">Acknowledgements</string>
+    <string name="item_about_thanks_desc">Thanks to those who contributed to this project</string>
+    <string name="tip_import_theme_success">Editor theme is imported successfully</string>
+    <string name="tip_import_theme_fail">Failed to import editor theme</string>
+    <string name="dialog_title_choose_theme">Select Theme</string>
+    <string name="dialog_button_editor_theme_ok">Create new editor theme</string>
+    <string name="dialog_button_editor_theme_extra">Modify current theme</string>
+    <string name="name_app_theme_default_light">Default Light</string>
+    <string name="name_app_theme_default_dark">Default Dark</string>
+    <!--编辑器主题设置-->
+    <string name="title_editor_theme">Editor Theme</string>
+    <string name="name_editor_theme_default_light">Default-Light</string>
+    <string name="name_editor_theme_default_dark">Default-Dark</string>
+    <string name="text_editor_config_font">Font</string>
+    <string name="text_default_font">Default Font</string>
+    <string name="text_font_show">我是字体\nI am Font</string>
+    <string name="text_null">None</string>
+    <string name="text_editor_config_linespacing">Line Spacing</string>
+    <string name="text_editor_config_linespacing_desc">Editor text line spacing</string>
+    <string name="dialog_title_input_linespacing">Input line spacing</string>
+    <string name="dialog_content_input_linespacing">Input spacing of editor text line</string>
+    <string name="dialog_title_input_color">Input Color</string>
+    <string name="dialog_content_input_color">Enter your color in #AARRGGBB format</string>
+    <string name="dialog_hint_input_color">Such as #FFFFFFFF</string>
+    <string name="dialog_button_input_color_extra">Select Color</string>
+    <string name="tip_color_format_error">Invalid color format</string>
+    <string name="dialog_content_color_save">Save current theme?</string>
+    <string name="dialog_button_color_save_ok">Save</string>
+    <string name="dialog_button_color_save_exit">Discard</string>
+    <string name="dialog_title_input_theme">Input theme name</string>
+    <string name="dialog_content_input_theme">Enter name for your new editor theme</string>
+    <string name="dialog_hint_input_theme">Like XXTheme</string>
+    <string name="tip_input_theme_empty">Please enter theme name</string>
+    <string name="text_theme_color_extends">Inherited from [%s -> %s]</string>
+
+    <!--插件管理-->
+    <string name="title_plugin_manage">Plugins</string>
+    <string name="text_plugin_version">Version: %s</string>
+    <string name="text_plugin_author">Author: %s</string>
+
+    <!--异常反馈界面-->
+    <string name="title_feedback">Feedback for program exceptions</string>
+    <string name="text_commit_crash">Provide feedback</string>
+    <string name="tip_app_crash">An exception occurred in the app. Please feedback to the developer!</string>
+</resources>

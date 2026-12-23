@@ -1,0 +1,12 @@
+<com.qiplat.open.ui.module.layout.QiFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/code_right_log_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.rapid.android.ui.widget.log.HyperLinkedLogView
+        android:id="@+id/fragment_code_right_logcatview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</com.qiplat.open.ui.module.layout.QiFrameLayout>

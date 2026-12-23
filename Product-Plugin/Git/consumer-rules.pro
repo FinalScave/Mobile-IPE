@@ -1,0 +1,1 @@
+-keep class studio.git.model.** {*;}

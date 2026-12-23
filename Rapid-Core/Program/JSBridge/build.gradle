@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+}
+
+android {
+    namespace 'com.rapid.program.impl.js'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    api fileTree(dir: 'libs', include: '*.jar')
+    implementation project(':Rapid-Core:Annotation:Boot-Annotation')
+    kapt project(':Rapid-Core:Annotation:Boot-Processor')
+    implementation project(':Rapid-Core:Framework:Api-Platform')
+    implementation project(':Rapid-Toolchain:Android-General')
+    compileOnly project(':OpenSource:QiUI')
+    implementation libs.annotation
+    implementation libs.tencent.x5
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

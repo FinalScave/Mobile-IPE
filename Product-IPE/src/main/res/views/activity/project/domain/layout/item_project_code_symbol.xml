@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/item_symbol_root"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:gravity="center"
+    android:background="@drawable/bac_card">
+
+    <com.qiplat.open.ui.module.image.QiImageView
+        android:id="@+id/item_symbol_icon"
+        android:layout_marginStart="4dp"
+        android:padding="6dp"
+        android:layout_width="36dp"
+        android:layout_height="36dp" />
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:paddingStart="6dp"
+        android:paddingEnd="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/item_symbol_title"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:ellipsize="middle"
+            android:gravity="center|start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/item_symbol_desc"
+            android:textSize="12sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

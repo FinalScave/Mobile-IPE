@@ -1,0 +1,7 @@
+package com.rapid.api.lang.engine.completion;
+
+public class CompletionData {
+    public String className, memberName;
+    public String[] erasedParameterTypes;
+    public int plusOverloads;
+}

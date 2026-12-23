@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:fresco="http://schemas.android.com/tools"
+    android:id="@+id/project_item_layout"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:layout_margin="5dp"
+    android:background="@drawable/bac_card"
+    android:orientation="horizontal">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="left|center"
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        fresco:ignore="RtlHardcoded">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/app_name"
+            android:ellipsize="start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="MyApplication"
+            android:textColor="?android:attr/textColor"
+            android:textSize="15sp"
+            android:singleLine="true" />
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center|left">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                    android:id="@+id/project_edit_last_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="10dp"
+                android:text="下午3：30"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="10sp" />
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/project_kind_icon"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_box_blue" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="60dp"
+        android:layout_height="match_parent"
+        android:gravity="center">
+
+        <com.qiplat.open.ui.module.image.QiRoundImageView
+            android:id="@+id/project_classification_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            app:type="round" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

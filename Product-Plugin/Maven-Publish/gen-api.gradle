@@ -1,0 +1,192 @@
+class ApiCategory {
+    final static int STUDIO = 1
+    final static int TIECODE = 1 << 1
+    final static int INCLUDE_ANDROIDX = 1 << 2
+
+    static def hasStudio(int category) {
+        return (category & STUDIO) != 0
+    }
+    static def hasTiecode(int category) {
+        return (category & TIECODE) != 0
+    }
+    static def hasIncludeAndroidX(int category) {
+        return (category & INCLUDE_ANDROIDX) != 0
+    }
+}
+
+def androidClassDir(moduleName, pkg) {
+    def rootPath = rootProject.projectDir.path.replace("\\", "/")
+    def javaClassDir = '/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes/'
+    return rootPath + "/" + moduleName + javaClassDir + pkg.replace('.', '/')
+}
+def javaClassDir(moduleName, pkg) {
+    def rootPath = rootProject.projectDir.path.replace("\\", "/")
+    def javaClassDir = '/build/classes/java/main/'
+    return rootPath + "/" + moduleName + javaClassDir + pkg.replace('.', '/')
+}
+def androidClass(moduleName, className) {
+    def rootPath = rootProject.projectDir.path.replace("\\", "/")
+    def javaClassDir = '/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes/'
+    def result = rootPath + "/" + moduleName + javaClassDir + className.replace('.', '/')
+    if (!className.endsWith(".class")) {
+        result += ".class"
+    }
+    return result
+}
+def javaClass(moduleName, className) {
+    def rootPath = rootProject.projectDir.path.replace("\\", "/")
+    def javaClassDir = '/build/classes/java/main/'
+    def result = rootPath + "/" + moduleName + javaClassDir + className.replace('.', '/')
+    if (!className.endsWith(".class")) {
+        result += ".class"
+    }
+    return result
+}
+def kotlinDir(moduleName, pkg) {
+    def rootPath = rootProject.projectDir.path.replace("\\", "/")
+    def kotlinClassDir = '/build/tmp/kotlin-classes/release/'
+    return rootPath + "/" + moduleName + kotlinClassDir + pkg.replace('.', '/')
+}
+
+static def isWindows() {
+    return org.gradle.internal.os.OperatingSystem.current().isWindows()
+}
+
+def genJstubCommands(int category) {
+    def files = new ArrayList<String>()
+    // core api
+    files << androidClassDir("Rapid-Core/Framework/Api-Core", "com.rapid.framework")
+    files << androidClassDir("Rapid-Core/Framework/Api-Platform", "com.rapid.api")
+    files << androidClassDir("Rapid-Core/Framework/Api-AndroidPlugin", "com.rapid.framework")
+    files << androidClassDir("Rapid-Core/Framework/Api-Extension", "com.rapid.framework")
+    files << androidClassDir("Rapid-Core/Framework/Api-Project", "com.rapid.api")
+    files << androidClassDir("Rapid-Core/Framework/Api-Language", "com.rapid.api")
+    files << androidClassDir("Rapid-Core/Framework/Api-UiLogging", "com.rapid.api")
+    files << androidClassDir("Rapid-Core/Framework/Api-Designer", "com.rapid.api")
+    files << javaClassDir("Rapid-Core/Framework/VirtualFileSystem", "com.rapid.framework.vfs")
+    files << javaClassDir("Rapid-Core/Framework/SpellingChecker", "com.rapid.api")
+    files << androidClassDir("Rapid-Core/Program/ProgramManager", "com.rapid.api.ext")
+    files << kotlinDir("Rapid-Core/Framework/KotlinExt-Api", "com.rapid.api.kotlin")
+    // component api
+    files << androidClassDir("OpenSource/QiUI", "com.qiplat.open.ui")
+    files << kotlinDir("OpenSource/QiUI", "com.qiplat.open.ui")
+    files << androidClassDir("Rapid-Core/Component/UI", "com.rapid.android.ui")
+    files << kotlinDir("Rapid-Core/Component/UI", "com.rapid.android.ui")
+    // component-editor api
+    files << androidClassDir("Rapid-Core/Component/Editor/Editor-Main", "io.github.rosemoe.sora")
+    files << kotlinDir("Rapid-Core/Component/Editor/Editor-Main", "io.github.rosemoe.sora")
+    // component-general api
+    files << androidClassDir("Rapid-Core/Component/General", "com.rapid.component")
+    // toolchain
+    files << androidClassDir("Rapid-Toolchain/Android-General", "com.rapid.toolchain.android")
+    files << androidClassDir("Rapid-Toolchain/Android-General", "com.rapid.toolchain.java")
+    files << androidClassDir("Rapid-Toolchain/Android-General", "com.rapid.toolchain.shell")
+    files << androidClassDir("Rapid-Toolchain/Jstub", "com.rapid.toolchain.jstub")
+    // utils
+    files << javaClassDir("Rapid-SDK/Utilities", "com.rapid.util")
+    files << androidClassDir("Rapid-SDK/Utilities-Android", "com.rapid.util")
+    // 语言 api(xml json等)
+    files << androidClassDir("Product-Plugin/BasicLanguages", "studio.basic.lang.xml.tree")
+    //QS插件
+    if (ApiCategory.hasStudio(category)) {
+        files << androidClassDir("Product-Plugin/Java", "studio.java.api")
+    }
+    //结绳插件
+    if (ApiCategory.hasTiecode(category)) {
+        files << androidClassDir("Product-Plugin/Tiecode/Tiecode-Main", "cn.tiecode.api")
+    }
+    //androidx
+    if (ApiCategory.hasIncludeAndroidX(category)) {
+        files << project(':Product-Plugin:Maven-Publish').projectDir.path + "/program-api/androidx.jar"
+    }
+
+    def commands = new ArrayList<String>()
+    //Windows系统可以直接运行exe，但Mac只能运行jar
+    if (isWindows()) {
+        commands.add(rootProject.projectDir.path + "/Resources/jstub.exe")
+    } else {
+        commands.add("java")
+        commands.add("-cp")
+        commands.add(rootProject.projectDir.path + "/Resources/jstub.jar")
+        commands.add("com.qiplat.toolchain.jstub.Main")
+    }
+    for (String path : files) {
+        commands.add(path)
+    }
+    commands.add("-out")
+    commands.add(apiJarPath)
+    commands.add("-level")
+    commands.add("1")
+    //commands.add("-v")
+    return commands
+}
+
+def genJbdCommands() {
+    def commands = new ArrayList<String>()
+    if (isWindows()) {
+        commands.add(rootProject.projectDir.path + "/Resources/jbd.exe")
+    } else {
+        commands.add("java")
+        commands.add("-jar")
+        commands.add(rootProject.projectDir.path + "/Resources/jbd.jar")
+    }
+    commands.add(apiJarPath)
+    commands.add("-o")
+    commands.add(lbcApiJarPath)
+    return commands
+}
+
+def runCommands(commands) {
+    def builder = new ProcessBuilder(commands)
+    def process = builder.start()
+    builder.redirectErrorStream(true)
+    def errorStream = process.getErrorStream()
+    def inStream = process.getInputStream()
+    def reader = new BufferedReader(new InputStreamReader(errorStream))
+    def reader2 = new BufferedReader(new InputStreamReader(inStream))
+    String line
+    while ((line = reader.readLine()) != null || (line = reader2.readLine()) != null) {
+        println line
+    }
+    if (process.waitFor() != 0) {
+        println 'Run commands error'
+    } else {
+        println 'Generate successful'
+    }
+}
+
+def genPluginApi(int category) {
+    println 'Generating program api...'
+    def jstubCommands = genJstubCommands(category)
+    runCommands(jstubCommands)
+}
+
+tasks.register('genProgramApi') {
+    group(IPE_GROUP)
+    doLast {
+        genPluginApi(ApiCategory.STUDIO | ApiCategory.TIECODE)
+    }
+}
+
+tasks.register('genStudioProgramApi') {
+    group(IPE_GROUP)
+    doLast {
+        genPluginApi(ApiCategory.STUDIO)
+    }
+}
+
+tasks.register('genTiecodeProgramApi') {
+    group(IPE_GROUP)
+    doLast {
+        genPluginApi(ApiCategory.TIECODE)
+    }
+}
+
+tasks.register('degradeProgramApiBytecodeLevel') {
+    group(IPE_GROUP)
+    doLast {
+        def jbdCommands = genJbdCommands()
+        println 'Degrading bytecode level...'
+        runCommands(jbdCommands)
+    }
+}

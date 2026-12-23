@@ -1,0 +1,32 @@
+<com.qiplat.open.ui.module.layout.QiCoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.qiplat.open.ui.module.bar.QiBottomAppBar
+        android:id="@+id/main_fragment_bottom_app_bar"
+        style="@style/QiUI.AppBarPrimaryLand"
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:layout_gravity="bottom"
+        app:fabAlignmentMode="end"
+        app:fabAnimationMode="slide"
+        app:fabCradleRoundedCornerRadius="15dp"
+        app:hideOnScroll="true"
+        app:menu="@menu/menu_main_bottom_bar" />
+
+    <!-- 记得重新添加一个新建项目按钮，这里的隐藏掉了 -->
+    <com.qiplat.open.ui.module.button.QiFloatButton
+        android:id="@+id/menu_start"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_gravity="end|bottom"
+        android:tooltipText="@string/tip_main_menu_action"
+        android:visibility="gone"
+        app:elevation="2dp"
+        app:layout_anchor="@id/main_fragment_bottom_app_bar"
+        app:maxImageSize="24dp"
+        app:srcCompat="@drawable/ic_main_bottom_menu_add" />
+
+
+</com.qiplat.open.ui.module.layout.QiCoordinatorLayout>

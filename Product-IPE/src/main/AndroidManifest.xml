@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?><!--suppress ALL -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!--存储-->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!--安装APK-->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!--悬浮窗-->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW" />
+    <!--网络-->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!--网络状态-X5需要-->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!--安卓ID-->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!--多任务-->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+
+    <application
+        android:name="com.qiplat.develop.App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:resizeableActivity="false"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        android:extractNativeLibs="true"
+        tools:ignore="AllowBackup"
+        tools:targetApi="n">
+        <!--界面注册-->
+        <activity
+            android:name="com.qiplat.develop.page.module.splash.Splash"
+            android:configChanges="uiMode"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/AppSplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!--文件关联-->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:mimeType="*/*"
+                    android:pathPattern="${FILE_ASSOCIATE_PATTERN}"
+                    android:scheme="file" />
+                <data
+                    android:mimeType="*/*"
+                    android:pathPattern="${FILE_ASSOCIATE_PATTERN}"
+                    android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:mimeType="*/*"
+                    android:pathPattern=".*\\.rmx"
+                    android:scheme="file" />
+                <data
+                    android:mimeType="*/*"
+                    android:pathPattern=".*\\.rmx"
+                    android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:mimeType="*/*"
+                    android:pathPattern=".*\\.reh"
+                    android:scheme="file" />
+                <data
+                    android:mimeType="*/*"
+                    android:pathPattern=".*\\.reh"
+                    android:scheme="content" />
+            </intent-filter>
+            <!--URI关联-->
+            <intent-filter android:label="@string/intent_filter_open_plugin">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="plugin"
+                    android:scheme="${PLUGIN_SCHEMA}" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.qiplat.develop.page.module.splash.UserScheme"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name" />
+        <activity
+            android:name=".page.main.IPEMain"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:theme="@style/AppDoubleBarTheme" />
+        <activity
+            android:name="com.qiplat.develop.page.module.browser.Browser"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name" />
+        <activity
+            android:name="com.qiplat.develop.page.project.domain.Domain"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name=".page.project.domain.Preheating2"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:process=":project2"
+            android:taskAffinity=".project2"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name="com.qiplat.develop.page.project.domain.Domain2"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:process=":project2"
+            android:taskAffinity=".project2"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name=".page.project.domain.Preheating3"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:process=":project3"
+            android:taskAffinity=".project3"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name="com.qiplat.develop.page.project.domain.Domain3"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:process=":project3"
+            android:taskAffinity=".project3"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+
+        <!--<service
+            android:name=".framework.project.MultiProjectService"
+            android:enabled="true"
+            android:exported="true" />-->
+
+        <!--X5内核 https://x5.tencent.com/docs/access.html-->
+        <service
+            android:name="com.tencent.smtt.export.external.DexClassLoaderProviderService"
+            android:label="dexopt"
+            android:process=":dexopt"></service>
+
+        <activity
+            android:name="com.qiplat.develop.page.project.create.CreateProject"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_create_project"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name="com.qiplat.develop.page.project.create.SelectTemplate"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_select_template"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name="com.qiplat.develop.page.module.feedback.Feedback"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_feedback" />
+        <activity
+            android:name="com.qiplat.develop.page.module.welcome.Welcome"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/app_name"
+            android:theme="@style/AppWelcomeTheme" />
+        <activity
+            android:name="com.qiplat.develop.page.module.search.Search"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_search" />
+        <activity
+            android:name="com.qiplat.develop.page.module.setting.AppSettings"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_setting"
+            android:launchMode="singleTask" />
+        <activity
+            android:name="com.qiplat.develop.page.module.setting.ExtSettings"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_setting" />
+        <activity
+            android:name="com.qiplat.develop.page.module.setting.editor.AdjustEditorTheme"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_editor_theme" />
+        <activity
+            android:name="com.qiplat.develop.page.module.program.ProgramManage"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_plugin_manage" />
+        <activity
+            android:name="com.qiplat.develop.page.module.program.PluginSettings"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_setting" />
+        <activity
+            android:name="com.qiplat.develop.page.module.file.FileSelect"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_select_file" />
+        <activity
+            android:name=".page.module.social.Login"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_login" />
+        <activity
+            android:name=".page.module.social.UserCenter"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:label="@string/title_user_center" />
+        <activity
+            android:name="com.rapid.program.impl.android.dynamic.DynamicActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+        <activity
+            android:name="com.qiplat.develop.page.module.program.SimplePluginActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:theme="@style/Theme.AppCompat.Light" />
+        <activity
+            android:name="com.qiplat.develop.page.module.program.RapidPluginActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+
+        <!--广播注册-->
+        <!--日志广播-->
+        <receiver
+            android:name="com.qiplat.develop.broadcast.AppLogReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="debug.intent.action.SEND_LOG_LINE" />
+                <action android:name="debug.intent.action.SEND_STACKTRACE" />
+                <action android:name="debug.intent.action.SEND_APP_MEMORY" />
+            </intent-filter>
+        </receiver>
+        <!--系统广播-->
+        <receiver
+            android:name="com.qiplat.develop.broadcast.SystemReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="app.intent.action.LAUNCH" />
+                <action android:name="app.intent.action.VIEW" />
+                <action android:name="app.intent.action.SHUTDOWN" />
+            </intent-filter>
+        </receiver>
+        <!--下载广播-->
+        <receiver android:name="com.qiplat.develop.broadcast.DownloadReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+                <action android:name="android.intent.action.DOWNLOAD_NOTIFICATION_CLICKED" />
+            </intent-filter>
+        </receiver>
+        <!--<receiver android:name=".appwidget.CreateMenu">
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/create_menu" />
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.tiecode.develop.appwidget" />
+            </intent-filter>
+        </receiver>-->
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"
+                tools:replace="android:resource" />
+        </provider>
+
+        <!--Bmob ContentProvider信息 -->
+        <provider
+            android:name="cn.bmob.v3.util.BmobContentProvider"
+            android:authorities="${applicationId}.BmobContentProvider">
+        </provider>
+    </application>
+
+</manifest>

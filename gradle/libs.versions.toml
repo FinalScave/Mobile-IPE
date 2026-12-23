@@ -1,0 +1,177 @@
+[versions]
+agp = "8.13.2"
+kotlin-android = "2.3.0"
+kotlin = "1.9.20"
+maven-publisher = "1.2.4"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.5.1"
+annotation = "1.9.1"
+appcompat = "1.6.1"
+material = "1.13.0"
+activity = "1.12.2"
+constraintlayout = "2.1.4"
+recyclerview = "1.2.1"
+gson = "2.13.2"
+fastjson2 = "2.0.56.android8"
+lottie = "3.6.0"
+switch-button = "0.0.3"
+wave-loading-view = "0.3.5"
+tk-refresh-layout = "1.0.7"
+picasso = "2.8"
+androidx-core = "1.9.0"
+androidx-core-ktx = "1.9.0"
+legacy-support-v4 = "1.0.0"
+navigation-ui-ktx = "2.3.5"
+navigation-fragment-ktx = "2.3.5"
+room = "2.5.0"
+work-runtime = "2.7.1"
+viewbinding = "7.2.0"
+document-file = "1.0.1"
+desugar-jdk-libs = "2.1.5"
+r8 = "8.13.17"
+sdklib = "25.3.0"
+asm = "9.2"
+shizuku = "13.1.5"
+bmob = "4.0.4"
+rx-java = "3.1.9"
+rx-android = "3.0.2"
+okhttp = "4.8.1"
+okio = "2.2.2"
+tencent-bugly = "latest.release"
+tencent-x5 = "44286"
+agentweb = "4.1.4"
+agentweb-filechooser = "4.1.4"
+permissionx = "1.6.1"
+spotlight = "1.4.0"
+circleimageview = "3.1.0"
+floatingactionbutton = "1.10.1"
+wheelview = "1.2.5"
+recyclerview-adapter-helper = "3.0.4"
+jgit = "3.7.1.201504261725-r"
+jdt-annotation = "2.2.600"
+jruby-jcodings = "1.0.58"
+jruby-joni = "2.2.1"
+yaml = "1.32"
+aether = "1.1.0"
+maven-aether-provider = "3.1.0"
+maven-wagon-ssh = "1.0"
+javax-inject = "1"
+guava = "31.1-android"
+typesafe-config = "1.4.3"
+markwon-core = "4.6.2"
+prism4j = "2.0.0"
+commons-io = "2.11.0"
+commons-codec = "1.6"
+commons-compress = "1.8.1"
+batik-css = "1.17"
+batik-util = "1.17"
+xerces-impl = "2.12.2"
+zipfilesystem = "1.0.1"
+javapoet = "1.13.0"
+retrofit = "2.5.0"
+sharp-retrofit = "1.9"
+hutool = "5.8.23"
+protobuf = "4.28.3"
+commonmark = "0.13.0"
+emoji-java = "5.1.1"
+jlatexmath = "0.2.0"
+
+[libraries]
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+commonmark = { group = "com.atlassian.commonmark", name = "commonmark", version.ref = "commonmark" }
+commonmark-ext-gfm-tables = { group = "com.atlassian.commonmark", name = "commonmark-ext-gfm-tables", version.ref = "commonmark" }
+commonmark-ext-gfm-strikethrough = { group = "com.atlassian.commonmark", name = "commonmark-ext-gfm-strikethrough", version.ref = "commonmark" }
+emoji-java = { group = "com.vdurmont", name = "emoji-java", version.ref = "emoji-java" }
+jlatexmath-android = { group = "ru.noties", name = "jlatexmath-android", version.ref = "jlatexmath" }
+jlatexmath-android-font-cyrillic = { group = "ru.noties", name = "jlatexmath-android-font-cyrillic", version.ref = "jlatexmath" }
+jlatexmath-android-font-greek = { group = "ru.noties", name = "jlatexmath-android-font-greek", version.ref = "jlatexmath" }
+ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-core = { group = "androidx.core", name = "core", version.ref = "androidx-core" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidx-core-ktx" }
+legacy-support-v4 = { group = "androidx.legacy", name = "legacy-support-v4", version.ref = "legacy-support-v4" }
+navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation-ui-ktx" }
+navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation-fragment-ktx" }
+work-runtime = { group = "androidx.work", name = "work-runtime", version.ref = "work-runtime" }
+kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", version.ref = "kotlin" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version = "1.6.3" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version = "1.7.3" }
+constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+viewbinding = { group = "androidx.databinding", name = "viewbinding", version.ref = "viewbinding" }
+documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "document-file" }
+desugar_jdk_libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
+r8 = { group = "com.android.tools", name = "r8", version.ref = "r8" }
+sdklib = { group = "com.android.tools", name = "sdklib", version.ref = "sdklib" }
+asm = { group = "org.ow2.asm", name = "asm", version.ref = "asm" }
+gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+fastjson2 = { group = "com.alibaba.fastjson2", name = "fastjson2", version.ref = "fastjson2" }
+lottie = { group = "com.airbnb.android", name = "lottie", version.ref = "lottie" }
+switch-button = { group = "com.github.zcweng", name = "switch-button", version.ref = "switch-button"}
+wave-loding-view = { group = "me.itangqi.waveloadingview", name = "library", version.ref = "wave-loading-view" }
+tk-refresh-layout = { group = "com.lcodecorex", name = "tkrefreshlayout", version.ref = "tk-refresh-layout" }
+agentweb = { group = "com.just.agentweb", name = "agentweb-androidx", version.ref = "agentweb" }
+agentweb-filechooser = { group = "com.just.agentweb", name = "filechooser-androidx", version.ref = "agentweb-filechooser" }
+permissionx = { group = "com.guolindev.permissionx", name = "permissionx", version.ref = "permissionx" }
+spotlight = { group = "com.github.takusemba", name = "spotlight", version.ref = "spotlight" }
+circleimageview = { group = "de.hdodenhof", name = "circleimageview", version.ref = "circleimageview" }
+floatingactionbutton = { group = "com.getbase", name = "floatingactionbutton", version.ref = "floatingactionbutton" }
+wheelview = { group = "com.cncoderx.wheelview", name = "library", version.ref = "wheelview" }
+recyclerview-adapter-helper = { group = "com.github.CymChad", name = "BaseRecyclerViewAdapterHelper", version.ref = "recyclerview-adapter-helper" }
+picasso = { group = "com.squareup.picasso", name = "picasso", version.ref = "picasso" }
+shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
+shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
+bmob = { group = "io.github.bmob", name = "android-sdk", version.ref = "bmob" }
+tencent-bugly = { group = "com.tencent.bugly", name = "crashreport", version.ref = "tencent-bugly" }
+tencent-x5 = { group = "com.tencent.tbs", name = "tbssdk", version.ref = "tencent-x5" }
+rx-java = { group = "io.reactivex.rxjava3", name = "rxjava", version.ref = "rx-java" }
+rx-android = { group = "io.reactivex.rxjava3", name = "rxandroid", version.ref = "rx-android" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okio = { group = "com.squareup.okio", name = "okio", version.ref = "okio" }
+jgit = { group = "org.eclipse.jgit", name = "org.eclipse.jgit", version.ref = "jgit" }
+jdt-annotation = { group = "org.eclipse.jdt", name = "org.eclipse.jdt.annotation", version.ref = "jdt-annotation" }
+jruby-jcodings = { group = "org.jruby.jcodings", name = "jcodings", version.ref = "jruby-jcodings" }
+jruby-joni = { group = "org.jruby.joni", name = "joni", version.ref = "jruby-joni" }
+yaml = { group = "org.yaml", name = "snakeyaml", version.ref = "yaml" }
+aether-api = { group = "org.eclipse.aether", name = "aether-api", version.ref = "aether" }
+aether-impl = { group = "org.eclipse.aether", name = "aether-impl", version.ref = "aether" }
+aether-util = { group = "org.eclipse.aether", name = "aether-util", version.ref = "aether" }
+aether-transport-file = { group = "org.eclipse.aether", name = "aether-transport-file", version.ref = "aether" }
+aether-transport-wagon = { group = "org.eclipse.aether", name = "aether-transport-wagon", version.ref = "aether" }
+aether-connector-basic = { group = "org.eclipse.aether", name = "aether-connector-basic", version.ref = "aether" }
+maven-aether-provider = { group = "org.apache.maven", name = "maven-aether-provider", version.ref = "maven-aether-provider" }
+maven-wagon-ssh = { group = "org.apache.maven.wagon", name = "wagon-ssh", version.ref = "maven-wagon-ssh" }
+javax-inject = { group = "javax.inject", name = "javax.inject", version.ref = "javax-inject" }
+guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
+typesafe-config = { group = "com.typesafe", name = "config", version.ref = "typesafe-config" }
+markwon-core = { group = "io.noties.markwon", name = "core", version.ref = "markwon-core" }
+prism4j = { group = "io.noties", name = "prism4j", version.ref = "prism4j" }
+commons-io = { group = "commons-io", name = "commons-io", version.ref = "commons-io" }
+commons-codec = { group = "commons-codec", name = "commons-codec", version.ref = "commons-codec" }
+commons-compress = { group = "org.apache.commons", name = "commons-compress", version.ref = "commons-compress" }
+batik-css = { group = "org.apache.xmlgraphics", name = "batik-css", version.ref = "batik-css" }
+batik-util = { group = "org.apache.xmlgraphics", name = "batik-util", version.ref = "batik-util" }
+xerces-impl = { group = "xerces", name = "xercesImpl", version.ref = "xerces-impl" }
+zipfilesystem = { group = "com.github.marschall", name = "zipfilesystem-standalone", version.ref = "zipfilesystem" }
+javapoet = { group = "com.squareup", name = "javapoet", version.ref = "javapoet" }
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+sharp-retrofit = { group = "io.github.vincent-series", name = "sharp-retrofit", version.ref = "sharp-retrofit" }
+hutool = { group = "cn.hutool", name = "hutool-all", version.ref = "hutool" }
+protobuf-java = { group = "com.google.protobuf", name = "protobuf-java", version.ref = "protobuf" }
+protobuf-java-util = { group = "com.google.protobuf", name = "protobuf-java-util", version.ref = "protobuf" }
+protobuf-kotlin = { group = "com.google.protobuf", name = "protobuf-kotlin", version.ref = "protobuf" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-android" }
+maven-publisher = { id = "net.thebugmc.gradle.sonatype-central-portal-publisher", version.ref = "maven-publisher" }
+

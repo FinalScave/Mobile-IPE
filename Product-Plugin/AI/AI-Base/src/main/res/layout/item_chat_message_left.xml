@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <FrameLayout
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bac_ai_icon_circle">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:contentDescription="AI"
+            android:src="@drawable/ic_ai_assistant" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- 思考指示器 -->
+        <TextView
+            android:id="@+id/chat_item_thinking_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="思考中..."
+            android:textColor="@color/tool_msg_text"
+            android:textSize="14sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <!-- 可折叠推理区域 -->
+        <LinearLayout
+            android:id="@+id/chat_item_thinking_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- 折叠头部 -->
+            <LinearLayout
+                android:id="@+id/chat_item_thinking_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <ImageView
+                    android:id="@+id/chat_item_thinking_arrow"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:rotation="0"
+                    android:src="@android:drawable/arrow_down_float" />
+
+                <TextView
+                    android:id="@+id/chat_item_thinking_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="已深度思考"
+                    android:textColor="@color/ai_thinking_title"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 推理内容主体 -->
+            <TextView
+                android:id="@+id/chat_item_thinking_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/ai_thinking_bg"
+                android:paddingStart="18dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/ai_thinking_text"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Markdown 内容 -->
+        <com.fluid.afm.markdown.widget.PrinterMarkDownTextView
+            android:id="@+id/chat_item_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ai_msg_text"
+            android:textSize="16sp"
+            tools:text="Hello, I am AI Assistant." />
+
+    </LinearLayout>
+
+</LinearLayout>

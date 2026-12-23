@@ -1,0 +1,13 @@
+/program-api-docs
+/qiplat
+/tiecode
+/build
+/captures
+/release
+.externalNativeBuild
+.cxx
+.gradle
+*.apk
+../Resources/maven/maven-config.properties
+/src/main/cpp/3dparty/protobuf/windows
+/src/main/cpp/cmake-build-debug

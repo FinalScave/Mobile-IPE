@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_design_left_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="?android:attr/windowBackground">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/windowBackground"
+        android:orientation="vertical">
+
+        <!--添加组件栏-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bac_card_small_radius"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:layout_width="60dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bac_design_layout_title"
+                android:gravity="center"
+                android:text="基础操作"
+                android:textColor="@color/light_white"
+                android:textSize="12sp" />
+
+            <cn.tiecode.android.layout.widget.NestedExpandableListView
+                android:id="@+id/layout_design_left_exv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+
+        <!--布局结构栏-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bac_card_small_radius"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:layout_width="60dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bac_design_layout_title"
+                android:gravity="center"
+                android:text="布局结构"
+                android:textColor="@color/light_white"
+                android:textSize="12sp" />
+
+            <!--结构图-->
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1.0"
+                android:gravity="top"
+                android:orientation="vertical">
+
+                <cn.tiecode.android.layout.widget.TLYTreeView
+                    android:id="@+id/layout_design_left_struct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="true" />
+
+                <!--分割线-->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginTop="10dp"
+                    android:background="?android:attr/textColorPrimary" />
+
+                <!--工具栏-->
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp">
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/layout_design_left_up"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.0"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="前移"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="1px"
+                        android:layout_height="match_parent"
+                        android:background="?android:attr/textColorPrimary" />
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/layout_design_left_down"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.0"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="后移"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="1px"
+                        android:layout_height="match_parent"
+                        android:background="?android:attr/textColorPrimary" />
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/layout_design_left_copy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.0"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="复制"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="1px"
+                        android:layout_height="match_parent"
+                        android:background="?android:attr/textColorPrimary" />
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/layout_design_left_paste"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.0"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="粘贴"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="1px"
+                        android:layout_height="match_parent"
+                        android:background="?android:attr/textColorPrimary" />
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/layout_design_left_delete"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.0"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:text="删除"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="14sp" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--开关-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.rapid.android.ui.widget.setting.TextSwitchItemView
+                android:id="@+id/layout_design_left_actionbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:text_switch_item_title="显示标题栏"
+                app:text_switch_item_title_secondary="窗口是否显示标题栏" />
+
+            <com.rapid.android.ui.widget.setting.TextSwitchItemView
+                android:id="@+id/layout_design_left_statusbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:text_switch_item_title="显示状态栏"
+                app:text_switch_item_title_secondary="窗口是否显示状态栏" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</androidx.core.widget.NestedScrollView>

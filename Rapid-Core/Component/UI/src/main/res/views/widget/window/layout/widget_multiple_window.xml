@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorButtonNormal">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 分割线-->
+        <com.qiplat.open.ui.module.QiView
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:background="?android:attr/colorForeground" />
+
+        <com.qiplat.open.ui.widget.tab.QiTabLayout
+            android:id="@+id/multi_window_tab"
+            android:layout_width="match_parent"
+            android:layout_height="40dp" />
+
+        <com.qiplat.open.ui.module.viewpager.QiViewPager
+            android:id="@+id/multi_window_viewpager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:visibility="gone" >
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--空布局-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/multi_window_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top|center"
+        android:orientation="vertical"
+        android:paddingTop="50dp">
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:src="@drawable/ic_content_no_file" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-50dp"
+            android:text="@string/tip_nothing_open"
+            android:textColor="@color/mainDividerColor"
+            android:textSize="14sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--消息视图-->
+    <com.rapid.android.ui.widget.notification.BannerView
+        android:id="@+id/multi_window_message"
+        android:visibility="gone"
+        android:layout_marginTop="40dp"
+        android:layout_width="match_parent"
+        android:layout_height="56dp" />
+</com.qiplat.open.ui.module.layout.QiFrameLayout>

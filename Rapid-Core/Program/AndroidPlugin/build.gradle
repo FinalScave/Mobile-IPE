@@ -1,0 +1,121 @@
+import java.nio.file.Files
+import java.util.jar.JarOutputStream
+import java.util.zip.ZipEntry
+import java.util.jar.Manifest
+
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.rapid.program.impl.android'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+static def zipFiles(JarOutputStream jarStream, File file, String relative) {
+    if (file.isDirectory()) {
+        def children = file.listFiles()
+        if (children != null) {
+            for (def child : children) {
+                zipFiles(jarStream, child, relative)
+            }
+        }
+    } else if (file.isFile()) {
+        def entryName = file.getAbsolutePath().substring(relative.length() + 1).replace("\\", "/")
+        def entry = new ZipEntry(entryName)
+        jarStream.putNextEntry(entry)
+        jarStream.write(Files.readAllBytes(file.toPath()))
+        jarStream.closeEntry()
+        jarStream.flush()
+    }
+}
+
+def zipDelegateJar(String classPath) {
+    def jarOutputPath = project.projectDir.absolutePath + "\\libs\\rapid-plugin-special.jar"
+    def stream = new FileOutputStream(jarOutputPath)
+    def manifest = new Manifest()
+    def attributes = manifest.getMainAttributes()
+    attributes.putValue("Version", "1.0")
+    attributes.putValue("Author", "Mobile IPE Co-owners")
+    def jarStream = new JarOutputStream(stream, manifest)
+    zipFiles(jarStream, new File(classPath), classPath)
+    jarStream.close()
+}
+
+//编译delegate中特殊的Instrumentation类
+task compileDelegateJar {
+    doLast {
+        def projectPath = project.projectDir.absolutePath
+        def outputPath = projectPath + "\\build\\tmp\\compileDelegateInstrumentation"
+        def outputDir = new File(outputPath)
+        if (!outputDir.exists()) {
+            outputDir.mkdirs()
+        }
+        def sdkPath = "${android.sdkDirectory}/platforms/${android.compileSdkVersion}/android.jar"
+        def appStubPath = projectPath + "\\libs\\android_app-stub.jar"
+        def sourcePath = [
+                projectPath + "\\special\\com\\rapid\\program\\impl\\android\\delegate\\DelegateInstrumentation.java"
+        ]
+        def commands = [
+                "javac",
+                "-source", "1.7",
+                "-target", "1.7",
+                "-classpath", appStubPath + ";" + sdkPath,
+                "-d", outputPath,
+                "-encoding", "utf8"
+        ]
+        commands.addAll(sourcePath)
+        def builder = new ProcessBuilder(commands)
+        def process = builder.start()
+        builder.redirectErrorStream(true)
+        def errorStream = process.getErrorStream()
+        def inStream = process.getInputStream()
+        def reader = new BufferedReader(new InputStreamReader(errorStream))
+        def reader2 = new BufferedReader(new InputStreamReader(inStream))
+        String line
+        while ((line = reader.readLine()) != null || (line = reader2.readLine()) != null) {
+            println line
+        }
+        if (process.waitFor() == 0) {
+            zipDelegateJar(outputPath)
+        } else {
+            println "编译失败"
+        }
+    }
+}
+
+dependencies {
+    api project(":Rapid-Core:Framework:Api-Platform")
+    api project(":Rapid-Core:Framework:Api-AndroidPlugin")
+    api project(":Rapid-Core:Program:JvmPlugin")
+
+    implementation files('libs/rapid-plugin-special.jar')
+    compileOnly files('libs/android_app-stub.jar')
+
+    implementation libs.appcompat
+    implementation libs.material
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

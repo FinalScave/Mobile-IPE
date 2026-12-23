@@ -1,0 +1,52 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/input_view_root"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/title_root"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:gravity="center|left"
+        tools:ignore="RtlHardcoded">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/text_input_title"
+            style="@style/QiUI.TextDefault"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:ellipsize="end"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginLeft="15dp"
+        android:layout_marginRight="15dp"
+        android:background="@drawable/bac_input_editor">
+
+        <com.qiplat.open.ui.module.text.QiEditText
+            android:id="@+id/text_input_edit"
+            android:background="@null"
+            android:layout_width="wrap_content"
+            android:layout_weight="1.0"
+            android:layout_height="40dp"
+            android:paddingLeft="8dp"
+            android:textSize="16sp" />
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:id="@+id/input_action_icon"
+            android:padding="9dp"
+            android:background="@drawable/bac_ripple"
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

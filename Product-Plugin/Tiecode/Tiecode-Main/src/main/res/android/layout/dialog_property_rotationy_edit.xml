@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <com.rapid.android.ui.widget.input.TextInputField
+        android:id="@+id/input_rotationy_percentage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:text_inputTitle="输入X轴旋转角" />
+
+    <TextView
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        android:text="测试组件"
+        android:textColor="?android:attr/windowBackground"
+        android:gravity="center"
+        android:textSize="36sp"
+        android:background="?android:attr/textColorSecondary"
+        android:id="@+id/test_rotationy_percentage"
+        android:layout_width="160dp"
+        android:layout_height="120dp" />
+
+    <androidx.appcompat.widget.AppCompatSeekBar
+        android:id="@+id/seekbar_rotationy_percentage"
+        android:layout_width="match_parent"
+        android:layout_height="20dp" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

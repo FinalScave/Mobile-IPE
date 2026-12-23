@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI 页面 - 暗色主题 -->
+    <color name="ai_page_background">@color/windowBackground</color>
+    <color name="ai_msg_text">@color/textColorPrimary</color>
+    <color name="ai_msg_icon_bg">#2A2A2A</color>
+    <color name="user_bubble_bg">#D32F2F</color>
+    <color name="user_bubble_text">#FFFFFF</color>
+    <color name="user_icon_bg">#D32F2F</color>
+    <color name="tool_msg_bg">#1C1C1C</color>
+    <color name="tool_msg_text">@color/textColorSecondary</color>
+    <color name="ai_input_bg">#1C1C1C</color>
+    <color name="ai_input_stroke">#3E3E3E</color>
+    <color name="ai_input_hint">@color/textColorSecondary</color>
+    <color name="ai_input_area_bg">@color/mainColor</color>
+    <color name="ai_divider">#3E3E3E</color>
+    <color name="ai_send_btn_bg">#D32F2F</color>
+    <color name="ai_send_btn_bg_disabled">#555555</color>
+    <color name="ai_send_btn_icon">#FFFFFF</color>
+    <color name="ai_thinking_title">#999999</color>
+    <color name="ai_thinking_text">#AAAAAA</color>
+    <color name="ai_thinking_bg">#1A1A1A</color>
+</resources>

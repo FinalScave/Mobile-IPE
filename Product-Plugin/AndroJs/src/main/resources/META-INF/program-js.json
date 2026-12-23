@@ -1,0 +1,32 @@
+{
+  "id": "studio.androjs",
+  "name": "JS项目管理器",
+  "engine": "plugin",
+  "description": "JS项目管理器，用于支持创建JS脚本项目、结绳JS插件项目以及运行打包构建等功能",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "移动IPE项目联合成员",
+    "url": "*",
+    "email": "*"
+  },
+  "extension": [
+    {
+      "point": "application",
+      "class": "studio.androjs.AndroJsApplication"
+    },
+    {
+      "point": "platform.settingsBuilder",
+      "class": "studio.androjs.AndroJsSettingsBuilder"
+    },
+    {
+      "point": "project.manager",
+      "class": "studio.androjs.project.AndroJsProjectManager"
+    },
+    {
+      "point": "domain.menu",
+      "class": "studio.androjs.project.menu.DeactivatePluginMenuAction2"
+    }
+  ]
+}

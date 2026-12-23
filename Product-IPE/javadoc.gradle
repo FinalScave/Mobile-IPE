@@ -1,0 +1,72 @@
+static def getJavaJarPath(String modulePath) {
+    def index = modulePath.lastIndexOf('/')
+    String moduleSimpleName = modulePath.substring(index + 1)
+    return modulePath + "/build/libs/" + moduleSimpleName + ".jar"
+}
+
+static def getAndroidJarPath(String modulePath) {
+    def androidJarSuffix = "/build/intermediates/aar_main_jar/release/classes.jar"
+    return modulePath + androidJarSuffix
+}
+
+tasks.register('javadoc', Javadoc) {
+    doFirst {
+        source.files.each { file ->
+            println "Javadoc Source: ${file.absolutePath}"
+        }
+    }
+    group IPE_GROUP
+    title "QiStudio API"
+    options {
+        locale("zh_CN")
+        encoding("utf-8")
+        links("http://docs.oracle.com/javase/7/docs/api")
+    }
+    options.addStringOption("Xdoclint:none", "-quiet")
+    options.addBooleanOption("-ignore-source-errors", true)
+    options.jFlags(
+            "-Dfile.encoding=UTF-8",
+            "-Duser.language=zh",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED",
+            "--add-exports=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED"
+    )
+
+    def rootPath = rootProject.projectDir.path
+    source(
+            rootPath + "/Rapid-Core/Framework/Api-Core/src/main/java",
+            rootPath + "/Rapid-Core/Framework/Api-AndroidPlugin/src/main/java",
+            rootPath + "/Rapid-Core/Framework/Api-Platform/src/main/java/com/rapid/api",
+            rootPath + "/Rapid-Core/Framework/Api-Extension/src/main/java",
+            rootPath + "/Rapid-Core/Framework/Api-Language/src/main/java",
+            rootPath + "/Rapid-Core/Framework/Api-Project/src/main/java",
+            rootPath + "/Rapid-Core/Framework/Api-UiLogging/src/main/java",
+            rootPath + "/Rapid-Core/Framework/VirtualFileSystem/src/main/java",
+            rootPath + "/Rapid-Core/Program/ProgramManager/src/main/java/com/rapid/api/ext",
+    )
+
+    def gradleUserHome = getGradle().gradleUserHomeDir.path
+    def gradleLibPath = gradleUserHome + "/caches/modules-2/files-2.1/"
+    def gradleTransformPath = gradleUserHome + "/caches/transforms-3/"
+
+    def utilsJar = getJavaJarPath(rootPath + "/Rapid-SDK/Utilities")
+    def utilsAndroidJar = getAndroidJarPath(rootPath + "/Rapid-SDK/Utilities-Android")
+    def androidJar = "${android.sdkDirectory}/platforms/${android.compileSdkVersion}/android.jar".toString()
+    def fastJsonJar = gradleLibPath + "com.alibaba/fastjson/1.1.71.android/4eef0ac3ef5e18db7af5d44ca0228ca5c29dd2f6/fastjson-1.1.56.android.jar"
+    def annotationJar = gradleLibPath + "androidx.annotation/annotation/1.3.0/21f49f5f9b85fc49de712539f79123119740595/annotation-1.3.0.jar"
+    def androidXJar = gradleTransformPath + "9ad0e93d10029588e8b4f68240f236ab/transformed/appcompat-1.4.0/jars/classes.jar"
+    def fragmentJar = gradleTransformPath + "0a7950b5917d1c4a5f6cd4b7f79fdec7/transformed/fragment-1.3.6/jars/classes.jar"
+    def coreJar = gradleTransformPath + "9e6c59fa836bf02be7604ca30953af03/transformed/core-1.7.0/jars/classes.jar"
+    def rJar = rootPath + "/Rapid-Core/Framework/Api-Core/build/intermediates/compile_r_class_jar/release/R.jar"
+    classpath = files(
+            androidJar, rJar, utilsJar, utilsAndroidJar,
+            androidXJar, fastJsonJar, annotationJar, fragmentJar, coreJar
+    )
+    destinationDir file("program-api-docs")
+    failOnError false
+}

@@ -1,0 +1,112 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/code_menu_bottom_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.rapid.android.ui.widget.setting.TextArrowItemView
+            android:id="@+id/git_init"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:text_arrow_item_default_text="@string/text_git_init"
+            app:text_arrow_item_title="@string/text_git_init"
+            app:text_arrow_item_title_secondary="@string/text_git_init_desc" />
+
+        <com.rapid.android.ui.widget.setting.TextArrowItemView
+            android:id="@+id/git_account"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:text_arrow_item_default_text="@string/text_git_account_state"
+            app:text_arrow_item_title="@string/text_git_account" />
+
+        <com.rapid.android.ui.widget.setting.TextArrowItemView
+            android:id="@+id/git_origin_path"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:text_arrow_item_title="@string/text_git_origin" />
+
+        <com.rapid.android.ui.widget.setting.TextArrowItemView
+            android:id="@+id/git_local_branch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:text_arrow_item_default_text="master"
+            app:text_arrow_item_title="@string/text_git_local_branch" />
+
+
+        <com.rapid.android.ui.widget.setting.TextArrowItemView
+            android:id="@+id/git_origin_branch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:text_arrow_item_default_text="master"
+            app:text_arrow_item_title="@string/text_git_remote_branch" />
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="?attr/colorButtonNormal"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuCenterItemView
+                    android:id="@+id/git_commit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="105dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    app:menu_item_src="@drawable/ic_git_commit"
+                    app:menu_item_title="@string/text_git_commit" />
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuCenterItemView
+                    android:id="@+id/git_push"
+                    android:layout_width="wrap_content"
+                    android:layout_height="105dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    app:menu_item_src="@drawable/ic_git_push"
+                    app:menu_item_title="@string/text_git_push" />
+
+                <com.qiplat.open.ui.widget.item.menu.large.MenuCenterItemView
+                    android:id="@+id/git_pull"
+                    android:layout_width="wrap_content"
+                    android:layout_height="105dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    app:menu_item_src="@drawable/ic_git_pull"
+                    app:menu_item_title="@string/text_git_pull" />
+
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.rapid.android.ui.widget.setting.TextArrowItemView
+            android:id="@+id/git_help"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            app:text_arrow_item_title="@string/text_git_learn" />
+
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

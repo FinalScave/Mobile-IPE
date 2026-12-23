@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_file_selector_action">操作</string>
+    <string name="text_file_selector_upward">上一级 ..</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <bool name="isLightMode">false</bool>
+
+    <style name="AppTheme" parent="QiUI">
+        <item name="android:windowLightStatusBar" tools:ignore="NewApi">@bool/isLightMode</item>
+    </style>
+</resources>

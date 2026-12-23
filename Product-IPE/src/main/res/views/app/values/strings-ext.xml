@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--创建工程方式-->
+    <string name="option_create_project_direct">Create Project</string>
+    <string name="tip_create_project_direct_empty">There is no project manager in the current environment</string>
+    <string name="tip_project_identify_success">Identified as %s</string>
+    <string name="option_create_project_open_folder">Open Folder</string>
+
+    <!--项目菜单-->
+    <string name="menu_project_backup">Backup</string>
+    <string name="tip_project_backup_success">Backed up project</string>
+    <string name="menu_project_delete">Delete Project</string>
+    <string name="tip_project_delete_success">Deleted</string>
+    <string name="dialog_delete_bottom_title">Delete Project</string>
+    <string name="dialog_delete_bottom_message">Are you sure to delete this project?</string>
+    <string name="dialog_delete_loading_title">Delete Project</string>
+    <string name="dialog_delete_loading_message">Deleting Project: %s…</string>
+    <string name="menu_project_share">Share Project</string>
+    <string name="menu_project_rename">Rename Project</string>
+    <string name="dialog_rename_bottom_title">Rename Project</string>
+    <string name="dialog_rename_bottom_message">Please input the new name of project</string>
+    <string name="tip_project_rename_success">Renamed</string>
+
+    <!--插件菜单-->
+    <string name="menu_plugin_setting">Settings</string>
+    <string name="tip_plugin_setting_empty">No settings provided by this plugin</string>
+    <string name="menu_plugin_start">Enabled</string>
+    <string name="menu_plugin_stop">Disable</string>
+    <string name="menu_plugin_uninstall">Uninstall</string>
+    <string name="tip_cannot_uninstall_plugin">This plugin can not be uninstalled</string>
+    <string name="tip_cannot_stop_plugin">This plugin can not be disabled</string>
+    <string name="tip_plugin_start_success">Start succeeded and will take effect on next startup</string>
+    <string name="tip_plugin_stop_success">Stop succeeded and will take effect on next startup</string>
+    <string name="tip_plugin_uninstall_success">Uninstallation succeeded and will take effect on next startup</string>
+
+    <!--文件菜单-->
+    <string name="menu_file_create_dir">New Directory</string>
+    <string name="dialog_title_create_dir">New Directory</string>
+    <string name="dialog_content_create_dir">Name</string>
+    <string name="dialog_hint_create_dir">Directory Name...</string>
+    <string name="tip_file_name_empty">File name can not be empty</string>
+    <string name="tip_file_rename_fail">Rename failed</string>
+    <string name="menu_file_create_file">New File</string>
+    <string name="dialog_title_create_file_option">Options</string>
+    <string name="dialog_content_create_file">File name</string>
+    <string name="dialog_hint_create_file">File name...</string>
+    <string name="menu_file_delete">Delete File</string>
+    <string name="dialog_title_delete">Confirm to delete?</string>
+    <string name="dialog_content_delete">Are you sure to delete this file/folder?</string>
+    <string name="menu_file_import">Import File</string>
+    <string name="menu_picture_import">Import Picture</string>
+    <string name="menu_file_open">Open File</string>
+    <string name="menu_file_refresh_dir">Refresh</string>
+    <string name="menu_file_rename">Rename</string>
+    <string name="dialog_title_rename">Rename</string>
+    <string name="dialog_content_rename">File name</string>
+    <string name="dialog_hint_rename">New file name...</string>
+
+    <!--领域工程编辑界面右上角菜单-->
+    <string name="menu_domain_mode_navigation">Navigation Mode</string>
+    <string name="menu_domain_mode_edit">Edit Mode</string>
+    <string name="menu_domain_save">Save</string>
+    <string name="menu_domain_log">Log</string>
+    <string name="menu_domain_edit">Edit</string>
+    <string name="menu_domain_edit_undo">Undo</string>
+    <string name="menu_domain_edit_redo">Redo</string>
+    <string name="menu_domain_edit_paste">Paste</string>
+    <string name="tip_editor_paste_navigation">You are in read-only mode currently</string>
+    <string name="menu_domain_edit_find">Find</string>
+    <string name="menu_domain_edit_replace">Replace</string>
+    <string name="menu_domain_edit_goto">Goto</string>
+    <string name="dialog_edit_goto_title">Input Line &amp; Column</string>
+    <string name="dialog_edit_goto_message">Please input line &amp; column</string>
+    <string name="dialog_edit_goto_hint">Line:Column(column can be ignored)</string>
+    <string name="dialog_edit_goto_confirm">Go to</string>
+    <string name="menu_domain_edit_copy_line">Copy Line</string>
+    <string name="menu_domain_edit_delete_line">Delete Line</string>
+    <string name="menu_domain_edit_format">Format Code</string>
+    <string name="menu_domain_project">Project</string>
+    <string name="menu_domain_project_backup">Backup</string>
+    <string name="menu_domain_project_share">Share code</string>
+    <string name="menu_domain_tool">Tools</string>
+    <string name="menu_domain_tool_choose_color">Color Picker</string>
+    <string name="menu_domain_tool_choose_path">Path Picker</string>
+    <string name="menu_domain_open_project">Open Project</string>
+    <string name="tip_open_project_limit">At most %d projects can be opened simultaneously</string>
+
+    <!--编辑器代码操作菜单-->
+    <string name="menu_editor_code_rename">Rename</string>
+    <string name="menu_editor_code_definition">Go to declaration</string>
+    <string name="menu_editor_code_implementation">Go to implementations</string>
+    <string name="menu_editor_code_reference">Find references</string>
+    <string name="menu_editor_code_source">Source Action</string>
+    <string name="menu_editor_code_refactor">Refactor</string>
+    <string name="menu_editor_code_index">Find symbols</string>
+    <string name="dialog_title_symbol_index">Find symbols</string>
+    <string name="dialog_content_symbol_index">Please enter content to query</string>
+    <string name="tip_symbol_input_empty">Name can not be empty</string>
+    <string name="tip_name_input_invalid">Invalid name</string>
+    <string name="tip_rename_infile_failed">rename failed in file %s</string>
+    <!--编辑器文本操作菜单-->
+    <string name="menu_editor_text_select_all">Select All</string>
+    <string name="menu_editor_text_cut">Cut</string>
+    <string name="menu_editor_text_copy">Copy</string>
+    <string name="menu_editor_text_paste">Paste</string>
+
+    <!--多窗口Tab栏菜单-->
+    <string name="menu_tab_close_current">Close Current</string>
+    <string name="menu_tab_close_others">Close Others</string>
+    <string name="menu_tab_close_all">Close All</string>
+
+    <!--App设置-->
+    <string name="item_setting_permission_qq">Request for QQ Dir Permission</string>
+    <string name="item_setting_permission_qq_desc">Request for the permission of accessing qq private dir.</string>
+    <string name="item_setting_project_column">Set Project Column Count</string>
+    <string name="item_setting_project_column_desc">Set the column count for displaying project list in home page.</string>
+    <string name="title_project_column_wheel">Project Display Column Count</string>
+    <string name="tip_project_column_wheel_ok">This setting will take effect on the next startup</string>
+
+</resources>

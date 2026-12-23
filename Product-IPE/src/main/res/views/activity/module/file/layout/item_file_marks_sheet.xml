@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.qiplat.open.ui.module.image.QiImageView
+        android:layout_margin="8dp"
+        android:padding="6dp"
+        android:id="@+id/file_marks_icon"
+        app:srcCompat="@drawable/ic_directory"
+        android:layout_width="54dp"
+        android:layout_height="54dp"/>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:orientation="vertical"
+        android:layout_weight="1.0"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/file_marks_title"
+            android:gravity="center|left"
+            android:textSize="16sp"
+            android:layout_weight="1.0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/file_marks_path"
+            android:textSize="14sp"
+            android:gravity="center|left"
+            android:ellipsize="start"
+            android:layout_weight="1.0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

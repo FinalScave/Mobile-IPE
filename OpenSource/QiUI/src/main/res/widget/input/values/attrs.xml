@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <!--文字输入框通用属性定义-->
+    <attr name="text_inputTitle" format="string" />
+    <attr name="text_inputHint" format="string" />
+    <attr name="text_titleHidden" format="boolean" />
+
+    <declare-styleable name="TextInputField">
+        <attr name="text_inputTitle" />
+        <attr name="text_inputHint" />
+        <attr name="text_titleHidden" />
+    </declare-styleable>
+
+    <declare-styleable name="ActionIconInputField">
+        <attr name="text_inputTitle" />
+        <attr name="text_inputHint" />
+        <attr name="text_titleHidden" />
+        <attr name="text_actionIcon" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="PasswordInputField">
+        <attr name="password_hidden" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="SelectionInputField">
+        <attr name="select_input_title" format="string" />
+        <attr name="select_input_hint" format="string" />
+        <attr name="select_input_editable" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="ProgressInputField">
+        <attr name="progress_input_title" format="string" />
+        <attr name="progress_input_hint" format="string" />
+        <attr name="progress_input_editable" format="boolean" />
+        <attr name="progress_input_current" format="integer" />
+        <attr name="progress_input_max" format="integer" />
+    </declare-styleable>
+</resources>

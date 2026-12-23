@@ -1,0 +1,25 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/code_ai_page_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ai_page_background"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/ai_page_message_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <View
+        android:id="@+id/code_ai_page_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/ai_divider" />
+
+    <FrameLayout
+        android:id="@+id/ai_page_input_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

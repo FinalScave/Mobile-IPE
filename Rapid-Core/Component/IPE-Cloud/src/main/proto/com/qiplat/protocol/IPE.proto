@@ -1,0 +1,131 @@
+syntax = "proto3";
+package com.qiplat.cloud.protocol;
+
+option java_multiple_files = false;
+
+// 客户端类型
+enum ClientType {
+  TIECODE = 0;
+  STUDIO = 1;
+}
+
+// 请求附加信息
+message RequestInfo {
+  int64 requestTime = 1;
+  ClientType client = 2;
+}
+
+// 响应附加信息
+message ResponseInfo {
+  optional string message = 1;
+  int64 responseTime = 2;
+  int32 status = 3;
+}
+
+// 请求体
+message ClientRequest {
+  RequestInfo requestInfo = 1;
+  optional bytes data = 2;
+}
+
+// 响应体
+message ServerResponse {
+  ResponseInfo responseInfo = 1;
+  optional bytes data = 2;
+}
+
+// 验证码类型
+enum CaptchaType {
+  REGISTER = 0;
+  PASSWORD = 1;
+  EMAIL = 2;
+}
+
+// 用户权限
+enum UserPermission {
+  USER = 0;
+  MANAGER = 1;
+  DEVELOPER = 2;
+}
+
+// 用户性别
+enum UserGender {
+  PRIVATE = 0;
+  MALE = 1;
+  FEMALE = 2;
+}
+
+// 用户注册
+message UserRegisterParams {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+  string captcha = 4;
+}
+
+// 用户登录
+message UserLoginParams {
+  string account = 1;
+  string password = 2;
+}
+
+// 用户更改密码
+message UserUpdatePasswordParams {
+  string oldPassword = 1;
+  string newPassword = 2;
+  string captcha = 3;
+}
+
+// 用户重置密码
+message UserResetPasswordParams {
+  string username = 1;
+  string email = 2;
+  string newPassword = 3;
+  string captcha = 4;
+}
+
+// 用户更改信息
+message UserUpdateInfoParams {
+  string nickname = 1;
+  string personalSignature = 2;
+  UserGender gender = 3;
+}
+
+// 获取验证码
+message UserGetCaptchaParams {
+  string username = 1;
+  string email = 2;
+  CaptchaType type = 3;
+}
+
+// 修改绑定邮箱
+message UserBindNewEmailParams {
+  string newEmail = 1;
+  string newCaptcha = 2;
+  string oldCaptcha = 3;
+}
+
+// Token结构体定义
+message Token {
+  string content = 1;
+  int64 expiresAt = 2;
+}
+
+// 访问token+刷新token
+message TokenInfo {
+  optional Token accessToken = 1;
+  optional Token refreshToken = 2;
+}
+
+// 用户实体类
+message UserInfoView {
+  int64 id = 1;
+  string username = 2;
+  string email = 3;
+  optional string nickname = 4;
+  optional string personalSignature = 5;
+  UserGender gender = 6;
+  UserPermission permission = 7;
+  int64 createTime = 8;
+  int64 updateTime = 9;
+}

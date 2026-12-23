@@ -1,0 +1,70 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'jackpal.androidterm'
+    compileSdk SDK_VERSION
+    ndkVersion NDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+        externalNativeBuild {
+            cmake {
+                abiFilters "arm64-v8a", "x86_64"
+            }
+        }
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'CMakeLists.txt'
+            version CMAKE_VERSION
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    buildFeatures {
+        aidl true
+    }
+}
+
+//by default recent plugin version does not copy any AIDL files "to avoid publishing too much"
+android.libraryVariants.configureEach { variant ->
+    Sync packageAidl = project.tasks.create("addPublic${variant.name.capitalize()}Aidl", Sync) { sync ->
+        from "$project.projectDir/src/main/aidl/"
+        into "$buildDir/intermediates/bundles/${variant.dirName}/aidl/"
+    }
+    variant.javaCompileProvider.configure {
+        it.dependsOn packageAidl
+    }
+}
+
+dependencies {
+    implementation libs.annotation
+    implementation libs.appcompat
+    implementation libs.material
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

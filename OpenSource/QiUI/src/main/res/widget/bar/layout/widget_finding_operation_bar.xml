@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:background="?android:attr/colorForeground" />
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--查找-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.qiplat.open.ui.module.text.QiEditText
+                android:id="@+id/finding_input"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:background="@null"
+                android:gravity="center|left"
+                android:hint="@string/text_search"
+                android:paddingStart="4dp"
+                android:textSize="14sp" />
+
+            <!--分割线-->
+            <View
+                android:layout_width="1px"
+                android:layout_height="match_parent"
+                android:background="?android:attr/colorForeground" />
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/finding_text_case"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="2dp"
+                android:padding="8dp"
+                app:srcCompat="@drawable/ic_ignore_case" />
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/finding_regex"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="2dp"
+                android:padding="8dp"
+                app:srcCompat="@drawable/ic_regex" />
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/finding_prev"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                app:srcCompat="@drawable/ic_find_prev" />
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/finding_next"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                app:srcCompat="@drawable/ic_find_next" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--分割线-->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:background="?android:attr/colorForeground" />
+        <!--替换-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/replacing_root"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.qiplat.open.ui.module.text.QiEditText
+                android:id="@+id/replacing_input"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:background="@null"
+                android:gravity="center|left"
+                android:paddingStart="4dp"
+                android:hint="@string/text_replace"
+                android:textSize="14sp" />
+
+            <!--分割线-->
+            <View
+                android:layout_width="1px"
+                android:layout_height="match_parent"
+                android:background="?android:attr/colorForeground" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/replacing_current"
+                android:layout_width="54dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="@string/text_replace"
+                android:textSize="13sp" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/replacing_all"
+                android:layout_width="54dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="@string/text_replace_all"
+                android:textSize="13sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:background="?android:attr/colorForeground" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

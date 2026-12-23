@@ -1,0 +1,62 @@
+<resources>
+    <!-- button圆角风格 -->
+    <style name="buttonBase" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- 标准按钮 主按钮-->
+    <style name="QiUI.ButtonPrimary" parent="@style/buttonBase">
+        <item name="backgroundTint">?android:attr/colorPrimary</item>
+        <item name="rippleColor">?android:attr/colorPrimaryDark</item>
+        <item name="cornerRadius">360dp</item>
+    </style>
+
+    <!-- 嵌套按钮-->
+    <style name="QiUI.ButtonEmbedded" parent="@style/buttonBase">
+        <item name="backgroundTint">?android:attr/colorPrimary</item>
+        <item name="rippleColor">?android:attr/colorPrimaryDark</item>
+        <item name="cornerRadius">2dp</item>
+    </style>
+
+    <style name="QiUI.ButtonNegative" parent="@style/buttonBase">
+        <item name="backgroundTint">@color/mainNegativeColor</item>
+        <item name="rippleColor">@color/mainTouchColor</item>
+        <item name="android:textColor">@color/mainNegativeTextColor</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">360dp</item>
+    </style>
+
+    <style name="QiUI.ButtonExtra" parent="@style/buttonBase">
+        <item name="backgroundTint">@color/mainNegativeColor</item>
+        <item name="rippleColor">@color/mainTouchColor</item>
+        <item name="android:textColor">@color/mainNegativeTextColor</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">360dp</item>
+    </style>
+
+    <!-- 浮动按钮 -->
+    <style name="QiUI.ButtonFloat" parent="@style/buttonBase">
+        <item name="backgroundTint">?android:attr/colorPrimary</item>
+        <item name="rippleColor">?android:attr/colorPrimaryDark</item>
+        <item name="tint">@android:color/white</item>
+    </style>
+
+    <!-- 标准按钮 主按钮-->
+    <style name="QiUI.ButtonSuccess" parent="@style/buttonBase">
+        <item name="backgroundTint">@color/success</item>
+        <item name="rippleColor">?android:attr/colorPrimaryDark</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <style name="QiUI.ButtonCancel" parent="@style/buttonBase">
+        <item name="backgroundTint">@color/cancel</item>
+        <item name="rippleColor">#909090</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+
+</resources>

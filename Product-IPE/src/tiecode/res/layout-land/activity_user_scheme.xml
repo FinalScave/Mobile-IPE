@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:ignore="MissingDefaultResource">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/scheme_icon_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:scaleType="fitXY"
+            app:srcCompat="@mipmap/ic_launcher" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:gravity="center"
+            android:text="@string/tip_user_schema_require"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:gravity="center"
+            android:text="@string/tip_read_user_schema"
+            android:textSize="14sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:gravity="center">
+
+            <com.qiplat.open.ui.module.button.QiButton
+                android:id="@+id/user_scheme_enter_cloud"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/app_explore"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+
+            <com.qiplat.open.ui.module.check.QiCheckView
+                android:id="@+id/user_scheme_check"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:buttonTint="?attr/colorPrimary" />
+
+            <com.qiplat.open.ui.module.text.QiLinkTextView
+                android:id="@+id/user_scheme_check_text"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center|start"
+                android:textSize="15sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center">
+
+            <com.qiplat.open.ui.module.check.QiCheckView
+                android:id="@+id/user_privacy_check"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:buttonTint="?attr/colorPrimary" />
+
+            <com.qiplat.open.ui.module.text.QiLinkTextView
+                android:id="@+id/user_privacy_check_text"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center|start"
+                android:textSize="15sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

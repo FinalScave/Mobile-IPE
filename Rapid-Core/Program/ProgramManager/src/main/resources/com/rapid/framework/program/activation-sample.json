@@ -1,0 +1,7 @@
+{
+  "activateEvent": [
+    "projectManager.id == \"cn.tiecode\" || projectManager.id == \"std.android\"",
+    "import cn.tiecode.project.TiecodeProject;\nproject instanceof TiecodeProject",
+    "language.id == \"java\""
+  ]
+}

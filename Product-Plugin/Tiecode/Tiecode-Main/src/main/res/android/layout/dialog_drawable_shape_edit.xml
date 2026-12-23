@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.widget.input.QiProgressInputField
+        android:id="@+id/edit_shape_radius"
+        app:progress_input_title="圆角度数"
+        app:progress_input_current="6"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.rapid.android.ui.widget.input.SelectionInputField
+        app:select_input_editable="true"
+        app:select_input_title="填充颜色"
+        android:id="@+id/edit_shape_solid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.rapid.android.ui.widget.input.SelectionInputField
+        app:select_input_editable="true"
+        app:select_input_title="边框颜色"
+        android:id="@+id/edit_shape_stroke"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.rapid.android.ui.widget.input.TextInputField
+        app:text_inputTitle="边框宽度"
+        android:id="@+id/edit_shape_stroke_width"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

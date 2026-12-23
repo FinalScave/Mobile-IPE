@@ -1,0 +1,18 @@
+<com.qiplat.open.ui.module.layout.QiCoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/local_top_back_bar" />
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/common_layout_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiCoordinatorLayout>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="jackpal.androidterm">
+
+    <permission
+        android:name="${applicationId}.term.permission.RUN_SCRIPT"
+        android:description="@string/permdesc_run_script"
+        android:label="@string/perm_run_script"
+        android:permissionGroup="${applicationId}.Term"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="${applicationId}.term.permission.APPEND_TO_PATH"
+        android:description="@string/permdesc_append_to_path"
+        android:label="@string/perm_append_to_path"
+        android:permissionGroup="${applicationId}.Term"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="${applicationId}.term.permission.PREPEND_TO_PATH"
+        android:description="@string/permdesc_prepend_to_path"
+        android:label="@string/perm_prepend_to_path"
+        android:permissionGroup="${applicationId}.Term"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="${applicationId}.term.permission.RUN_SCRIPT" />
+
+    <application>
+        <activity
+            android:name="jackpal.androidterm.Term"
+            android:configChanges="keyboard|keyboardHidden|orientation"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name="jackpal.androidterm.RemoteInterface">
+            <intent-filter>
+                <action android:name="jackpal.term.OPEN_NEW_WINDOW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name="TermInternal"
+            android:targetActivity="jackpal.androidterm.Term">
+            <intent-filter>
+                <action android:name="jackpal.term.private.OPEN_NEW_WINDOW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="jackpal.term.private.SWITCH_WINDOW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity android:name="jackpal.androidterm.RunScript"
+            android:permission="${applicationId}.term.permission.RUN_SCRIPT">
+            <intent-filter>
+                <action android:name="jackpal.term.RUN_SCRIPT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="jackpal.androidterm.TermPreferences">
+
+        </activity>
+
+        <service android:name="jackpal.androidterm.TermService">
+            <intent-filter>
+                <action android:name="jackpal.term.action.START_TERM.v1" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

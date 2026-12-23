@@ -1,0 +1,58 @@
+<com.qiplat.open.ui.module.layout.QiCoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minHeight="300dp"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingBottom="60dp">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/file_path_title"
+            android:singleLine="true"
+            android:ellipsize="start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.rapid.android.ui.widget.selector.file.FileSelectorView
+            android:id="@+id/file_path_selector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal">
+
+        <com.qiplat.open.ui.module.button.QiButton
+            android:id="@+id/file_path_cancel"
+            style="@style/QiUI.ButtonNegative"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginLeft="@dimen/margin_start_end"
+            android:layout_marginTop="@dimen/margin_top_bottom"
+            android:layout_marginRight="@dimen/margin_start_end"
+            android:layout_marginBottom="@dimen/margin_top_bottom"
+            android:layout_weight="1.0"
+            android:text="@string/dialog_file_selector_button_cancel" />
+
+        <com.qiplat.open.ui.module.button.QiButton
+            android:id="@+id/file_path_ok"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginLeft="@dimen/margin_start_end"
+            android:layout_marginTop="@dimen/margin_top_bottom"
+            android:layout_marginRight="@dimen/margin_start_end"
+            android:layout_marginBottom="@dimen/margin_top_bottom"
+            android:layout_weight="1.0"
+            android:text="@string/dialog_file_selector_button_copy" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiCoordinatorLayout>

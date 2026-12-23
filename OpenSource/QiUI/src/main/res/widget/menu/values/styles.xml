@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="QiUI.MenuAnimationLTR" parent="android:Animation" >
+        <item name="android:windowEnterAnimation">@anim/menu_anim_ltr_show</item>
+        <item name="android:windowExitAnimation">@anim/menu_anim_ltr_dismiss</item>
+    </style>
+
+    <style name="QiUI.MenuAnimationRTL" parent="android:Animation" >
+        <item name="android:windowEnterAnimation">@anim/menu_anim_rtl_show</item>
+        <item name="android:windowExitAnimation">@anim/menu_anim_rtl_dismiss</item>
+    </style>
+</resources>

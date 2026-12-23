@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorButtonNormal">
+
+    <com.qiplat.open.ui.module.progress.QiProgressBar
+        android:id="@+id/top_bar_progress"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone" />
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/content_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top"
+        android:orientation="vertical"
+        android:paddingTop="20dp">
+        <!--标题和描述-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center|bottom"
+            android:orientation="vertical">
+            <com.qiplat.open.ui.module.text.QiTextView
+                style="@style/QiUI.TextDefault"
+                android:id="@+id/top_bar_title"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginBottom="15dp"
+                android:gravity="center|left"
+                android:paddingLeft="20dp"
+                android:text="@string/title_login"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="35sp"
+                android:textStyle="bold"
+                tools:ignore="RtlHardcoded,RtlSymmetry" />
+            <com.qiplat.open.ui.module.text.QiTextView
+                style="@style/QiUI.TextDefault"
+                android:id="@+id/top_bar_title_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center|left"
+                android:paddingLeft="20dp"
+                android:text="@string/title_login_desc"
+                android:textColor="?android:attr/textColor"
+                android:textSize="15sp" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--内容区域-->
+        <com.qiplat.open.ui.module.layout.QiCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="-10dp"
+            app:cardBackgroundColor="?attr/colorButtonNormal"
+            app:cardCornerRadius="20dp">
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingTop="5dp">
+
+                <!--登陆注册切换-->
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:gravity="center">
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/login_switch"
+                        style="@style/QiUI.TextDefault"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="5dp"
+                        android:text="@string/title_login"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/register_switch"
+                        style="@style/QiUI.TextDefault"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="15dp"
+                        android:text="@string/title_register"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="18sp" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    tools:ignore="FragmentTagUsage" />
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+        </com.qiplat.open.ui.module.layout.QiCardView>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiFrameLayout>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/item_plugin_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="10dp"
+        android:background="@drawable/bac_card"
+        android:orientation="vertical">
+
+        <!-- 第一层-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:gravity="center|left"
+            android:orientation="horizontal">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/plugin_default_tv"
+                android:layout_width="3dp"
+                android:layout_height="13dp"
+                android:layout_marginLeft="15dp"
+                android:background="@drawable/btn_plugin_state_on"
+                android:text="" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/plugin_name_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_weight="1.0"
+                android:gravity="center|left"
+                android:paddingLeft="5dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:id="@+id/plugin_menu"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/btn_plugin_menu"
+                android:gravity="center">
+
+                <com.qiplat.open.ui.module.image.QiImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_menu_plugin_dots" />
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:layout_marginLeft="15dp"
+            android:layout_marginRight="15dp"
+            android:background="?android:attr/colorForeground" />
+
+        <!--第二层-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingLeft="10dp"
+            android:paddingTop="10dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="10dp">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/plugin_note_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="left|center"
+                android:minHeight="45dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="14sp" />
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:layout_marginLeft="15dp"
+            android:layout_marginRight="15dp"
+            android:background="?android:attr/colorForeground" />
+        <!--第三层-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:paddingLeft="15dp"
+            android:paddingRight="15dp">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/plugin_version_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1.0"
+                android:gravity="center|left"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp" />
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/plugin_author_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="5dp"
+                android:layout_weight="1.0"
+                android:gravity="center|left"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp" />
+
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

@@ -1,0 +1,76 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace 'com.qiplat.open.ui'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            res.srcDirs = [
+                    'src/main/res',
+                    'src/main/res/common',
+                    'src/main/res/module/bar',
+                    'src/main/res/module/button',
+                    'src/main/res/module/image',
+                    'src/main/res/module/navigations',
+                    'src/main/res/module/text',
+                    'src/main/res/widget/bar',
+                    'src/main/res/widget/dialog',
+                    'src/main/res/widget/input',
+                    'src/main/res/widget/item',
+                    'src/main/res/widget/menu',
+                    'src/main/res/widget/notification',
+                    'src/main/res/widget/selector',
+                    'src/main/res/widget/tab',
+                    'src/main/res/widget/tree',
+            ]
+        }
+    }
+}
+
+dependencies {
+    api libs.lottie
+    api libs.switch.button
+    api libs.wave.loding.view
+    api libs.tk.refresh.layout
+    api libs.picasso
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.androidx.core.ktx
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

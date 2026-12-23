@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <!-- app-bar 标准风格-->
+    <style name="QiUI.AppBarPrimary" parent="Widget.MaterialComponents.BottomAppBar">
+        <item name="backgroundTint">?android:attr/colorButtonNormal</item>
+    </style>
+    <!-- app-bar 横版标准风格-->
+    <style name="QiUI.AppBarPrimaryLand" parent="Widget.MaterialComponents.BottomAppBar">
+        <item name="backgroundTint">?android:attr/windowBackground</item>
+    </style>
+
+    <!--tab layout专属风格-->
+    <style name="QiUI.TabLayoutPrimary" parent="Base.Widget.Design.TabLayout">
+        <item name="android:background">@drawable/bac_tab_bar</item>
+        <!--        <item name="android:textSize">10sp</item>-->
+        <item name="tabTextAppearance">@style/QiUI.TabTextAppearancePrimary</item>
+        <item name="tabBackground">@drawable/bac_tab_item</item>
+        <item name="tabIndicatorColor">?android:attr/textColorSecondary</item>
+        <item name="tabIndicatorHeight">0dp</item>
+        <item name="tabSelectedTextColor">?android:attr/colorPrimary</item>
+        <item name="tabRippleColor">@android:color/transparent</item>
+    </style>
+    <!--tab layout字体风格-->
+    <style name="QiUI.TabTextAppearancePrimary" parent="android:TextAppearance">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!--main toolbar-->
+    <style name="QiUI.ToolbarPrimary" parent="Widget.MaterialComponents.Toolbar.Surface">
+        <item name="android:background">?android:attr/colorButtonNormal</item>
+        <item name="titleTextAppearance">@style/QiUI.ToolbarPrimaryTextAppearance</item>
+        <item name="titleTextColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="QiUI.ToolbarPrimaryTextAppearance" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- back toolbar-->
+    <style name="QiUI.ToolbarSecondary" parent="Widget.MaterialComponents.Toolbar.Surface">
+        <item name="android:background">?android:attr/colorButtonNormal</item>
+        <item name="titleTextAppearance">@style/QiUI.ToolbarSecondaryTextAppearance</item>
+        <item name="titleTextColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="QiUI.ToolbarSecondaryTextAppearance" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!--主页的-->
+    <style name="QiUI.ToolbarMainTextAppearance" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="QiUI.ToolbarMainCollapsedTextAppearance" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

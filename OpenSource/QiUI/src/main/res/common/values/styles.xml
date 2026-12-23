@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <!--主要控件点击反馈色-->
+    <attr name="MainPerformColor" format="color" />
+    <!--Tab活跃时的颜色-->
+    <attr name="TabActiveColor" format="color" />
+    <!--横幅通知栏信息等级颜色-->
+    <attr name="BannerInfoColor" format="color" />
+    <!--横幅通知栏警告等级颜色-->
+    <attr name="BannerWarningColor" format="color" />
+    <!--横幅通知栏错误等级颜色-->
+    <attr name="BannerErrorColor" format="color" />
+    <!--横幅通知栏普通文字颜色-->
+    <attr name="BannerTextColor" format="color" />
+    <!--主要的水波纹点击效果-->
+    <attr name="ClickRipplePrimary" format="reference" />
+    <style name="QiUI" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="MainPerformColor">@color/TransMainColor</item>
+        <item name="TabActiveColor">@color/TransMainDividerColor</item>
+        <item name="BannerInfoColor">#BB52C957</item>
+        <item name="BannerWarningColor">#CEFFC107</item>
+        <item name="BannerErrorColor">#CEE64646</item>
+        <item name="BannerTextColor">#FFFFFFFF</item>
+        <item name="ClickRipplePrimary">@drawable/bac_ripple_primary</item>
+        <!--Android原生颜色-->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="android:windowBackground">@color/windowBackground</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorButtonNormal">@color/colorButtonNormal</item>
+        <item name="android:textColorPrimary">@color/textColorPrimary</item>
+        <item name="android:textColor">@color/textColorPrimary</item>
+        <item name="android:colorForeground">@color/colorForeground</item>
+        <item name="android:textColorSecondary">@color/textColorSecondary</item>
+        <item name="colorControlNormal">@color/textColorSecondary</item>
+        <item name="android:navigationBarColor">@color/navigationBarColor</item>
+        <item name="android:statusBarColor">@color/statusBarColor</item>
+        <item name="windowActionModeOverlay">true</item>
+
+        <item name="buttonStyle">@style/QiUI.ButtonPrimary</item>
+        <item name="spinnerStyle">@style/QiUI.SpinnerDefault</item>
+        <item name="bottomAppBarStyle">@style/QiUI.AppBarPrimary</item>
+        <item name="appBarLayoutStyle">@style/QiUI.AppBarPrimary</item>
+        <item name="navigationViewStyle">@style/QiUI.NavigationPrimary</item>
+        <item name="floatingActionButtonStyle">@style/QiUI.FloatingButtonDefault</item>
+    </style>
+
+    <!--文本框默认样式-->
+    <style name="QiUI.TextDefault">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <!--编辑框默认样式-->
+    <style name="QiUI.EditorDefault">
+        <item name="android:gravity">center|left</item>
+        <item name="android:background">@drawable/bac_input_editor</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingLeft">8dp</item>
+    </style>
+    <!--Spinner下拉列表看默认样式-->
+    <style name="QiUI.SpinnerDefault" parent="Widget.AppCompat.Spinner">
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+    </style>
+    <!--基本选择框-->
+    <style name="QiUI.CheckBoxDefault">
+        <item name="colorControlNormal">?android:attr/textColorSecondary</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+    </style>
+    <!--浮动按钮-->
+    <style name="QiUI.FloatingButtonDefault" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="tint">?attr/colorButtonNormal</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+    </style>
+</resources>

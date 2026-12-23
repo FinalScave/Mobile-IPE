@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width,minimum-scale=1,maximum-scale=1,initial-scale=1,user-scalable=no">
+    <title>WYstudio</title>
+    <link type="image/png" rel="shortcut icon"
+          href="https://q1.qlogo.cn/headimg_dl?dst_uin=1519258319&spec=100">
+    <link rel="stylesheet" href="../../../css/qiplat_widget.css">
+    <link rel="stylesheet" href="../../../css/qiplat_plugin.css">
+</head>
+
+<body class="" ontouchstart>
+
+<!--<header class="tie-appbar">
+  <a class="tie-appbar-back" href="//tiecode.cn"></a>
+</header>-->
+
+<div id="user_container_layout">
+
+    <div class="container-avatar">
+        <!--你的头像-->
+        <img src="https://q1.qlogo.cn/headimg_dl?dst_uin=1519258319&spec=100">
+    </div>
+
+    <div class="layout-form layout-form-fix user-desc-layout">
+
+        <div class="user-desc-name">
+            <strong>WYstudio</strong>
+        </div>
+
+        <div class="user-desc-info">
+            <p>
+                <!--你的职位-->
+                <span>插件/客户端开发</span>
+            </p>
+            <!--联系方式-->
+            <div class="user-desc-more">
+                <!--a标签默认跳转链接，如复制将href替换为data-clipboard-text属性-->
+                <!--邮箱-->
+                <a id="btn_email" class="clipboard-target" target="_blank"
+                   href="mailto:wystudio001@qq.com">
+                    <img src="../../../img/mail.png">
+                </a>
+                <!--QQ-->
+                <a id="btn_qq" class="clipboard-target" target="_blank"
+                   data-clipboard-text="1519258319">
+                    <img src="../../../img/qq.png">
+                </a>
+                <a target="_blank" href="https://github.com/wystudio001">
+                    <img src="../../../img/github.png">
+                </a>
+                <a target="_blank" href="https://gitee.com/wystudio">
+                    <img src="../../../img/gitee.png">
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!--段落1-->
+    <div class="plugin-desc-content">
+        <div class="plugin-desc-title">个人介绍</div>
+        <!--建议100~500字内-->
+        <div class="plugin-desc-message">
+            普普通通的在校大学生，移动IPE联合成员中的<span style="color: #8A2BE2;">捧场组</span>
+            <br>
+            相较于其他成员来说技术稍显弱，现在还在努力学习相关知识！！
+            <br>
+            目前主要方向是Android开发，会 Web前端/后端以及单片机嵌入式开发 等
+            <br>
+            <br>
+            • 对新技术的渴望
+            <br>
+            • 接触编程是在2019年，一步一步慢慢从Web前端(html,js,css)到后端(php)最后到Android开发
+            <br>
+            • 爱听音乐，爱看小说，爱打乒乓球。游戏说实话对我来说并不是必有的
+            <br>
+            <br>
+            请多多指教吧！欢迎交流相关编程问题，我会尽量帮助你！
+            <br>
+        </div>
+    </div>
+
+</div>
+</body>
+
+<!--复制插件-->
+<script type="text/javascript" src="../../../js/clipboard.min.js"></script>
+<!--组件库-->
+<script type="text/javascript" src="../../../js/qiplat_widget.js"></script>
+
+<script type="text/javascript">
+
+    //初始化复制插件
+    var CLIPBOARD = new ClipboardJS(".clipboard-target");
+    CLIPBOARD.on("success", function(element) {
+      new TieMessage().setMessage("复制成功").setType(1).show();
+      element.clearSelection();
+    });
+    CLIPBOARD.on("error", function(element) {
+      if (element.trigger.getAttribute("data-clipboard-text")) {
+        new TieMessage().setMessage("复制失败").setType(3).show();
+      }
+    });
+
+    ///复制文本内容
+    function setCopyText(id, value) {
+      let mCLIPBOARD = new ClipboardJS(id, {
+        text: function(trigger) {
+          return value;
+        }
+      });
+      mCLIPBOARD.on('success', function(element) {
+        new TieMessage().setMessage('复制成功').setType(1).show();
+        mCLIPBOARD.destroy();
+      });
+      mCLIPBOARD.on('error', function(element) {
+        new TieMessage().setMessage('复制失败').setType(2).show();
+        mCLIPBOARD.destroy();
+      });
+    };
+
+    //复制微信号
+    document.querySelector('#btn_wechat').onclick = function(element) {
+      var mTieBottomDialog = new TieBottomDialog(this);
+      mTieBottomDialog.setTitle('提示');
+      mTieBottomDialog.setContent('需注名你的来意且备注你的名字。</br>如非有紧急事务请勿添加！');
+      mTieBottomDialog.setNegativeButton("复制", null);
+      mTieBottomDialog.setPositiveButton("取消", null);
+      //弹窗打开事件
+      mTieBottomDialog.onOpened = function(event) {
+        //设置按钮ID
+        mTieBottomDialog.getNegativeButton().setAttribute("id", "copyWeixin");
+        //设置复制内容
+        setCopyText("#copyWeixin", "i0047ol");
+      };
+      mTieBottomDialog.show();
+    };
+
+
+</script>
+
+</html>

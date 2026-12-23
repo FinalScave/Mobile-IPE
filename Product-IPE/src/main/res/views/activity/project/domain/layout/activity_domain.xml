@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.drawer.QiDrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/code_drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:openDrawer="start">
+
+    <!--中间页-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--标题栏-->
+        <include
+            android:id="@+id/top_layout"
+            layout="@layout/local_domain_top_bar" />
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!--主体布局-->
+            <com.qiplat.open.ui.module.layout.QiFrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <com.rapid.android.ui.widget.partial.PartialContainer
+                    android:id="@+id/code_fragment_body"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+                <!--气泡通知-->
+                <com.rapid.android.ui.widget.notification.NotificationFloatView
+                    android:id="@+id/domain_float_notifications"
+                    android:layout_width="250dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginBottom="20dp"
+                    android:maxHeight="400dp"/>
+            </com.qiplat.open.ui.module.layout.QiFrameLayout>
+
+            <!--下拉工具页-->
+            <com.rapid.android.ui.widget.partial.PartialContainer
+                android:id="@+id/code_fragment_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?android:attr/windowBackground"
+                android:minHeight="300dp"
+                app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" />
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--左布局-->
+    <com.rapid.android.ui.widget.partial.PartialContainer
+        android:id="@+id/code_fragment_left"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="start" />
+
+    <!--右布局-->
+    <com.rapid.android.ui.widget.partial.PartialContainer
+        android:id="@+id/code_fragment_right"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="end" />
+</com.qiplat.open.ui.module.drawer.QiDrawerLayout>

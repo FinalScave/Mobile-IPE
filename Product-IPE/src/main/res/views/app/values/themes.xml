@@ -1,0 +1,35 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <bool name="isLightMode">true</bool>
+
+    <style name="AppTheme" parent="QiUI">
+        <item name="android:windowLightStatusBar" tools:ignore="NewApi">@bool/isLightMode</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppDoubleBarTheme" parent="AppTheme">
+        <item name="android:statusBarColor">@color/windowBackground</item>
+        <item name="android:navigationBarColor">?android:attr/colorButtonNormal</item>
+    </style>
+
+    <!-- 启动界面专属-->
+    <style name="AppSplashTheme" parent="AppTheme">
+        <!--启动图-->
+        <item name="android:navigationBarColor">?android:attr/colorButtonNormal</item>
+        <item name="android:statusBarColor">@color/splashColor</item>
+        <!--        <item name="android:windowBackground">@drawable/splash</item>-->
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+    <!-- 欢迎界面专属-->
+    <style name="AppWelcomeTheme" parent="AppTheme">
+        <!--启动图-->
+        <item name="android:navigationBarColor">@color/splashColor</item>
+        <item name="android:statusBarColor">@color/splashColor</item>
+        <!--        <item name="android:windowBackground">@drawable/splash</item>-->
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>

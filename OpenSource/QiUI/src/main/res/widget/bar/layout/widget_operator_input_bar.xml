@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.QiView
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:background="?android:attr/colorForeground" />
+
+    <com.qiplat.open.ui.module.scroll.QiHorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/operator_bar_linear_root"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/colorButtonNormal"
+            android:gravity="center" />
+    </com.qiplat.open.ui.module.scroll.QiHorizontalScrollView>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

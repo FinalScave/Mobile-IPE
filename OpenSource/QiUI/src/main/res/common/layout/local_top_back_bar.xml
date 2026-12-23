@@ -1,0 +1,98 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/top_bar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="top"
+    android:minHeight="45dp"
+    android:orientation="vertical"
+    android:transitionName="top_bar_view">
+
+    <com.qiplat.open.ui.module.bar.QiToolBar
+        android:id="@+id/common_back_toolbar"
+        style="@style/QiUI.ToolbarSecondary"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:transitionName="common_top_bar"
+        app:contentInsetStart="0dp"
+        app:contentInsetStartWithNavigation="0dp"
+        app:title="设置"
+        app:titleCentered="true"
+        app:titleMarginStart="0dp">
+
+        <com.qiplat.open.ui.module.layout.QiFrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center|start"
+                android:orientation="horizontal">
+
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center|start"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp">
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        android:id="@+id/top_bar_back_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="@font/icon_back"
+                        android:gravity="center"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="16sp" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+                <com.qiplat.open.ui.module.QiView
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="17dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="17dp"
+                    android:background="@drawable/bac_card_grey" />
+
+                <com.qiplat.open.ui.module.text.QiTextView
+                    android:id="@+id/top_bar_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="书契"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:transitionName="top_bar_title_transition" />
+
+
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+            <com.qiplat.open.ui.module.progress.QiProgressBar
+                android:id="@+id/top_bar_progress"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="end|center"
+                android:layout_marginEnd="10dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/ic_progress_top_bar"
+                android:visibility="gone" />
+
+
+        </com.qiplat.open.ui.module.layout.QiFrameLayout>
+
+    </com.qiplat.open.ui.module.bar.QiToolBar>
+
+    <com.qiplat.open.ui.module.QiView
+        android:id="@+id/top_bar_slider"
+        android:layout_width="match_parent"
+        android:layout_height="1px"
+        android:background="?android:attr/colorForeground" />
+
+    <com.qiplat.open.ui.module.QiView
+        android:id="@+id/top_bar_header"
+        android:layout_width="match_parent"
+        android:layout_height="5dp" />
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

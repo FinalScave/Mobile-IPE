@@ -1,0 +1,24 @@
+<com.qiplat.open.ui.module.layout.QiFrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/plugin_manage_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center|top"
+        android:minHeight="200dp"
+        android:orientation="vertical">
+
+        <!--插件列表-->
+        <com.qiplat.open.ui.module.list.QiListView
+            android:id="@+id/plugin_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:listSelector="@android:color/transparent" />
+
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiFrameLayout>

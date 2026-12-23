@@ -1,0 +1,26 @@
+<com.qiplat.open.ui.module.layout.QiRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/code_menu_bottom_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.rapid.android.ui.widget.tree.ProjectStructureView
+        android:id="@+id/code_file_tree"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorButtonNormal"
+        android:layout_marginBottom="1dp"/>
+
+    <com.qiplat.open.ui.widget.notification.QiLoadingMaskView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/code_load_mask"
+        android:visibility="gone"
+        app:buttonText="@string/text_cancel"
+        app:message="@string/agentweb_loading"
+        app:loadDuration="2000"
+        app:maskColor="@color/defaultSymbolInputBackgroundColor"
+        app:messageColor="@color/defaultSymbolInputTextColor"
+        app:loadState="finished"/>
+
+</com.qiplat.open.ui.module.layout.QiRelativeLayout>

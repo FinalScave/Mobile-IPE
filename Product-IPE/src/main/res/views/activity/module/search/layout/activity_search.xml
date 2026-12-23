@@ -1,0 +1,75 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical">
+
+    <!--搜索栏-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bac_main_search_bar"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:transitionName="search_bar">
+
+        <!--图标-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="40dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:transitionName="search_icon">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:inputType="textPassword"
+                android:src="@drawable/ic_search" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--输入框-->
+        <com.qiplat.open.ui.module.text.QiEditText
+            android:id="@+id/search_input"
+            android:layout_marginEnd="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?android:attr/colorButtonNormal"
+            android:focusable="true"
+            android:hint="@string/tip_search_input"
+            android:imeOptions="actionSearch"
+            android:singleLine="true"
+            android:transitionName="search_text" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--搜索结果-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" >
+
+        <!--进度条-->
+        <com.qiplat.open.ui.module.progress.QiProgressBar
+            android:visibility="gone"
+            android:id="@+id/search_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- 列表-->
+        <com.qiplat.open.ui.module.list.QiRecyclerView
+            android:id="@+id/search_result_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingLeft="3dp"
+            android:paddingRight="3dp"
+            android:paddingBottom="70dp"
+            app:layoutManager="LinearLayoutManager"
+            tools:listitem="@layout/item_search_object" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.layout.QiLinearLayout>
+

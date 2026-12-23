@@ -1,0 +1,8 @@
+-keep class com.rapid.framework.* { public *; }
+-keep class com.rapid.framework.action.** { public *; }
+-keep class com.rapid.framework.annotation.** { public *; }
+-keep class com.rapid.framework.data.** { public *; }
+-keep class com.rapid.framework.event.** { public *; }
+-keep class com.rapid.framework.service.** { public *; }
+-keep class com.rapid.framework.logging.** { public *; }
+-keep class com.rapid.framework.vfs.** { public *; }

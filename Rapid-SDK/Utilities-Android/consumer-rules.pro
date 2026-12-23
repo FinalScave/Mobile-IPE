@@ -1,0 +1,2 @@
+-keep class com.rapid.util.** { public *;}
+-keep class com.alibaba.fastjson2.** { *; }

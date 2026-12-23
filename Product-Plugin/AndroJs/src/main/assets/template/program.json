@@ -1,0 +1,15 @@
+{
+  "id": "${id}",
+  "name": "${name}",
+  "engine": "js",
+  "description": "${desc}",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "${author}",
+    "url": "*",
+    "email": "*"
+  },
+  "main": "main.js"
+}

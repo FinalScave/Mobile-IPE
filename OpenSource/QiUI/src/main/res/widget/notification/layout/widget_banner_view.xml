@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/banner_top_root"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.0">
+            <!--图标-->
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:id="@+id/banner_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="4dp"
+                android:padding="3dp" />
+
+            <!--内容-->
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:id="@+id/banner_content"
+                android:layout_weight="1.0"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="4dp"
+                android:ellipsize="middle"
+                android:gravity="center|left"
+                android:singleLine="true"
+                android:textColor="?attr/BannerTextColor"
+                android:textSize="13sp" />
+
+            <!--Actions-->
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:id="@+id/banner_actions_root"
+                android:gravity="center_vertical"
+                android:paddingRight="10dp"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--空出一块区域-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="20dp">
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.progress.QiProgressBar
+        android:id="@+id/banner_progress"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_gravity="bottom"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:indeterminate="true"
+        android:indeterminateTint="?android:attr/textColorPrimary"
+        android:translationY="-10dp" />
+</com.qiplat.open.ui.module.layout.QiFrameLayout>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_designer_drawer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--主要内容-->
+    <com.qiplat.open.ui.module.layout.QiRelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--标题栏+设计器-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.bar.QiToolBar
+                app:title="我的应用"
+                android:id="@+id/layout_design_actionbar"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize" />
+
+            <cn.tiecode.android.layout.widget.TLYLayoutDesigner
+                android:id="@+id/layout_design_view"
+                android:theme="@style/Theme.Material3.DayNight"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--编辑按钮-->
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/layout_design_left_tool"
+            android:layout_width="45dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bac_design_button_left"
+            android:gravity="center"
+            android:paddingEnd="5dp"
+            android:text="编辑"
+            android:textColor="@color/light_white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!--属性按钮-->
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/layout_design_right_tool"
+            android:layout_width="45dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bac_design_button_right"
+            android:gravity="center"
+            android:text="属性"
+            android:paddingStart="5dp"
+            android:textColor="@color/light_white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </com.qiplat.open.ui.module.layout.QiRelativeLayout>
+
+    <!--左侧布局-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/layout_design_left_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="start" />
+
+    <!--右侧布局-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/layout_design_right_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorButtonNormal"
+        android:layout_gravity="end" />
+</androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--基本颜色类-->
+    <color name="light_white">#ffffff</color>
+    <color name="light_white_touch">#ECECEC</color>
+    <color name="light_red">#E64646</color>
+    <color name="light_red_bright">#FFE6E6</color>
+    <color name="light_blue">#03A9F4</color>
+    <color name="light_red_alpha">#E64646</color>
+</resources>

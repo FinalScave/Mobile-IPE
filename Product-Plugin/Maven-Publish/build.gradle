@@ -1,0 +1,109 @@
+buildscript {
+    ext {
+        publishArtifactId = 'studio-api'
+        sourceJarPath = "$apiDirPath/studio-api-sources.jar" as String
+        docJarPath = "$apiDirPath/studio-api-javadoc.jar" as String
+    }
+}
+
+plugins {
+    id 'java'
+    alias(libs.plugins.maven.publisher)
+}
+apply plugin: "signing"
+apply from: 'gen-api.gradle'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+description = "Rapid platform api"
+group = 'com.qiplat'
+version = studioAlphaName
+
+javadoc {
+    failOnError false
+    options {
+        locale("zh_CN")
+        encoding("utf-8")
+        links("http://docs.oracle.com/javase/7/docs/api")
+    }
+}
+
+signing {
+    def secretKeyPath = rootProject.findProperty("signing.pgp.secretKeyPath") ?: System.getenv("PGP_SECRET_KEY_PATH")
+    def secretKeyPass = rootProject.findProperty("signing.pgp.password") ?: System.getenv("PGP_SECRET_KEY_PASSWORD")
+    if (secretKeyPath && secretKeyPass) {
+        def secretKeyFile = file(secretKeyPath)
+        if (secretKeyFile.exists()) {
+            useInMemoryPgpKeys(secretKeyFile.text, secretKeyPass.toString())
+        }
+    }
+}
+
+task apiJar(type: org.gradle.jvm.tasks.Jar) {
+    def prebuiltJar = file(apiJarPath)
+    def outputJar = layout.buildDirectory.file("libs/${prebuiltJar.name}")
+    inputs.file(prebuiltJar)
+    outputs.file(outputJar)
+    doLast {
+        copy {
+            from prebuiltJar
+            into outputJar.get().asFile.parentFile
+            rename { outputJar.get().asFile.name }
+        }
+        println "Using existing JAR: ${prebuiltJar.name}"
+    }
+}
+
+centralPortal {
+    username = (rootProject.findProperty("sonatype.username") ?: System.getenv("SONATYPE_USERNAME") ?: "").toString()
+    password = (rootProject.findProperty("sonatype.password") ?: System.getenv("SONATYPE_PASSWORD") ?: "").toString()
+    name = publishArtifactId
+    jarTask = apiJar
+
+    pom {
+        url = "https://gitee.com/mobile-ipe/MobileIPE-Plugin-DevManual"
+        licenses {
+            license {
+                name = "Mobile-IPE Non-Commercial Strong Copyleft License v1.0"
+                url = "https://gitee.com/mobile-ipe/MobileIPE-Plugin-DevManual"
+            }
+        }
+        developers {
+            developer {
+                name = "Qiplat"
+                email = "qiplat@foxmail.com"
+                organization = "Mobile IPE"
+                organizationUrl = "https://github.com/mobile-ipe"
+            }
+        }
+        scm {
+            connection = "scm:git:https://gitee.com/mobile-ipe/MobileIPE-Plugin-DevManual.git"
+            developerConnection = "scm:git:https://gitee.com/mobile-ipe/MobileIPE-Plugin-DevManual"
+            url = "https://gitee.com/mobile-ipe/MobileIPE-Plugin-DevManual"
+        }
+        withXml {
+            def root = asNode()
+            def dependencies = root.dependencies // 尝试获取dependencies节点
+            if (dependencies.isEmpty()) {
+                dependencies = root.appendNode('dependencies')
+            } else {
+                dependencies = dependencies[0]
+            }
+
+            def appcompat = dependencies.appendNode('dependency')
+            appcompat.appendNode('groupId', 'androidx.appcompat')
+            appcompat.appendNode('artifactId', 'appcompat')
+            appcompat.appendNode('version', '1.6.1')
+            appcompat.appendNode('scope', 'compile')
+
+            def material = dependencies.appendNode('dependency')
+            material.appendNode('groupId', 'com.google.android.material')
+            material.appendNode('artifactId', 'material')
+            material.appendNode('version', '1.13.0')
+            material.appendNode('scope', 'compile')
+        }
+    }
+}

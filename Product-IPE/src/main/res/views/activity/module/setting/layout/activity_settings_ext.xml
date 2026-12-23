@@ -1,0 +1,13 @@
+<com.qiplat.open.ui.module.scroll.QiScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setting_root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/settings_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.scroll.QiScrollView>

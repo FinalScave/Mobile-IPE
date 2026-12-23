@@ -1,0 +1,29 @@
+<com.qiplat.open.ui.module.layout.QiCoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="90dp">
+
+    <com.qiplat.open.ui.module.bar.QiBottomAppBar
+        android:id="@+id/main_fragment_bottom_app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:elevation="4dp"
+        app:fabAlignmentMode="end"
+        app:fabAnimationMode="slide"
+        app:fabCradleRoundedCornerRadius="15dp"
+        app:hideOnScroll="true"
+        app:menu="@menu/menu_main_bottom_bar" />
+
+    <com.qiplat.open.ui.module.button.QiFloatButton
+        android:id="@+id/menu_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:tooltipText="@string/tip_main_menu_action"
+        app:elevation="2dp"
+        app:layout_anchor="@id/main_fragment_bottom_app_bar"
+        app:maxImageSize="36dp"
+        app:srcCompat="@drawable/ic_main_bottom_menu_add" />
+
+</com.qiplat.open.ui.module.layout.QiCoordinatorLayout>

@@ -1,0 +1,94 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.scroll.QiScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <com.rapid.android.ui.widget.input.RapidFormView
+                android:id="@+id/registerInputArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="5dp" />
+            <!--验证码-->
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="85dp"
+                android:orientation="vertical">
+
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:gravity="center|left"
+                    tools:ignore="RtlHardcoded">
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        style="@style/QiUI.TextDefault"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:text="@string/text_login_captcha"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+                <com.qiplat.open.ui.module.layout.QiLinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"
+                    android:orientation="horizontal">
+
+                    <com.qiplat.open.ui.module.text.QiEditText
+                        android:id="@+id/register_captcha_input"
+                        style="@style/QiUI.EditorDefault"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:hint="@string/text_login_captcha_desc" />
+
+                    <com.qiplat.open.ui.module.button.QiButton
+                        android:id="@+id/register_getCaptcha"
+                        style="@style/buttonBase"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginLeft="5dp"
+                        android:text="@string/text_login_captcha_get" />
+
+                    <com.qiplat.open.ui.module.text.QiTextView
+                        style="@style/QiUI.ButtonNegative"
+                        android:id="@+id/register_getCaptcha_text"
+                        android:layout_width="80dp"
+                        android:layout_height="38dp"
+                        android:layout_marginLeft="5dp"
+                        android:visibility="gone" />
+                </com.qiplat.open.ui.module.layout.QiLinearLayout>
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+            <com.qiplat.open.ui.module.button.QiButton
+                android:id="@+id/register_submit"
+                style="@style/QiUI.ButtonPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginLeft="25dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="25dp"
+                android:layout_marginBottom="105dp"
+                android:text="@string/title_register"
+                android:textStyle="bold" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+    </com.qiplat.open.ui.module.scroll.QiScrollView>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="36dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal">
+
+    <com.rapid.android.ui.widget.image.RapidImageView
+        android:id="@+id/binder_file_state"
+        app:srcCompat="@drawable/ic_arrow_right"
+        android:scaleType="fitXY"
+        android:padding="5dp"
+        android:layout_width="36dp"
+        android:layout_height="36dp" />
+
+    <com.rapid.android.ui.widget.image.RapidImageView
+        android:id="@+id/binder_file_icon"
+        android:scaleType="fitXY"
+        android:padding="6dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp" />
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:id="@+id/binder_file_name"
+        android:layout_marginStart="2dp"
+        android:gravity="center|left"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

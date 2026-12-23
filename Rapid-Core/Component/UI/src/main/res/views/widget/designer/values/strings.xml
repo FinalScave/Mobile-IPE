@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <string name="text_layout_designer_elements">Components</string>
+    <string name="text_layout_designer_element_tree">Layout Structure</string>
+    <string name="text_layout_designer_element_property">Properties</string>
+    <string name="text_layout_designer_edit">Edit</string>
+    <string name="text_layout_designer_property">Property</string>
+    <string name="text_layout_designer_missing_element">Current element is null</string>
+</resources>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width,minimum-scale=1,maximum-scale=1,initial-scale=1,user-scalable=no"/>
+    <title>Open Source Related</title>
+    <link rel="stylesheet" href="../css/qiplat_widget.css"/>
+</head>
+<body ontouchstart>
+<div style="padding: 8px;">
+    <script type="text/javascript">
+        function writeItem(item) {
+            document.write(`
+                <div class="tie-card" onclick="openUrl(${item.url})">
+                    <div class="tie-card-cnt">
+                        <div class="tie-card-header">
+                            <div class="tie-card-header-title">
+                                <strong>${item.title}</strong>
+                            </div>
+                        </div>
+                        <div class="tie-card-content">${item.description}</div>
+                        <div class="tie-card-action">
+                            <p class="float-left">${item.groupId}</p>
+                            <p class="float-right">${item.author}</p>
+                        </div>
+                    </div>
+                </div>`)
+        }
+        let items = [
+            {
+                title: "OKHTTP",
+                description: "Square’s meticulous HTTP client for the JVM, Android, and GraalVM.",
+                groupId: "com.squareup.okhttp",
+                author: "Square",
+                url: ""
+            },
+            {
+                title: "MPAndroidChart",
+                description: "A powerful & easy to use chart library for Android.",
+                groupId: "com.github.PhilJay",
+                author: "PhilJay",
+                url: ""
+            },
+            {
+                title: "AgentWeb",
+                description: "AgentWeb is a highly encapsulated Android WebView, easy to use, with a progress bar, support for file upload, download, simplified Javascript communication, chain calls, Web security library. Lets you integrate a few lines of code into a lightweight browser in your application.",
+                groupId: "com.just.agentweb",
+                author: "lhdmady",
+                url: ""
+            },
+            {
+                title: "BaseRecyclerViewAdapterHelper",
+                description: "Powerful and flexible RecyclerView Adapter.",
+                groupId: "com.github.CymChad",
+                author: "limuyang",
+                url: ""
+            },
+            {
+                title: "PermissionX",
+                description: "PermissionX is an extension Android library that makes Android runtime permission request extremely easy.",
+                groupId: "com.guolindev.permissionx",
+                author: "guolin",
+                url: ""
+            },
+            {
+                title: "TwinklingRefreshLayout",
+                description: "An open source Android ORM that makes SQLite database development fun. It relieves developers from dealing with low-level database requirements while saving development time.",
+                groupId: "com.lcodecorex",
+                author: "lcodecorex",
+                url: ""
+            },
+            {
+                title: "Lottie",
+                description: "Lottie is a mobile library for Android and iOS that parses Adobe After Effects animations exported as json with Bodymovin and renders them natively on mobile!",
+                groupId: "com.airbnb.android",
+                author: "brentwatson",
+                url: ""
+            },
+            {
+                title: "WaveLoadingView",
+                description: "A widget that provides real-time ripple loading effects.",
+                groupId: "me.itangqi.waveloadingview",
+                author: "ChenTao",
+                url: ""
+            },
+            {
+                title: "SwitchButton",
+                description: "SwitchButton.An beautiful+lightweight+custom-style-easy switch widget for Android.",
+                groupId: "com.github.zcweng",
+                author: "zcweng",
+                url: ""
+            },
+            {
+                title: "hutool",
+                description: "Hutool is a Java toolkit, just a toolkit, which helps us simplify every line of code, reduce every method, and make the Java language sweet.",
+                groupId: "cn.hutool",
+                author: "Souhu",
+                url: ""
+            },
+            {
+                title: "Shizuku",
+                description: "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
+                groupId: "dev.rikka",
+                author: "RikkaApps",
+                url: ""
+            }
+        ]
+        for (let item of items) {
+            writeItem(item)
+        }
+    </script>
+</div>
+<footer class="container-layout-foot">
+    <p>2023/10/06 Edit,<a href="http://www.qiplat.com/">Qiplat Project Team</a>.All Rights Reserved</p>
+</footer>
+</body>
+<script type="text/javascript" src="../js/qiplat_widget.js"></script>
+<script type="text/javascript">
+    function openUrl(url) {
+        window.open(url);
+    }
+</script>
+</html>

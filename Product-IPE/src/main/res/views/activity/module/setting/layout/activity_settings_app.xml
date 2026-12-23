@@ -1,0 +1,31 @@
+<com.qiplat.open.ui.module.scroll.QiScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setting_root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="8dp">
+
+        <!--版本显示-->
+        <include layout="@layout/local_setting_top" />
+
+        <!--设置项构建容器-->
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/settings_container"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!--备案号-->
+        <com.qiplat.open.ui.module.text.QiLinkTextView
+            android:id="@+id/setting_bottom_icp_code"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="center"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="13sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+</com.qiplat.open.ui.module.scroll.QiScrollView>

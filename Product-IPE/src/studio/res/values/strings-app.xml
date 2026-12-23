@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Qi Studio</string>
+    <string name="app_name_explain">Project Integrated</string>
+    <string name="app_explore">Explore</string>
+</resources>

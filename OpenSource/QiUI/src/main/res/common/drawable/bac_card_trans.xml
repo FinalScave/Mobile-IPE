@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/TransMainTouchColor">
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:bottomLeftRadius="@dimen/radius_normal"
+                android:bottomRightRadius="@dimen/radius_normal"
+                android:topLeftRadius="@dimen/radius_normal"
+                android:topRightRadius="@dimen/radius_normal" />
+            <solid android:color="@color/TransMainColor" />
+            <stroke
+                android:width="1px"
+                android:color="@color/TransMainDividerColor" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_design_left_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="?android:attr/windowBackground">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/windowBackground"
+        android:orientation="vertical">
+
+        <!--组件栏-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:layout_width="60dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bac_layout_designer_title"
+                android:gravity="center"
+                android:text="@string/text_layout_designer_elements"
+                android:textColor="@color/light_white"
+                android:textSize="12sp" />
+
+            <com.rapid.android.ui.widget.designer.NestedExpandableListView
+                android:id="@+id/layout_designer_left_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+
+        <!--布局结构栏-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:orientation="vertical">
+
+            <com.qiplat.open.ui.module.text.QiTextView
+                android:layout_width="60dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bac_layout_designer_title"
+                android:gravity="center"
+                android:text="@string/text_layout_designer_element_tree"
+                android:textColor="@color/light_white"
+                android:textSize="12sp" />
+
+            <!--结构图-->
+            <com.qiplat.open.ui.module.layout.QiLinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1.0"
+                android:gravity="top"
+                android:orientation="vertical">
+
+                <com.rapid.android.ui.widget.designer.ElementTreeView
+                    android:id="@+id/layout_designer_left_element_tree"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:focusable="true" />
+
+                <!--分割线-->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginTop="10dp"
+                    android:background="?android:attr/textColorPrimary" />
+
+                <!--组件操作栏-->
+                <com.rapid.android.ui.widget.designer.ElementOperationBar
+                    android:id="@+id/layout_designer_left_operation_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp" />
+            </com.qiplat.open.ui.module.layout.QiLinearLayout>
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <!--自定义增加一些View的空间-->
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:id="@+id/layout_designer_left_tool_root"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,48 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'com.rapid.toolchain'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    api fileTree(dir: 'libs', include: ["*.jar"])
+
+    api project(':Rapid-Toolchain:Jstub')
+    api project(':Rapid-Toolchain:DX')
+    api project(':Rapid-Toolchain:Manifest-Merger')
+    implementation project(':Rapid-Core:Framework:Api-Platform')
+
+    api libs.gson
+    api libs.commons.compress
+    api libs.commons.io
+    api libs.batik.css
+    api libs.batik.util
+    api libs.r8
+    implementation libs.annotation
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

@@ -1,0 +1,19 @@
+{
+  "id": "studio.ai.android_assistant",
+  "name": "安卓开发AI助手",
+  "description": "安卓开发AI助手",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "移动IPE项目联合成员",
+    "url": "http://qiplat.com",
+    "email": "qiplat@foxmail.com"
+  },
+  "extension": [
+    {
+      "point": "application",
+      "class": "studio.ai.android_assistant.AndroidAssistantPluginApplication"
+    }
+  ]
+}

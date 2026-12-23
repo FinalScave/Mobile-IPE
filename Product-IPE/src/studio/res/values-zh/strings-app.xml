@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Qi Studio</string>
+    <string name="app_name_explain">集成工程环境</string>
+    <string name="app_explore">开始探索</string>
+</resources>

@@ -1,0 +1,47 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:id="@+id/tab_view_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.0"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/tab_view_title"
+            android:gravity="center"
+            android:singleLine="true"
+            android:ellipsize="start"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="1.0"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp" />
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:id="@+id/tab_view_close"
+            android:scaleType="fitXY"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:padding="4dp"
+            android:layout_marginEnd="5dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            app:srcCompat="@drawable/ic_tab_close" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.QiView
+        android:id="@+id/tab_view_indicator"
+        android:background="@color/colorPrimary"
+        android:layout_width="match_parent"
+        android:visibility="gone"
+        android:layout_height="2dp" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

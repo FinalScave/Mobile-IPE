@@ -1,0 +1,3 @@
+com.rapid.boot.processor.JSModuleProcessor
+com.rapid.boot.processor.JSRegistryProcessor
+com.rapid.boot.processor.CommandRegistryProcessor

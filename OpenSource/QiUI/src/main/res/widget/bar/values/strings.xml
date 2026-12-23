@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <string name="text_search">Search</string>
+    <string name="text_replace">Replace</string>
+    <string name="text_replace_all">Replace all</string>
+</resources>

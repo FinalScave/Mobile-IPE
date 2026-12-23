@@ -1,0 +1,34 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ai_input_area_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <com.qiplat.open.ui.module.text.QiEditText
+        android:id="@+id/ai_partial_user_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/bac_ai_input"
+        android:hint="输入消息..."
+        android:maxLines="4"
+        android:minHeight="40dp"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        android:textColorHint="@color/ai_input_hint" />
+
+    <ImageView
+        android:id="@+id/ai_partial_send_btn"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bac_ai_send_btn"
+        android:contentDescription="发送"
+        android:padding="6dp"
+        android:src="@drawable/ic_ai_send" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

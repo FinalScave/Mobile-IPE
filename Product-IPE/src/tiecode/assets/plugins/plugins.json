@@ -1,0 +1,11 @@
+{
+  "description": "Don't modify this file",
+  "date": 20260607,
+  "elements": [
+    {
+      "name": "Javac8.rmx",
+      "id": "studio.java.compiler8",
+      "version": 4
+    }
+  ]
+}

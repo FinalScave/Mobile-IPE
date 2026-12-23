@@ -1,0 +1,6 @@
+<resources>
+    <declare-styleable name="QiRichTextView">
+        <!-- 链接是否显示下划线 -->
+        <attr name="linkUnderline" format="boolean" />
+    </declare-styleable>
+</resources>

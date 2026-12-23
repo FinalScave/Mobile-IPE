@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/editor_tool_panel_root"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <com.qiplat.open.ui.module.image.QiImageView
+        android:id="@+id/editor_tool_panel_icon"
+        app:srcCompat="@drawable/ic_code_instant_action"
+        android:padding="2dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

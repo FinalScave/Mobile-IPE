@@ -1,0 +1,30 @@
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <com.rapid.android.ui.widget.setting.TextArrowItemView
+        android:id="@+id/editor_setting_font"
+        app:text_arrow_item_title="@string/text_editor_config_font"
+        app:text_arrow_item_default_text="@string/text_default_font"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.rapid.android.ui.widget.setting.TextArrowItemView
+        android:id="@+id/editor_setting_linespacing"
+        app:text_arrow_item_title="@string/text_editor_config_linespacing"
+        app:text_arrow_item_title_secondary="@string/text_editor_config_linespacing_desc"
+        app:text_arrow_item_default_text="1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <ExpandableListView
+        android:background="?attr/colorButtonNormal"
+        android:layout_marginTop="10dp"
+        android:groupIndicator="@null"
+        android:id="@+id/editor_setting_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

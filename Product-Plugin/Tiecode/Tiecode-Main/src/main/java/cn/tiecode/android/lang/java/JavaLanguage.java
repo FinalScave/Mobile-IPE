@@ -1,0 +1,77 @@
+package cn.tiecode.android.lang.java;
+
+import static cn.tiecode.android.lang.java.JavaToken.EOF;
+import static cn.tiecode.android.lang.java.JavaToken.LBRACE;
+import static cn.tiecode.android.lang.java.JavaToken.RBRACE;
+
+import androidx.annotation.NonNull;
+
+import java.io.IOException;
+
+import com.rapid.android.ui.widget.editor.sweetline.SweetLineLanguage;
+import io.github.rosemoe.sora.lang.format.Formatter;
+import io.github.rosemoe.sora.lang.smartEnter.NewlineHandler;
+import io.github.rosemoe.sora.text.ContentReference;
+
+public class JavaLanguage extends SweetLineLanguage {
+    public static final String ID = "java";
+    private final NewlineHandler[] handlers;
+    private final JavaFormatter formatter;
+
+    public JavaLanguage() {
+        super(ID, ID, false);
+        handlers = new NewlineHandler[1];
+        handlers[0] = new JavaNewLineHandler();
+        this.formatter = new JavaFormatter();
+    }
+
+    @Override
+    public boolean isCompletionChar(char ch) {
+        return ch == ' ' || super.isCompletionChar(ch);
+    }
+
+    @Override
+    public int getIndentAdvance(@NonNull ContentReference content, int line, int column) {
+        int width = 0;
+        JavaTokenizer tokenizer = new JavaTokenizer(content.getLine(line));
+        int token;
+        loop:
+        while (true) {
+            try {
+                if ((token = tokenizer.yylex()) == EOF) break;
+                switch (token) {
+                    case LBRACE:
+                        width += 4;
+                        break loop;
+                    case RBRACE:
+                        //width--;
+                        break loop;
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return width;
+    }
+
+    @Override
+    public boolean useTab() {
+        return false;
+    }
+
+    @Override
+    public NewlineHandler[] getNewlineHandlers() {
+        return handlers;
+    }
+
+    @NonNull
+    @Override
+    public Formatter getFormatter() {
+        return formatter;
+    }
+
+    @Override
+    public String getId() {
+        return ID;
+    }
+}

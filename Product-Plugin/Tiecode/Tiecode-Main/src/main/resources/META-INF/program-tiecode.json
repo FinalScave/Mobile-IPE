@@ -1,0 +1,25 @@
+{
+  "id": "cn.tiecode",
+  "name": "结绳中文系列项目管理器",
+  "description": "结绳中文系列项目管理器，用于支持创建结绳安卓、结绳Web等类型项目以及运行打包构建等功能",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "minSupport": 2,
+  "vendor": {
+    "name": "移动IPE项目联合成员",
+    "url": "http://qiplat.com",
+    "email": "qiplat@foxmail.com"
+  },
+  "extension": [
+    {
+      "point": "application",
+      "class": "com.tiecode.TiecodePluginApplication"
+    }
+  ],
+  "open": [
+    {
+      "point": "tiecode.android.exceptionTranslator",
+      "class": "cn.tiecode.android.extension.point.ExceptionTranslatorPoint"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+buildscript {
+    ext {
+        SDK_VERSION = 35
+        BUILD_TOOLS_VERSION = "35.0.0"
+        MIN_SDK_VERSION = 26
+        TARGET_SDK_VERSION = 28
+        NDK_VERSION = "28.2.13676358"
+        CMAKE_VERSION = "3.10.2"
+        KOTLIN_VERSION = "1.9.20"
+        IPE_GROUP = "mobile-ipe"
+        tiecodeAlphaName = "4.7-alpha2"
+        tiecodeReleaseName = "4.7-beta1"
+        studioAlphaName = "1.0-preview5"
+        studioReleaseName = "1.0-beta3"
+        apiDirPath = "${project(":Product-Plugin:Maven-Publish").projectDir}/program-api"
+        apiJarName = "studio-api-${studioAlphaName}.jar" as String
+        apiJarPath = "$apiDirPath/$apiJarName" as String
+        lbcApiJarPath = "$apiDirPath/LBC-$apiJarName" as String
+    }
+}
+
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.maven.publisher) apply false
+}
+
+subprojects { subproject ->
+    afterEvaluate {
+        tasks.withType(JavaCompile).configureEach {
+            options.compilerArgs << "-parameters"
+        }
+    }
+}

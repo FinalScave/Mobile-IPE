@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiCoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".page.main.IPEMain">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_gravity="top"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal">
+        <include layout="@layout/local_main_top_view" />
+        <!--底部-->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/main_fragment_bottom_bar"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:layout_weight="1"
+            tools:layout="@layout/fragment_main_bottom_bar" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--内容-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_marginTop="40dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!--主体-->
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/main_fragment"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:layout="@layout/fragment_main_project" />
+
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+
+
+</com.qiplat.open.ui.module.layout.QiCoordinatorLayout>

@@ -1,0 +1,106 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/top_bar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:background="?android:attr/colorButtonNormal"
+    android:elevation="0dp"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:transitionName="top_bar_view">
+
+    <!--左菜单-->
+    <com.qiplat.open.ui.module.image.QiImageView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:id="@+id/top_left_menu"
+        android:padding="8dp"
+        android:layout_width="42dp"
+        android:layout_height="50dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_domain_menu" />
+
+    <!--标题-->
+    <com.qiplat.open.ui.module.image.QiImageView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/top_left_menu"
+        android:id="@+id/top_left_title_icon"
+        android:visibility="gone"
+        android:layout_width="42dp"
+        android:layout_height="50dp"
+        android:padding="8dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        app:srcCompat="@mipmap/ic_launcher" />
+
+    <!--运行配置-->
+    <com.qiplat.open.ui.widget.input.QiTextArrowButton
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/top_left_menu"
+        app:layout_constraintRight_toLeftOf="@+id/top_run_layout"
+        android:id="@+id/code_top_run_config"
+        android:layout_width="0dp"
+        android:layout_height="match_parent" />
+
+    <!--运行按钮-->
+    <com.qiplat.open.ui.module.layout.QiFrameLayout
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/top_undo"
+        android:id="@+id/top_run_layout"
+        android:layout_width="42dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="4dp"
+        android:gravity="center">
+
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:id="@+id/top_run_btn"
+            android:layout_width="42dp"
+            android:layout_height="50dp"
+            android:padding="8dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            app:srcCompat="@drawable/ic_domain_run" />
+
+        <com.qiplat.open.ui.module.progress.QiProgressBar
+            android:visibility="gone"
+            android:indeterminateTint="?android:attr/textColorPrimary"
+            android:id="@+id/top_run_progress"
+            android:layout_width="42dp"
+            android:layout_height="50dp"
+            android:padding="8dp"/>
+    </com.qiplat.open.ui.module.layout.QiFrameLayout>
+
+    <!--撤销按钮-->
+    <com.qiplat.open.ui.module.image.QiImageView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/top_edit"
+        android:id="@+id/top_undo"
+        android:layout_width="42dp"
+        android:layout_height="50dp"
+        android:padding="8dp"
+        android:layout_marginEnd="4dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        app:srcCompat="@drawable/ic_edit_operation_undo" />
+
+    <!--编辑按钮-->
+    <com.qiplat.open.ui.module.image.QiImageView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/top_right_menu"
+        android:id="@+id/top_edit"
+        android:layout_width="42dp"
+        android:layout_height="50dp"
+        android:padding="8dp"
+        android:layout_marginEnd="4dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        app:srcCompat="@drawable/ic_domain_edit" />
+
+    <!--右侧菜单-->
+    <com.qiplat.open.ui.module.image.QiImageView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:id="@+id/top_right_menu"
+        android:layout_width="42dp"
+        android:layout_height="50dp"
+        android:padding="8dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        app:srcCompat="@drawable/ic_domain_dots" />
+</androidx.constraintlayout.widget.ConstraintLayout>

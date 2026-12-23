@@ -1,0 +1,49 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/switch_item_layout"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:background="@drawable/bac_card_no_radius"
+    android:orientation="horizontal">
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center|left"
+        android:orientation="vertical"
+        android:paddingLeft="15dp">
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/switch_item_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="创建密匙文件"
+            android:textColor="?android:attr/textColor"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/switch_item_title_n"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="点击可以创建密匙文件"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:gravity="center|right"
+        android:paddingRight="10dp">
+
+        <com.qiplat.open.ui.module.check.QiSwitchButton
+            android:id="@+id/switch_item_switch_button"
+            android:layout_width="55dp"
+            android:layout_height="35dp"
+            app:sb_background="?android:attr/windowBackground"
+            app:sb_checked_color="?android:attr/colorPrimary" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

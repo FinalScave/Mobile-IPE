@@ -1,0 +1,31 @@
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center">
+
+    <com.qiplat.open.ui.module.layout.QiFrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <com.qiplat.open.ui.module.layout.QiLinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:gravity="center">
+
+            <com.qiplat.open.ui.module.image.QiImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginBottom="30dp"
+                android:src="@mipmap/ic_launcher" />
+        </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+        <com.qiplat.open.ui.module.animation.QiLottieAnimationView
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            app:lottie_autoPlay="true"
+            app:lottie_fileName="anim/welcome_page5.json"
+            app:lottie_loop="true" />
+    </com.qiplat.open.ui.module.layout.QiFrameLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

@@ -1,0 +1,122 @@
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/public/' }
+        maven { url 'https://maven.aliyun.com/repository/jcenter/' }
+        maven { url 'https://maven.aliyun.com/repository/google/' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven { url 'https://maven.aliyun.com/repository/central/' }
+        maven { url 'https://maven.aliyun.com/repository/public/' }
+        maven { url 'https://maven.aliyun.com/repository/jcenter/' }
+        maven { url 'https://maven.aliyun.com/repository/google/' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
+        maven { url "https://jitpack.io" }
+        google()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = "Mobile-IPE"
+
+// 开源部分
+include ':OpenSource:QiUI'
+// SDK
+include ':Rapid-SDK:Utilities'
+include ':Rapid-SDK:Utilities-Android'
+include ':Rapid-SDK:FileCopyProtocol'
+include ':Rapid-SDK:JNotify-Android'
+// Framework Api
+include ':Rapid-Core:Framework:VirtualFileSystem'
+include ':Rapid-Core:Framework:Api-Core'
+include ':Rapid-Core:Framework:Api-Extension'
+include ':Rapid-Core:Framework:Api-AndroidPlugin'
+include ':Rapid-Core:Framework:Api-UiLogging'
+include ':Rapid-Core:Framework:Api-Project'
+include ':Rapid-Core:Framework:Api-Language'
+include ':Rapid-Core:Framework:Api-Platform'
+include ':Rapid-Core:Framework:Api-Designer'
+include ':Rapid-Core:Framework:SpellingChecker'
+include ':Rapid-Core:Framework:KotlinExt-Api'
+include ':Rapid-Core:Framework:Extension-Main'
+// Annotation
+include ':Rapid-Core:Annotation:Boot-Annotation'
+include ':Rapid-Core:Annotation:Boot-Processor'
+// Program Loader
+include ':Rapid-Core:Program:JvmPlugin'
+include ':Rapid-Core:Program:AndroidPlugin'
+include ':Rapid-Core:Program:JSBridge'
+include ':Rapid-Core:Program:LuaScript'
+include ':Rapid-Core:Program:BeanShell'
+include ':Rapid-Core:Program:ProgramManager'
+// Component
+include ':Rapid-Core:Component:General'
+include ':Rapid-Core:Component:Terminal'
+include ':Rapid-Core:Component:Editor:Editor-Main'
+include ':Rapid-Core:Component:UI'
+include ':Rapid-Core:Component:IPE-Cloud'
+// Toolchains
+include ':Rapid-Toolchain:Jstub'
+include ':Rapid-Toolchain:Debugger-Android'
+include ':Rapid-Toolchain:DX'
+include ':Rapid-Toolchain:Manifest-Merger'
+include ':Rapid-Toolchain:SunJdk8-Compiler'
+include ':Rapid-Toolchain:OpenJdk9-Compiler'
+include ':Rapid-Toolchain:Android-General'
+// Plugins
+include ':Product-Plugin:Java'
+include ':Product-Plugin:Tiecode:Tiecode-Main'
+include ':Product-Plugin:Tiecode:Tiecode-Tutorial'
+include ':Product-Plugin:AndroJs'
+include ':Product-Plugin:Git'
+include ':Product-Plugin:Markdown'
+include ':Product-Plugin:MediaView'
+include ':Product-Plugin:BasicLanguages'
+include ':Product-Plugin:ApkSupport'
+include ':Product-Plugin:JavaCompiler8'
+include ':Product-Plugin:AI:AI-Base'
+include ':Product-Plugin:AI:Android-Assistant'
+include ':Product-Plugin:Maven-Publish'
+
+
+// App
+include ':Product-IPE'
+//include ':Shizuku-AndroidHiddenAPI'
+
+// 第三方开源代码
+// 流式Markdown渲染库
+include ':ThirdParty:FluidMarkdown:fluid-markdown'
+include ':ThirdParty:FluidMarkdown:markwon-core'
+include ':ThirdParty:FluidMarkdown:markwon-ext-latex'
+include ':ThirdParty:FluidMarkdown:markwon-ext-strikethrough'
+include ':ThirdParty:FluidMarkdown:markwon-ext-tables'
+include ':ThirdParty:FluidMarkdown:markwon-ext-tasklist'
+include ':ThirdParty:FluidMarkdown:markwon-html'
+include ':ThirdParty:FluidMarkdown:markwon-image'
+include ':ThirdParty:FluidMarkdown:markwon-inline-parser'
+include ':ThirdParty:FluidMarkdown:markwon-syntax-highlight'
+
+// 结绳编译器源码链接
+if (hasProperty("tiecode.compiler.path")) {
+    def tiecodeCompilerPath = getProperty("tiecode.compiler.path").toString()
+    if (!tiecodeCompilerPath.empty) {
+        include ':tiecode-compiler'
+        project(':tiecode-compiler').setProjectDir(new File(tiecodeCompilerPath + "/platform/Android/tiecode-compiler"))
+    }
+}
+
+if (hasProperty("sweetline.path")) {
+    def sweetLinePath = getProperty("sweetline.path").toString()
+    if (!sweetLinePath.empty) {
+        include ':sweetline'
+        project(':sweetline').setProjectDir(new File(sweetLinePath + "/platform/Android/sweetline"))
+    }
+}

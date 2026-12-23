@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--QiLoadingMaskView的属性-->
+    <declare-styleable name="QiLoadingMaskView">
+        <attr name="buttonText" format="string"/>
+        <attr name="message" format="string"/>
+        <attr name="loadState" format="enum">
+            <enum name="loading" value="0"/>
+            <enum name="finished" value="1"/>
+        </attr>
+        <attr name="loadDuration" format="integer"/>
+        <attr name="maskColor" format="color"/>
+        <attr name="messageColor" format="color"/>
+    </declare-styleable>
+
+    <!--QiLoadingMaskView默认值-->
+    <style name="QiUI.LoadingMaskViewDefault">
+        <item name="buttonText">@string/dialog_button_cancel</item>
+        <item name="message">加载中...</item>
+        <item name="loadState">loading</item>
+        <item name="loadDuration">1500</item>
+        <item name="maskColor">@android:color/background_dark</item>
+        <item name="messageColor">@android:color/white</item>
+    </style>
+</resources>

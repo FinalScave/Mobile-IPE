@@ -1,0 +1,149 @@
+Mobile-IPE Non-Commercial Strong Copyleft License v1.0
+Mobile-IPE 非商业强传染源码许可协议 v1.0
+
+Copyright (c) 2020-2026 Mobile-IPE Authors / Qiplat (qiplat@foxmail.com, iscave@163.com)
+All rights reserved. / 保留所有权利。
+
+================================================================================
+中文正文（具有最高解释效力）
+================================================================================
+
+在下载、克隆、复制、编译、修改、集成、部署、分发或以任何方式使用本项目（以下简称“本软件”）前，请务必仔细阅读本许可协议。任何使用本软件的行为，即视为您已充分阅读、理解并无条件接受本协议全部条款的约束；如您不同意本协议任一条款，请立即停止使用并彻底删除本软件的全部副本。
+
+一、定义
+
+1. “版权方”指 Mobile-IPE 原创作者团队（Mobile-IPE Authors / Qiplat）。
+2. “本软件”指本仓库中由版权方原创编写或修改贡献的全部源代码、资源文件、脚本、构建产物、界面设计、文档及其任何部分（不含下文第九条列明的第三方开源组件原始部分）。
+3. “衍生作品”指基于本软件或其任何部分进行修改、裁剪、扩展、二次开发、反编译重构、换皮套壳、代码整合或作为依赖/子模块集成后形成的任何软件、程序包、插件、库文件或在线服务。
+4. “非商业用途”仅指不以任何直接或间接方式获取经济利益、商业竞争优势或商业价值的个人学习、学术研究、公益教学与个人非营利性技术实验。
+5. “商业用途”指任何直接或间接以营利、创收、商业推广、商业服务或企业经营为目的的使用行为，包括但不限于：
+   (1) 以任何形式收费销售、出租、许可本软件或其衍生作品；
+   (2) 在本软件或其衍生作品中植入广告、会员订阅、应用内购、付费解锁、付费插件、引流变现或任何商业变现机制；
+   (3) 将本软件或其衍生作品换皮、套壳、改名后上架任何应用商店、软件市场或分发渠道以获取收益、流量或商业曝光；
+   (4) 企业、公司、个体工商户或其他营利性组织在内部生产、研发、外包项目、客户交付或商业产品中使用、集成或二次开发本软件；
+   (5) 将本软件或其衍生作品部署为云服务、SaaS、API 或网络交互服务用于商业运营，或提供付费代编译、付费代打包、付费技术支持及付费培训课程。
+
+二、有限的非商业使用许可
+
+在严格遵守本协议全部条款的前提下，版权方授予您一项非独占、不可转让、不可再许可、可依法终止的有限许可：仅允许您将本软件用于“非商业用途”下的学习、研究、修改和个人非商业运行。
+
+三、严格禁止商业使用
+
+1. 未经版权方事先正式书面商业授权，严禁任何个人、团队、企业或其他组织将本软件或其任何部分、衍生作品用于任何“商业用途”。
+2. 任何声称“免费分发但附带广告/导流/会员/付费解锁/企业内部使用/外包交付”的行为，均属于商业用途，严格禁止。
+3. 如确有商业使用需求，必须提前联系版权方（qiplat@foxmail.com / iscave@163.com）签订正式书面商业授权协议并取得授权；未经书面授权前，任何商业使用均属非法侵权。
+
+四、强传染性开源义务（Strong Copyleft）
+
+1. 任何对本软件的修改、二次开发、集成或发布的衍生作品（无论以源码、编译后的 APK/JAR/二进制包形式分发，还是通过网络向第三方提供交互式服务），均**必须**在发布或提供服务的同时，向所有接收者及公众**完整、无保留地公开全部对应源代码**（包含所有新增、修改的代码及可复现的构建说明）。
+2. 所有衍生作品**必须继续采用完全相同的本许可协议（Mobile-IPE 非商业强传染源码许可协议 v1.0）发布**，严禁更改为其他许可协议，严禁以任何形式闭源、加密、混淆隐藏源码或附加任何削弱本协议非商业限制与开源义务的条款。
+
+五、强制署名与禁止去版权套壳
+
+1. 在使用、复制、修改、集成或分发本软件及任何衍生作品时，您必须完整、清晰、醒目地保留所有原始版权声明、作者及团队署名、本许可协议全文以及原始仓库出处链接。
+2. 严禁删除、篡改、遮挡、弱化任何版权信息与作者标识，严禁将本软件或其衍生作品冒充为您或第三方独立原创开发的软件。
+
+六、商标与名称限制
+
+本协议不授予您使用“Mobile-IPE”、“QiStudio”、“Tiecode”、“结绳”、“Qiplat”、“书契”及版权方其他名称、Logo 或标识进行商业宣传、背书或误导性发布的权利。任何衍生作品在对外发布时须明确标注其系基于本项目的非官方修改版本，不得冒用官方名义。
+
+七、违约自动终止与严格法律追责
+
+1. **授权自动终止**：一旦您违反本协议任一条款（尤其是未经书面授权进行商业使用、闭源分发、去版权套壳、未履行强传染开源义务等），本协议授予您的一切权利**立即自动终止**，无需版权方另行通知。您必须立即停止一切使用与分发行为，下架相关产品并销毁全部副本。
+2. **严格法律追责**：任何未经版权方书面授权的商业使用，或在授权终止后的继续使用、分发行为，均构成严重的著作权侵权。版权方保留依法采取一切必要法律措施追究侵权方责任的权利，包括但不限于：
+   (1) 依法向人民法院提起民事诉讼，要求侵权方停止侵害、消除影响、赔礼道歉，并赔偿版权方全部实际损失、侵权方违法所得或法定赔偿金（含法定惩罚性赔偿），同时由侵权方承担版权方为制止侵权所支付的全部合理维权开支（包括但不限于律师费、公证费、调查取证费、诉讼费及差旅费）；
+   (2) 向应用商店、云服务提供商、代码托管平台、域名注册商及支付通道发起侵权投诉与强制下架，并向版权行政管理部门、市场监督管理部门举报要求给予行政处罚；
+   (3) 对于侵权情节严重、违法所得数额较大或符合刑事立案标准涉嫌构成侵犯著作权罪的行为，依法向公安及司法机关报案并追究刑事责任。
+3. **维护状态不免责声明**：本软件进入维护状态（不再新增功能，仅修复严重 Bug）**绝不构成放弃著作权或放弃维权，也不对任何侵权及非法商用行为产生任何豁免或宽容**。
+
+八、免责声明
+
+本软件按“现状（AS IS）”提供，当前处于维护状态（不再新增功能，仅修复严重 Bug），不附带任何明示或默示的担保（包括但不限于适销性、特定用途适用性、稳定性、安全性及不侵权担保）。在适用法律允许的最大范围内，版权方不对因使用或无法使用本软件所产生的任何直接、间接、附带、特殊或后果性损失承担任何责任。
+
+九、第三方开源组件说明
+
+本仓库包含或依赖的第三方开源项目及组件仍受其各自原始开源许可协议约束，本协议不改变、不覆盖且不限制任何第三方开源组件在其原协议下的合法权利，本协议仅适用于由版权方原创及修改贡献的代码部分。主要第三方组件包括但不限于：
+- sora-editor (Rapid-Core/Component/Editor/Editor-Main): LGPL-2.1-or-later
+- FluidMarkdown / Markwon (ThirdParty/FluidMarkdown): Apache License 2.0
+- Android Terminal Emulator (Rapid-Core/Component/Terminal): Apache License 2.0
+- BeanShell (Rapid-Core/Program/BeanShell): Apache License 2.0
+- AOSP DX (Rapid-Toolchain/DX): Apache License 2.0
+- OpenJDK / Sun JDK Compiler Components (Rapid-Toolchain/OpenJdk9-Compiler, SunJdk8-Compiler): GPL-2.0 with Classpath Exception / Apache License 1.1
+- JNotify-Android (Rapid-SDK/JNotify-Android): LGPL
+- 其余通过 Gradle 引入的第三方依赖库分别遵循各自声明的开源许可证。
+
+十、适用法律与管辖
+
+本协议的订立、效力、解释、履行及争议解决均适用中华人民共和国法律（不含冲突法规则）。因本协议或本软件著作权侵权引发的任何争议，均由版权方所在地有管辖权的人民法院管辖。本协议中英文版本如有任何不一致之处，以中文正文为准。
+
+================================================================================
+English Version (For Reference; Chinese Version Prevails)
+================================================================================
+
+By downloading, cloning, copying, compiling, modifying, integrating, deploying,
+distributing, or otherwise using this project ("the Software"), you agree to be
+bound by all terms of this License. If you do not agree, do not use the Software
+and delete all copies immediately.
+
+1. Scope & Non-Commercial Grant
+   Subject to strict compliance with all terms hereof, the Copyright Holder
+   (Mobile-IPE Authors / Qiplat) grants you a limited, non-exclusive,
+   non-transferable, non-sublicensable, revocable license to use, study, and
+   modify the Software strictly for personal, educational, academic, or other
+   non-commercial purposes.
+
+2. Strict Prohibition of Commercial Use
+   Any direct or indirect commercial use of the Software or any Derivative Work
+   is STRICTLY PROHIBITED without prior explicit written commercial license from
+   the Copyright Holder (qiplat@foxmail.com / iscave@163.com). Prohibited commercial uses include,
+   without limitation: selling, licensing, subscriptions, in-app purchases,
+   advertising or traffic monetization, paid courses/services, repackaging or
+   publishing to app stores for profit/commercial exposure, internal business or
+   production use by any for-profit company or commercial entity, client/outsourced
+   delivery, or commercial SaaS/cloud/network service deployment.
+
+3. Strong Copyleft (Share-Alike)
+   Any modification, adaptation, integration, repackaged binary, or network-hosted
+   Derivative Work based on the Software MUST disclose its complete corresponding
+   source code publicly under THIS EXACT SAME LICENSE. Closed-source distribution,
+   re-licensing, obfuscation to conceal source code, or removal of any restriction
+   is strictly prohibited.
+
+4. Mandatory Attribution & No Rebranding
+   You must retain all original copyright notices, author/team attributions,
+   this LICENSE file in full, and prominent attribution to the original repository.
+   Removing, altering, or obscuring copyright notices or misrepresenting the
+   Software as your own original work is strictly prohibited.
+
+5. Automatic Termination & Strict Legal Accountability
+   Any violation of this License — especially unauthorized commercial use,
+   closed-source distribution, or removal of copyright notices — automatically
+   and immediately terminates all rights granted hereunder without notice.
+   Unauthorized commercial use constitutes copyright infringement. The Copyright
+   Holder strictly reserves the right to pursue full civil damages (including
+   actual losses, illegal gains, statutory/punitive damages, and all reasonable
+   enforcement expenses such as attorneys' fees and notarization/evidence costs),
+   platform/store takedowns, administrative complaints, and criminal prosecution
+   where applicable under law. Entering maintenance mode (critical bug fixes
+   only, no new features) does NOT waive copyright ownership or legal
+   enforcement.
+
+6. Disclaimer of Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. THIS PROJECT IS IN MAINTENANCE MODE (NO NEW FEATURES; CRITICAL BUG
+   FIXES ONLY).
+
+7. Third-Party Open-Source Components
+   Third-party open-source components bundled or referenced in this repository
+   (including sora-editor under LGPL-2.1+, FluidMarkdown/Markwon, Android Terminal
+   Emulator, BeanShell, and AOSP DX under Apache-2.0, OpenJDK components under
+   GPL-2.0-with-classpath-exception, JNotify under LGPL, etc.) remain governed by
+   their respective original licenses. This License applies solely to original
+   code and modifications authored by the Copyright Holder.
+
+8. Governing Law & Jurisdiction
+   This License is governed by the laws of the People's Republic of China
+   (excluding conflict-of-law rules). Any disputes shall be subject to the
+   jurisdiction of the competent people's court where the Copyright Holder is
+   located. In the event of any discrepancy between the Chinese and English
+   texts, the Chinese version shall prevail.

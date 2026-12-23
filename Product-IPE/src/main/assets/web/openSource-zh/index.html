@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width,minimum-scale=1,maximum-scale=1,initial-scale=1,user-scalable=no"/>
+    <title>开源相关</title>
+    <link rel="stylesheet" href="../css/qiplat_widget.css"/>
+</head>
+<body ontouchstart>
+<div style="padding: 8px;">
+    <script type="text/javascript">
+        function writeItem(item) {
+            document.write(`
+                <div class="tie-card" onclick="openUrl(${item.url})">
+                    <div class="tie-card-cnt">
+                        <div class="tie-card-header">
+                            <div class="tie-card-header-title">
+                                <strong>${item.title}</strong>
+                            </div>
+                        </div>
+                        <div class="tie-card-content">${item.description}</div>
+                        <div class="tie-card-action">
+                            <p class="float-left">${item.groupId}</p>
+                            <p class="float-right">${item.author}</p>
+                        </div>
+                    </div>
+                </div>`)
+        }
+        let items = [
+            {
+                title: "OKHTTP",
+                description: "Square’s meticulous HTTP client for the JVM, Android, and GraalVM.",
+                groupId: "com.squareup.okhttp",
+                author: "Square",
+                url: ""
+            },
+            {
+                title: "MPAndroidChart",
+                description: "A powerful & easy to use chart library for Android.",
+                groupId: "com.github.PhilJay",
+                author: "PhilJay",
+                url: ""
+            },
+            {
+                title: "AgentWeb",
+                description: "AgentWeb是一个高度封装的Android WebView，简单易用，带有进度条、支持文件上传、下载、简化Javascript通信、链式调用、加强Web安全的库。让你几行代码集成一个轻量级浏览器在你的应用.",
+                groupId: "com.just.agentweb",
+                author: "lhdmady",
+                url: ""
+            },
+            {
+                title: "BaseRecyclerViewAdapterHelper",
+                description: "Powerful and flexible RecyclerView Adapter.",
+                groupId: "com.github.CymChad",
+                author: "limuyang",
+                url: ""
+            },
+            {
+                title: "PermissionX",
+                description: "PermissionX is an extension Android library that makes Android runtime permission request extremely easy.",
+                groupId: "com.guolindev.permissionx",
+                author: "guolin",
+                url: ""
+            },
+            {
+                title: "TwinklingRefreshLayout",
+                description: "一款开放源代码的Android ORM，使SQLite数据库的开发变得有趣。它减轻开发人员处理低级数据库需求，同时节省开发时间.",
+                groupId: "com.lcodecorex",
+                author: "lcodecorex",
+                url: ""
+            },
+            {
+                title: "Lottie",
+                description: "Lottie is a mobile library for Android and iOS that parses Adobe After Effects animations exported as json with Bodymovin and renders them natively on mobile!",
+                groupId: "com.airbnb.android",
+                author: "brentwatson",
+                url: ""
+            },
+            {
+                title: "WaveLoadingView",
+                description: "一个提供实时波纹加载特效的控件.",
+                groupId: "me.itangqi.waveloadingview",
+                author: "陈滔",
+                url: ""
+            },
+            {
+                title: "SwitchButton",
+                description: "SwitchButton.An beautiful+lightweight+custom-style-easy switch widget for Android.",
+                groupId: "com.github.zcweng",
+                author: "zcweng",
+                url: ""
+            },
+            {
+                title: "hutool",
+                description: "Hutool是一个Java工具包，也只是一个工具包，它帮助我们简化每一行代码，减少每一个方法，让Java语言也可以“甜甜的”.",
+                groupId: "cn.hutool",
+                author: "搜狐",
+                url: ""
+            },
+            {
+                title: "Shizuku",
+                description: "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
+                groupId: "dev.rikka",
+                author: "RikkaApps",
+                url: ""
+            }
+        ]
+        for (let item of items) {
+            writeItem(item)
+        }
+    </script>
+</div>
+<footer class="container-layout-foot">
+    <p>2023/10/06编辑，解释权归<a href="http://www.qiplat.com/">书契项目团队</a>所有</p>
+</footer>
+</body>
+<script type="text/javascript" src="../js/qiplat_widget.js"></script>
+<script type="text/javascript">
+    function openUrl(url) {
+        window.open(url);
+    }
+</script>
+</html>

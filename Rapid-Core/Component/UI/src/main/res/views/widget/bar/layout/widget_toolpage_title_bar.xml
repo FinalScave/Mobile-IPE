@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingRight="10dp">
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:id="@+id/toolpage_title"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:translationZ="1dp" />
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/toolpage_menu_root"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_weight="1.0"
+        android:gravity="center_vertical|right" />
+
+    <com.qiplat.open.ui.module.image.QiImageView
+        android:id="@+id/toolpage_menu_dots"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="8dp"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_menu_dots" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>

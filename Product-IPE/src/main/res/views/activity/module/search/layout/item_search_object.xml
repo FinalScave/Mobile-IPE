@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:background="@drawable/bac_card"
+    android:gravity="center"
+    android:layout_margin="10dp">
+
+    <!--图标-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_marginStart="10dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp">
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:padding="6dp"
+            android:id="@+id/item_search_object_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+    <!--内容-->
+    <com.qiplat.open.ui.module.layout.QiLinearLayout
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/item_search_object_title"
+            android:textSize="18sp"
+            android:gravity="center|start"
+            android:layout_weight="1.0"
+            android:textStyle="bold"
+            android:paddingTop="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:singleLine="true"
+            android:ellipsize="start"
+            android:id="@+id/item_search_object_desc"
+            android:textSize="14sp"
+            android:gravity="center|start"
+            android:layout_weight="1.0"
+            android:paddingBottom="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </com.qiplat.open.ui.module.layout.QiLinearLayout>
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

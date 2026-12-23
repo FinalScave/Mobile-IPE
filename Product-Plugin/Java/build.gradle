@@ -1,0 +1,84 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace 'studio.java'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/sisu/javax.inject.Named'
+        exclude 'META-INF/plexus/components.xml'
+        exclude 'license/README.dom.txt'
+        exclude 'license/LICENSE.dom-documentation.txt'
+        exclude 'license/NOTICE'
+        exclude 'license/LICENSE'
+        exclude 'license/LICENSE.dom-software.txt'
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+}
+
+configurations {
+    cleanedAnnotations
+    implementation.exclude group: 'org.jetbrains', module: 'annotations'
+
+    implementation.exclude group: 'org.ow2.asm', module: 'asm'
+    implementation.exclude group: 'asm', module: 'asm'
+}
+
+dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+    api project(':Rapid-Core:Component:UI')
+    api project(':Rapid-Core:Component:General')
+    api project(':Rapid-Toolchain:Android-General')
+    api project(':Rapid-Toolchain:Manifest-Merger')
+    api project(':Rapid-Core:Framework:Api-Platform')
+
+    api fileTree(dir: 'libs', include: ['*.jar'])
+    //引入aether库管理
+    api libs.aether.api
+    api libs.aether.impl
+    api libs.aether.util
+    api libs.aether.transport.file
+    api libs.aether.transport.wagon
+    api libs.aether.connector.basic
+    api libs.maven.aether.provider
+    api libs.maven.wagon.ssh
+    //Apache Http需要的依赖库
+    implementation libs.javax.inject
+    implementation libs.commons.codec
+
+    implementation libs.typesafe.config
+
+    compileOnly libs.appcompat
+    compileOnly libs.material
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

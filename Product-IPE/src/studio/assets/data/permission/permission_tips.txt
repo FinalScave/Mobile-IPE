@@ -1,0 +1,20 @@
+In order to ensure the normal operation of the Qi Studio, the Qi Studio needs to apply for the following permissions:
+
+[Accessing files on the device]
+(1) When you import a project, the Qi Studio needs to read your file list in order to list the project files;
+(2) When you import a plugin, the title needs to read your file list in order to list the plugin files;
+(3) When you open a project, the Qi Studio needs to read your file list in order to list the files included in the project;
+(4) In addition, if your device version is Android 11 or above, Qi Studio needs to apply for access to all permission files, otherwise you cannot use Qi Studio to access commonly used directories such as QQ or SD card root directory to import projects and plugins.
+
+[Write files to device storage]
+(1) When you create a project, the Qi Studio needs to store access permissions so that project files can be created normally on your device;
+(2) When you run a project using Qi Studio, Qi Studio need to store access permissions in order to generate Android platform executable (installation) files on your device.
+
+[Install APK files]
+(1) When you run a project using a contract, some projects may need to be installed before they can run (such as Android Engineering).
+
+[Using the Network]
+(1) When you start the Qi Studio, the Qi Studio needs to access the network for update detection.
+
+[Accessing Device Shakers]
+(1) When you use the Qi Studio and certain important buttons are clicked, the Qi Studio requires access to the vibrator in order to send you a brief vibration notification.

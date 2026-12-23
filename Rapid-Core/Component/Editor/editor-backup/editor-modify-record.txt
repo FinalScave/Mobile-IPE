@@ -1,0 +1,249 @@
+Sora editor 上游同步到 Rapid/IPE 的处理记录
+
+用途
+
+- 这个目录用于保存同步上游 sora-editor 之后必须恢复的 Rapid/IPE 行为。
+- Rapid/IPE 自己新增、上游不存在的源码文件，会按原 package 路径复制到这里。
+- 上游已有但 Rapid/IPE 修改过语义的文件，只作为重新套改的参考，不建议下次同步时无脑覆盖。
+- 下次同步上游后，优先阅读这个文件，再对照 backup 中的参考文件合并。
+
+Rapid/IPE 新增的 editor 源码
+
+这些文件上游不存在，同步上游后可以直接从 editor-backup 原样拷回 Editor-Main：
+
+- io/github/rosemoe/sora/lang/completion/CompletionDrawable.java
+- io/github/rosemoe/sora/lang/completion/IpeCompletionItem.java
+- io/github/rosemoe/sora/lang/completion/IpeSimpleCompletionItem.java
+- io/github/rosemoe/sora/lang/completion/IpeSnippetCompletionItem.java
+- io/github/rosemoe/sora/util/TextEditUtils.java
+
+Language 语义
+
+文件：
+
+- Editor-Main/src/main/java/io/github/rosemoe/sora/lang/Language.java
+- Editor-Main/src/main/java/io/github/rosemoe/sora/lang/EmptyLanguage.java
+
+要求：
+
+- 保持 io.github.rosemoe.sora.lang.Language 为 abstract class。
+- Language 必须 implements com.rapid.api.lang.Language。
+- EmptyLanguage 继续 extends Language。
+- 不要直接采用上游 interface 版 Language，否则 Rapid 语言体系和旧插件调用链会断。
+
+外部粘贴语义
+
+文件：
+
+- Editor-Main/src/main/java/io/github/rosemoe/sora/widget/CodeEditor.java
+
+要求：
+
+- 保留 CodeEditor.paste(CharSequence)。
+- 这个方法用于 Rapid/UI 侧外部粘贴，不要因为上游没有就删除。
+- 如果同步上游后缺失，把下面方法放回 CodeEditor。
+
+代码片段：
+
+```java
+/**
+ * Paste external text into editor.
+ */
+public void paste(@Nullable CharSequence text) {
+    try {
+        if (text != null && inputConnection != null) {
+            inputConnection.commitText(text, 0);
+        }
+        notifyIMEExternalCursorChange();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+```
+
+输入法回车语义
+
+文件：
+
+- Editor-Main/src/main/java/io/github/rosemoe/sora/widget/EditorInputConnection.java
+
+要求：
+
+- commitText 收到换行文本时，sendKeyClick(KeyEvent.KEYCODE_ENTER) 前必须先 finishComposingText()。
+- 这是为了避免组合输入状态下按 Enter 后编辑器状态异常。
+
+关键片段：
+
+```java
+if ("\n".equals(text.toString())) {
+    finishComposingText();
+    sendKeyClick(KeyEvent.KEYCODE_ENTER);
+} else {
+    commitTextInternal(text, true);
+}
+```
+
+文本长按语义
+
+文件：
+
+- Editor-Main/src/main/java/io/github/rosemoe/sora/widget/EditorTouchEventHandler.java
+
+要求：
+
+- 文本区域长按应该放置光标。
+- 不要直接恢复上游的 editor.selectWord(line, column)，否则长按会变成选中整个单词。
+- 需要保留 RegionResolverKt.resolveTouchRegion 判断，只对文本区域走放置光标。
+
+关键片段：
+
+```java
+var resolved = RegionResolverKt.resolveTouchRegion(editor, e);
+var region = IntPair.getFirst(resolved);
+if (region == RegionResolverKt.REGION_TEXT) {
+    editor.setSelection(line, column, SelectionChangeEvent.CAUSE_TAP);
+}
+```
+
+文本操作菜单
+
+文件：
+
+- Editor-Main/src/main/java/io/github/rosemoe/sora/widget/component/EditorTextActionWindow.java
+
+要求：
+
+- 不要恢复旧的 EditorTextActionModeStarter 类。
+- 上游新版已经改成 EditorTextActionWindow，Rapid 的菜单行为应该合并到这个类。
+- 需要保留 Rapid 的 ActionMode 集成。
+- 需要保留 EditorTextMenuService 扩展入口。
+- CodeEditor 中引用的组件应保持为当前上游结构，不要重新引入旧 Starter 组件。
+
+补全列表 item
+
+文件：
+
+- Editor-Main/src/main/res/layout/default_completion_result_item.xml
+- Editor-Main/src/main/java/io/github/rosemoe/sora/widget/component/DefaultCompletionItemAdapter.java
+
+要求：
+
+- 补全 item 行高保持 45dp。
+- icon 保持 24dp。
+- 文本使用 label + desc 垂直布局。
+- desc 字号保持 11sp。
+- DefaultCompletionItemAdapter 不绑定 result_item_detail。
+- 这样弹窗高度计算和 item 实际高度一致，避免同样窗口高度显示 7 行而不是旧行为的 4 行。
+
+XML 关键约束：
+
+```xml
+<LinearLayout
+    android:layout_width="fill_parent"
+    android:layout_height="45dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+```
+
+TextMateLanguage 兼容 API
+
+文件：
+
+- Editor-With-TextMateLang/src/main/java/io/github/rosemoe/sora/langs/textmate/TextMateLanguage.java
+
+要求：
+
+- 保留基于 IGrammarSource、IThemeSource 的旧 create/createNoCompletion API。
+- 现有 Java、Kotlin、XML、Markdown、C、CPP、AndroJs 等插件仍使用旧 API 或旧构造路径。
+- 同步上游后如果这些 API 丢失，需要从 backup 参考文件合并回来。
+
+需要保留的入口形态：
+
+```java
+public static TextMateLanguage create(IGrammarSource grammarSource, Reader languageConfiguration, IThemeSource themeSource)
+public static TextMateLanguage create(IGrammarSource grammarSource, IThemeSource themeSource)
+public static TextMateLanguage createNoCompletion(IGrammarSource grammarSource, Reader languageConfiguration, IThemeSource themeSource)
+public static TextMateLanguage createNoCompletion(IGrammarSource grammarSource, IThemeSource themeSource)
+```
+
+TextMate 补全语义
+
+文件：
+
+- Editor-With-TextMateLang/src/main/java/io/github/rosemoe/sora/langs/textmate/TextMateLanguage.java
+
+要求：
+
+- TextMateLanguage 不应该覆盖 Rapid 语言引擎自己的补全。
+- 不要恢复上游 TextMate identifier completion 的 requireAutoComplete 覆盖逻辑。
+- Java/Tiecode 等语言的补全应由 Rapid LanguageEngine 驱动。
+
+需要避免恢复的逻辑形态：
+
+```java
+@Override
+public void requireAutoComplete(...) {
+    ...
+    autoComplete.requireAutoComplete(...);
+}
+```
+
+TextMate 颜色语义
+
+文件：
+
+- Editor-With-TextMateLang/src/main/java/io/github/rosemoe/sora/langs/textmate/TextMateColorScheme.java
+- Rapid-Core/Component/UI/src/main/java/com/rapid/android/ui/widget/editor/QiEditorTextMateColorSchema.java
+
+要求：
+
+- EditorColorScheme 中的 Rapid/IPE 自定义颜色常量必须保留。
+- 新版 TextMateColorScheme.attachEditor 会触发 setTheme，并清空或重建颜色表。
+- UI 侧 QiEditorTextMateColorSchema 必须在构造、attachEditor、onChangeTheme 后重新应用 Rapid 主题色。
+- 否则编辑器高亮颜色会被 TextMateColorScheme 重置，表现为主题颜色对不上。
+
+实现要点：
+
+- QiEditorTextMateColorSchema 保存 Rapid TextMateEditorTheme。
+- 构造函数里调用 applyEditorThemeColors()。
+- attachEditor 后再次调用 applyEditorThemeColors()。
+- onChangeTheme 后再次调用 applyEditorThemeColors()。
+
+EditorColorScheme 语义
+
+文件：
+
+- Editor-Main/src/main/java/io/github/rosemoe/sora/widget/schemes/EditorColorScheme.java
+
+要求：
+
+- 保留 Rapid/IPE 自定义颜色常量。
+- 同步上游时不要只保留上游颜色 ID，否则 UI、日志、诊断、高亮、补全等主题映射会丢失。
+
+旧兼容清理原则
+
+同步后可以删除无调用的旧兼容 API，但必须确认不破坏 Rapid 行为：
+
+- EditorSearcher.replaceThis() 可以不恢复，调用方使用 replaceCurrentMatch。
+- ContentChangeEvent 旧 5 参数构造器可以不恢复。
+- TextMateColorScheme(IThemeSource) 构造器可以不恢复，调用方使用 ThemeRegistry 和 ThemeModel。
+
+当前 backup 中可用于重新套改的参考文件
+
+- io/github/rosemoe/sora/lang/Language.java
+- io/github/rosemoe/sora/lang/EmptyLanguage.java
+- io/github/rosemoe/sora/lang/completion/CompletionDrawable.java
+- io/github/rosemoe/sora/lang/completion/IpeCompletionItem.java
+- io/github/rosemoe/sora/lang/completion/IpeSimpleCompletionItem.java
+- io/github/rosemoe/sora/lang/completion/IpeSnippetCompletionItem.java
+- io/github/rosemoe/sora/langs/textmate/TextMateLanguage.java
+- io/github/rosemoe/sora/util/TextEditUtils.java
+- io/github/rosemoe/sora/widget/CodeEditor.java
+- io/github/rosemoe/sora/widget/EditorInputConnection.java
+- io/github/rosemoe/sora/widget/EditorTouchEventHandler.java
+- io/github/rosemoe/sora/widget/component/DefaultCompletionItemAdapter.java
+- io/github/rosemoe/sora/widget/component/EditorTextActionWindow.java
+- io/github/rosemoe/sora/widget/schemes/EditorColorScheme.java
+- res/layout/default_completion_result_item.xml

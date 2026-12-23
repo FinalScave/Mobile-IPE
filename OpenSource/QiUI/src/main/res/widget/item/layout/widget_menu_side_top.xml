@@ -1,0 +1,11 @@
+<com.qiplat.open.ui.module.text.QiTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/menu_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.0"
+    android:background="@drawable/btn_tool_left_top_radius"
+    android:gravity="center"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
+    android:textColor="?android:attr/textColorSecondary"
+    android:textSize="14sp" />

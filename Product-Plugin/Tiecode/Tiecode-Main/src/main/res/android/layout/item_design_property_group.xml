@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.qiplat.open.ui.module.text.QiTextView
+        android:layout_marginStart="48dp"
+        android:gravity="center|left"
+        android:id="@+id/property_item_title"
+        android:textSize="16sp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="42dp" />
+
+</com.qiplat.open.ui.module.layout.QiLinearLayout>

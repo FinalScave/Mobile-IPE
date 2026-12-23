@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.qiplat.open.ui.module.layout.QiFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.cncoderx.wheelview.WheelView
+        android:id="@+id/dialog_wheel_view"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        app:wheelItemHeight="50dp"
+        app:wheelItemWidth="100dp"
+        app:wheelSelectedTextColor="?attr/colorPrimary" />
+</com.qiplat.open.ui.module.layout.QiFrameLayout>

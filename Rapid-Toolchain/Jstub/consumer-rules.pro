@@ -1,0 +1,2 @@
+-keep class org.objectweb.asm.** {*;}
+-keep class com.rapid.toolchain.jstub.*{public *;}

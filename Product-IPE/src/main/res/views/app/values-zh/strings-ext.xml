@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--创建工程方式-->
+    <string name="option_create_project_direct">创建工程</string>
+    <string name="tip_create_project_direct_empty">当前环境中不存在任何项目管理器</string>
+    <string name="tip_project_identify_success">已识别为%s</string>
+    <string name="option_create_project_open_folder">打开文件夹</string>
+
+    <!--项目菜单-->
+    <string name="menu_project_backup">备份项目</string>
+    <string name="tip_project_backup_success">备份成功</string>
+    <string name="menu_project_delete">删除项目</string>
+    <string name="dialog_delete_bottom_title">删除工程</string>
+    <string name="dialog_delete_bottom_message">确定删除此工程？</string>
+    <string name="dialog_delete_loading_title">删除工程</string>
+    <string name="dialog_delete_loading_message">正在删除工程: %s…</string>
+    <string name="tip_project_delete_success">删除成功</string>
+    <string name="menu_project_share">分享项目</string>
+    <string name="menu_project_rename">重命名项目</string>
+    <string name="dialog_rename_bottom_title">重命名工程</string>
+    <string name="dialog_rename_bottom_message">请输入新的项目名称</string>
+    <string name="tip_project_rename_success">重命名成功</string>
+
+    <!--插件菜单-->
+    <string name="menu_plugin_setting">设置</string>
+    <string name="tip_plugin_setting_empty">该插件未提供设置功能</string>
+    <string name="menu_plugin_start">启用</string>
+    <string name="menu_plugin_stop">停用</string>
+    <string name="menu_plugin_uninstall">卸载</string>
+    <string name="tip_cannot_uninstall_plugin">该插件不可卸载</string>
+    <string name="tip_cannot_stop_plugin">该插件不可停用</string>
+    <string name="tip_plugin_start_success">插件启用成功，下次启动生效</string>
+    <string name="tip_plugin_stop_success">插件停用成功，下次启动生效</string>
+    <string name="tip_plugin_uninstall_success">卸载成功，下次启动生效</string>
+
+    <!--文件菜单-->
+    <string name="menu_file_create_dir">新建文件夹</string>
+    <string name="dialog_title_create_dir">新建文件夹</string>
+    <string name="dialog_content_create_dir">名称</string>
+    <string name="dialog_hint_create_dir">输入文件夹名称</string>
+    <string name="tip_file_name_empty">名称不可为空</string>
+    <string name="tip_file_rename_fail">重命名失败</string>
+    <string name="menu_file_create_file">新建文件</string>
+    <string name="dialog_title_create_file_option">选择方式</string>
+    <string name="dialog_content_create_file">文件名</string>
+    <string name="dialog_hint_create_file">输入文件名称</string>
+    <string name="menu_file_delete">删除文件</string>
+    <string name="dialog_title_delete">确定删除？</string>
+    <string name="dialog_content_delete">是否确定删除此文件/文件夹？</string>
+    <string name="menu_file_import">导入文件</string>
+    <string name="menu_picture_import">导入图片</string>
+    <string name="menu_file_open">打开文件</string>
+    <string name="menu_file_refresh_dir">刷新文件夹</string>
+    <string name="menu_file_rename">重命名</string>
+    <string name="dialog_title_rename">重命名</string>
+    <string name="dialog_content_rename">文件名</string>
+    <string name="dialog_hint_rename">输入新的文件名称</string>
+
+    <!--领域工程编辑界面右上角菜单-->
+    <string name="menu_domain_mode_navigation">导航模式</string>
+    <string name="menu_domain_mode_edit">编辑模式</string>
+    <string name="menu_domain_save">保存</string>
+    <string name="menu_domain_log">日志</string>
+    <string name="menu_domain_edit">编辑操作</string>
+    <string name="menu_domain_edit_undo">撤销</string>
+    <string name="menu_domain_edit_redo">重做</string>
+    <string name="menu_domain_edit_paste">粘贴</string>
+    <string name="tip_editor_paste_navigation">当前为不可编辑模式</string>
+    <string name="menu_domain_edit_find">查找</string>
+    <string name="menu_domain_edit_replace">替换</string>
+    <string name="menu_domain_edit_goto">跳转</string>
+    <string name="dialog_edit_goto_title">输入行列号</string>
+    <string name="dialog_edit_goto_message">请输入行列号</string>
+    <string name="dialog_edit_goto_hint">行号:列号(列号可省略)</string>
+    <string name="dialog_edit_goto_confirm">确定</string>
+    <string name="menu_domain_edit_copy_line">复制一行</string>
+    <string name="menu_domain_edit_delete_line">删除一行</string>
+    <string name="menu_domain_edit_format">对齐代码</string>
+    <string name="menu_domain_project">项目操作</string>
+    <string name="menu_domain_project_backup">备份项目</string>
+    <string name="menu_domain_project_share">分享源码</string>
+    <string name="menu_domain_tool">小工具</string>
+    <string name="menu_domain_tool_choose_color">颜色选择</string>
+    <string name="menu_domain_tool_choose_path">路径选择</string>
+    <string name="menu_domain_open_project">打开工程</string>
+    <string name="tip_open_project_limit">最多只能同时打开%d个工程</string>
+
+    <!--编辑器代码操作菜单-->
+    <string name="menu_editor_code_rename">重命名</string>
+    <string name="menu_editor_code_definition">转到定义</string>
+    <string name="menu_editor_code_implementation">转到实现</string>
+    <string name="menu_editor_code_reference">查找引用</string>
+    <string name="menu_editor_code_source">代码生成</string>
+    <string name="menu_editor_code_refactor">代码重构</string>
+    <string name="menu_editor_code_index">查找符号</string>
+    <string name="dialog_title_symbol_index">查找符号</string>
+    <string name="dialog_content_symbol_index">请输入查找内容</string>
+    <string name="tip_symbol_input_empty">名称不能为空</string>
+    <string name="tip_name_input_invalid">输入名称不合法</string>
+    <string name="tip_rename_infile_failed">在%s中重命名失败</string>
+    <!--编辑器文本操作菜单-->
+    <string name="menu_editor_text_select_all">全选</string>
+    <string name="menu_editor_text_cut">剪切</string>
+    <string name="menu_editor_text_copy">复制</string>
+    <string name="menu_editor_text_paste">粘贴</string>
+
+    <!--多窗口Tab栏菜单-->
+    <string name="menu_tab_close_current">关闭当前</string>
+    <string name="menu_tab_close_others">关闭其他</string>
+    <string name="menu_tab_close_all">关闭所有</string>
+
+    <!--App设置-->
+    <string name="item_setting_permission_qq">授权访问QQ私有目录</string>
+    <string name="item_setting_permission_qq_desc">申请QQ私有目录的访问权限</string>
+    <string name="item_setting_project_column">项目展示列数</string>
+    <string name="item_setting_project_column_desc">设置主页展示工程的分列数</string>
+    <string name="title_project_column_wheel">项目展示分列数</string>
+    <string name="tip_project_column_wheel_ok">设置成功，下次启动生效</string>
+
+</resources>

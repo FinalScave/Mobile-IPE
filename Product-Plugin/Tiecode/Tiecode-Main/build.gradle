@@ -1,0 +1,86 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace 'cn.tiecode'
+    compileSdk SDK_VERSION
+
+    defaultConfig {
+        minSdk MIN_SDK_VERSION
+        targetSdk TARGET_SDK_VERSION
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    sourceSets {
+        main.res.srcDirs = [
+                "src/main/res/foundation",
+                "src/main/res/android",
+                "src/main/res/webpage"
+        ]
+    }
+}
+
+dependencies {
+    String tiecodeCompilerPath = ""
+    if (rootProject.hasProperty("tiecode.compiler.path")) {
+        tiecodeCompilerPath = rootProject.getProperty("tiecode.compiler.path").toString()
+    }
+    if (!tiecodeCompilerPath.empty) {
+        api project(':tiecode-compiler')
+    } else {
+        api 'cn.tiecode:tiecode-compiler:4.7.0-beta4'
+    }
+
+    api project(':Product-Plugin:Tiecode:Tiecode-Tutorial')
+    api project(':Rapid-Core:Component:UI')
+    api project(':Rapid-Toolchain:Android-General')
+    api project(':Rapid-Core:Framework:Extension-Main')
+
+    implementation libs.appcompat
+    implementation libs.material
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
+
+project.afterEvaluate {
+    tasks.register("pullLatestFoundationLib", Exec) {
+        group "tiecode"
+        commandLine "adb", "pull", "/sdcard/Tiecode/Projects/安卓基本库/build/outputs/packageLib/undefined/安卓基本库.tlb",
+                "${project.projectDir}/src/main/assets/tiecode-toolchain/android/安卓基本库.tlb"
+    }
+    tasks.register("pullLatestLayoutLib", Exec) {
+        group "tiecode"
+        commandLine "adb", "pull", "/sdcard/Tiecode/Resources/Tiecode/Tools/android-layout.lpk",
+                "${project.projectDir}/src/main/assets/tiecode-toolchain/android/android-layout.lpk"
+    }
+}

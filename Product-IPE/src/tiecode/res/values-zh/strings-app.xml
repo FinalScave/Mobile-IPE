@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">结绳</string>
+    <string name="app_name_explain">Tiecode</string>
+    <string name="app_explore">开始探索</string>
+</resources>

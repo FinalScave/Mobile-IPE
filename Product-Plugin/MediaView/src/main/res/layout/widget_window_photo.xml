@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/photo_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <studio.mediaview.photo.lib.PhotoView
+        android:id="@+id/photo_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_gravity="bottom"
+        android:background="@color/AlphaElevationColor"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <com.qiplat.open.ui.module.text.QiTextView
+            android:id="@+id/photo_detail"
+            android:textColor="@color/light_white"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:gravity="center|left"
+            android:layout_weight="1.0"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+        <com.qiplat.open.ui.module.image.QiImageView
+            android:background="@drawable/bac_ripple_primary"
+            android:id="@+id/photo_swap_mode"
+            app:tint="@color/light_white"
+            android:src="@drawable/ic_window_photo_swap"
+            android:layout_marginRight="10dp"
+            android:padding="5dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+    </LinearLayout>
+
+</FrameLayout>

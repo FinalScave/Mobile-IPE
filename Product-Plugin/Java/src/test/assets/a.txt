@@ -1,0 +1,31 @@
+plugins({
+	id('com.android.library')
+})
+android({
+	compileSdk(32)
+	defaultConfig({
+		minSdk(21)
+		targetSdk(32)
+		testInstrumentationRunner("androidx.test.runner.AndroidJUnitRunner")
+		consumerProguardFiles("consumer-rules.pro")
+	})
+	buildTypes({
+		release({
+			minifyEnabled(false)
+			proguardFiles(getDefaultProguardFile('proguard-android-optimize.txt', 'proguard-rules.pro'))
+		})
+	})
+	compileOptions({
+		sourceCompatibility(JavaVersion.VERSION_1_8)
+		JavaVersion.VERSION_1_8
+	})
+})
+dependencies({
+	compileOnly(fileTree(dir: 'libs', include: ["*.jar", "*.aar"]))
+	project(path: ':Qiplat-components')
+	project(path: ':Qiplat-toolchains')
+	implementation('com.google.android.material:material:1.4.0')
+	testImplementation(libs.junit)
+	androidTestImplementation(libs.ext.junit)
+	androidTestImplementation(libs.espresso.core)
+})
